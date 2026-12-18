@@ -19,9 +19,17 @@ Give each document kind a stable IRI. Publish the vocabulary here. Consumers rev
 
 Use `https://moonrockz.github.io/` for Moonrockz schemas, knowledge resources and IRIs. Moonrockz controls this namespace. The domain used in the first catalog is outside our control.
 
-## Move from catalog 1 to catalog 2
+Keep Moonrockz catalogs on `0.x.0` while their contracts evolve. Advance the
+minor version when publishing a changed catalog. Preserve the version and
+digest of each existing snapshot.
 
-Version 2.0.0 changes the identity of the four artifact kinds. Keep the same paths and fragments under the new prefix. For example, the product document kind is now `https://moonrockz.github.io/standards/mission-control/artifacts#prd`. The suite dictionary uses the same prefix with `mission-control#` and each existing term name.
+## Adopt the current catalog
+
+Select `moonrockz/mission-control-artifacts@0.2.0` explicitly. Earlier
+snapshots used higher version numbers. A consumer that already uses the
+GitHub Pages identifiers only needs to update its selection, lock and snapshot.
+
+For a workspace using the original domain, move the four artifact kinds to the new prefix. Keep the same paths and fragments. For example, the product document kind is now `https://moonrockz.github.io/standards/mission-control/artifacts#prd`. The suite dictionary uses the same prefix with `mission-control#` and each existing term name.
 
 Update the pinned vocabulary, active document references, RDF relationships and workflow rules together. Check that each workflow still recognizes its intended kinds. Preserve past evidence with the version and digest it originally assessed. A reference to the earlier identifier needs explicit migration before it can satisfy a current rule.
 
