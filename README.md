@@ -2,7 +2,7 @@
 
 Follow a product need from a decision to a checkable outcome. This repository holds the shared dictionary, knowledge base and roadmap for [Mission Control](kb/products/mission-control.md) and its planned [software factory](kb/products/software-factory.md).
 
-- **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md).
+- **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md), or [illustrate your own journey](#illustrate-a-user-journey).
 - **Setting a document policy?** Try one example below. Choose the checks that fit your project. The ADR filename rule is a separate pack.
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).
 
@@ -26,6 +26,31 @@ Each row links to a working example. The [RDF vocabulary](standards/artifacts/te
 | `prd` | [Product Requirements Document](kb/examples/prd.md) | A user outcome and at least one requirement | Error | 15 for the outcome, 25 for requirements |
 | `erd` | [Engineering Requirements Document](kb/examples/erd.md) | A verification method and at least one requirement | Error | 10 for verification, 25 for requirements |
 | `test-plan` | [Test Plan](kb/examples/test-plan.md) | A test environment | Warning | 5 |
+
+## Illustrate a user journey
+
+Name the person and their goal, then show the path to the outcome before
+the written steps. Keep the text useful for anyone who cannot see the
+diagram. The [adoption journey](kb/journeys/adopt.md) shows what happens
+to two documents. The [proposed verification journey](kb/journeys/requirement-impact.md)
+shows how two policies affect the same people.
+
+For `type: User journey`, the [journey rule](rules/journeys.yaml) expects
+at least one diagram in a closed Markdown code block. Use a Mermaid
+flowchart like the examples, a PlantUML activity diagram or a BPMN process.
+The rule looks for source beyond a heading or empty wrapper. A diagram
+inside a quoted or fenced example, a static image or a link alone earns
+no credit under this rule.
+
+A missing diagram raises one `journey-diagram` warning per journey and
+costs [five points by default](.config/mission-control/config.toml).
+Strict validation fails on the warning. A second diagram earns no bonus.
+
+**Review the rendered diagram with the text.** Can you follow the same
+person through each choice and reach the same outcome? In the verification
+journey, check that the saved comparison still shows the original gap
+after a later import check fails. Rendering and agreement with the text
+remain manual checks.
 
 ## Explain an architecture decision
 
@@ -227,7 +252,7 @@ mission-control kb validate kb --strict
 mission-control kb rules test rules/*.yaml
 ```
 
-Expect the definition, a clean knowledge check and seven passing fixture sets. They cover ADR filenames, decision comparisons, missing fields, evidence, empty sections, both requirement formats, mixed documents and traceability errors.
+Expect the definition, a clean knowledge check and eight passing fixture sets. They cover journey diagrams, ADR filenames, decision comparisons, missing fields, evidence, empty sections, both requirement formats, mixed documents and traceability errors.
 
 In a scratch copy, remove `owner` from [the ADR](kb/decisions/0001-share-artifact-kinds-by-identifier.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
 

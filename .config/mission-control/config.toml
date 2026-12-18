@@ -1,5 +1,5 @@
 [kb]
-use = ["product", "planning", "./rules/artifacts.yaml", "./rules/decisions.yaml", "./rules/adr-filenames.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
+use = ["product", "planning", "./rules/artifacts.yaml", "./rules/decisions.yaml", "./rules/adr-filenames.yaml", "./rules/evidence.yaml", "./rules/journeys.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
 
 [kb.weight]
 adr-filename = "5"
@@ -16,6 +16,7 @@ adr-reconsideration = "5"
 prd-outcome = "15"
 erd-verification = "10"
 plan-environment = "5"
+journey-diagram = "5"
 prd-needs-requirement = "25"
 erd-needs-requirement = "25"
 prd-choose-grouped-or-table = "5"
