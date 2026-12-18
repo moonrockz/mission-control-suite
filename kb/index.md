@@ -13,6 +13,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
 - [Local catalog checks at 38c552d and 151757c2](evidence/catalog-38c552d.md) - Local CLI results for pinned terms and a missing decision owner in two repository snapshots.
 - [Requirement scorecards at c7a62ae](evidence/requirements-c7a62ae.md) - Local scorecard results for PRDs and ERDs with and without requirement statements.
+- [Requirement formats and OpenSpec mappings at 7b81cad](evidence/formats-7b81cad.md) - Local scorecards and resource facts for grouped, tabular and mixed examples.
 
 ## Proposals
 
