@@ -11,6 +11,14 @@ verification: Compare lookup results in two clean checkouts.
 
 ## Requirements
 
-For the [product outcome](prd.md), resolve the four full identifiers using the committed lock and snapshot. The lookup must work with the publisher unavailable. The existing BMAD PRD lookup in Mission Control must remain unambiguous.
+### Non-functional requirement: Offline operation
 
-The project selects a rule by its local document type. A workflow selects an artifact by its exact IRI. A related term must not satisfy that contract. Check these boundaries with the [test plan](test-plan.md).
+With the publisher unreachable, the CLI shall resolve all four catalog IRIs from the committed lock and snapshot in both checkouts without a network request.
+
+### Functional requirement: Preserve the local term
+
+When a user looks up PRD in Mission Control, the CLI shall return the existing BMAD term without ambiguity.
+
+## Verification
+
+Check the [product outcome](prd.md) with the [test plan](test-plan.md). Select the owner rule by local document type and check that a related term cannot satisfy a workflow contract for a different IRI.

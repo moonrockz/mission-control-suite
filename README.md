@@ -17,9 +17,27 @@ Each row links to a working example. The [RDF vocabulary](standards/artifacts/te
 | Key | Example | The suite checks for | Severity | Weight |
 | --- | --- | --- | --- | ---: |
 | `adr` | [Architecture Decision Record](kb/decisions/catalog.md) | An owner | Error | 10 |
-| `prd` | [Product Requirements Document](kb/examples/prd.md) | A user outcome | Error | 15 |
-| `erd` | [Engineering Requirements Document](kb/examples/erd.md) | A verification method | Error | 10 |
+| `prd` | [Product Requirements Document](kb/examples/prd.md) | A user outcome and at least one requirement | Error | 15 for the outcome, 25 for requirements |
+| `erd` | [Engineering Requirements Document](kb/examples/erd.md) | A verification method and at least one requirement | Error | 10 for verification, 25 for requirements |
 | `test-plan` | [Test Plan](kb/examples/test-plan.md) | A test environment | Warning | 5 |
+
+## Write a requirement
+
+In each PRD and ERD, give at least one requirement a level-three heading and a paragraph stating what must hold. Either kind is enough. A functional requirement describes behavior. A non-functional requirement sets a quality or constraint.
+
+```markdown
+### Functional requirement: Identify an unowned decision
+
+The checker shall name the file missing an owner.
+
+### Non-functional requirement: Offline operation
+
+The checker shall complete the owner check without a network request.
+```
+
+The [requirement rules](rules/requirements.yaml) look for a paragraph under either heading pattern. A bare title, a general Requirements section or an example inside a code block cannot satisfy the minimum. Missing requirements raise one error and cost 25 points per document. Set the weights in the [suite configuration](.config/mission-control/config.toml).
+
+This check measures structure. Reviewers still assess whether the statement is clear and testable. [Implementation evidence](kb/index.md#implementation-evidence) is recorded separately.
 
 ## Try a rule
 
@@ -29,10 +47,10 @@ Start in the repository root. The examples were checked with [Mission Control](h
 mission-control-tools standards check
 mission-control dictionary show "Engineering Requirements Document"
 mission-control kb validate kb --strict
-mission-control kb rules test rules/artifacts.yaml
+mission-control kb rules test rules/artifacts.yaml rules/requirements.yaml
 ```
 
-Expect the definition, a clean knowledge check and one passing fixture. The fixture passes when the rules catch all four missing fields.
+Expect the definition, a clean knowledge check and two passing fixtures. The examples cover missing fields, both requirement kinds and empty sections.
 
 In a scratch copy, remove `owner` from [the ADR](kb/decisions/catalog.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
 

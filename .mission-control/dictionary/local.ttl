@@ -1,8 +1,22 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+<https://moonrockz.org/mission-control#functional-requirement> a skos:Concept ;
+    skos:broader <https://moonrockz.org/mission-control#requirement> ;
+    skos:definition "A requirement that specifies what a product or system must do for a user or in response to an event."@en ;
+    skos:prefLabel "Functional requirement"@en .
+
 <https://moonrockz.org/mission-control#implementation-evidence> a skos:Concept ;
     skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
     skos:prefLabel "Implementation evidence"@en .
+
+<https://moonrockz.org/mission-control#non-functional-requirement> a skos:Concept ;
+    skos:broader <https://moonrockz.org/mission-control#requirement> ;
+    skos:definition "A requirement that specifies a quality or constraint on operation, such as response time or the ability to work without a network."@en ;
+    skos:prefLabel "Non-functional requirement"@en .
+
+<https://moonrockz.org/mission-control#requirement> a skos:Concept ;
+    skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
+    skos:prefLabel "Requirement"@en .
 
 <https://moonrockz.org/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;

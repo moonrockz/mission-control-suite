@@ -1,0 +1,43 @@
+pack: suite-requirements
+classify:
+  - name: prd-functional-section
+    in: { type: PRD }
+    match: { kind: section, level: 3, title: "Functional requirement: {name}" }
+    assert: { type: Functional requirement, name: "{name}" }
+  - name: prd-non-functional-section
+    in: { type: PRD }
+    match: { kind: section, level: 3, title: "Non-functional requirement: {name}" }
+    assert: { type: Non-functional requirement, name: "{name}" }
+  - name: erd-functional-section
+    in: { type: ERD }
+    match: { kind: section, level: 3, title: "Functional requirement: {name}" }
+    assert: { type: Functional requirement, name: "{name}" }
+  - name: erd-non-functional-section
+    in: { type: ERD }
+    match: { kind: section, level: 3, title: "Non-functional requirement: {name}" }
+    assert: { type: Non-functional requirement, name: "{name}" }
+  - name: functional-statement
+    match: { kind: paragraph, inside: { type: Functional requirement } }
+    assert: { type: Requirement, category: functional }
+  - name: non-functional-statement
+    match: { kind: paragraph, inside: { type: Non-functional requirement } }
+    assert: { type: Requirement, category: non-functional }
+rules:
+  - name: prd-needs-requirement
+    severity: error
+    select: { type: PRD }
+    parts: { of: { type: Requirement }, min: 1 }
+  - name: erd-needs-requirement
+    severity: error
+    select: { type: ERD }
+    parts: { of: { type: Requirement }, min: 1 }
+tests:
+  - fixture: fixtures/requirements
+    expect:
+      - { rule: prd-needs-requirement, path: /prd-missing.md }
+      - { rule: erd-needs-requirement, path: /erd-missing.md }
+      - { rule: prd-needs-requirement, path: /prd-empty.md }
+      - { rule: erd-needs-requirement, path: /erd-empty.md }
+      - { rule: erd-needs-requirement, path: /erd-unknown.md }
+      - { rule: prd-needs-requirement, path: /prd-missing-name.md }
+      - { rule: erd-needs-requirement, path: /erd-empty-code.md }

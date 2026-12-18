@@ -17,6 +17,10 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 3. In the software development lifecycle (SDLC), link changes, artifacts and checks to the relevant conditions. If intent changes, show which work still addresses the earlier revision.
 4. Return the results to the product owner. A working download can satisfy a condition. The owner decides whether the milestone is achieved. Feedback may start a new revision.
 
+## Inspect intent separately from implementation
+
+Let a reader switch between proposed changes, agreed direction and implementation evidence for the same product or suite. Show which revision and method each result covers. If a requirement lacks evidence, display the gap. The score of a PRD or ERD describes the document. It cannot establish that its requirements have been delivered.
+
 ## Make responsibility explicit
 
 Use RACI by default. For the [download journey](../milestones/download.md), a release engineer could be **Responsible** for verifying the package, a product owner **Accountable** for the outcome, a platform specialist **Consulted** on a failure and support **Informed** of availability. This is an example assignment.
