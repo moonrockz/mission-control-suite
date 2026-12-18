@@ -16,6 +16,18 @@ A contributor should be able to point the factory at a project and inspect its t
 
 Use Scala for the strongly typed, embeddable core and as a first-class authoring language. Prefer Moon-Lander Scala for the application around it. Keep existing authoring tools usable. A project built with MoonBit, Zig, TypeScript or Scala should be able to supply tasks through the same contract. Use the factory to build itself and Mission Control to inspect its delivery.
 
+## Build Scala documentation
+
+Use Laika by default for Scala project sites and guides. Keep Scaladoc
+for API references and compiler-checked Scala examples. When a project
+uses both, keep one source for each guide and check the assembled site
+so readers can follow links between examples and API types.
+
+Keep site generation separate from publication. A local build should
+let a contributor inspect the output without deployment credentials.
+The [Scala site checks](../evidence/scala-sites-dac73ff.md) record which
+features each repository has verified.
+
 ## Preserve the reasoning
 
 Use the [shared foundation for reuse](reuse.md) to explain which task results remain applicable when a revision, input or policy changes.
