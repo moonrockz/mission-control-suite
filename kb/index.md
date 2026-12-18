@@ -28,6 +28,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Reopen and reassess forecasts at 775771b](evidence/scala-history-775771b.md) - Separate JVM processes preserved the original gap, a failed import check and its passing retry in a local Eventing history.
 - [Explain evidence applicability at 7c5f307](evidence/scala-applicability-7c5f307.md) - Five offline comparisons distinguished a changed Account definition from a change to the accepted reviewer.
 - [Inspect the import gap at 42a5e8b](evidence/scala-gap-42a5e8b.md) - The import gap retained its original assignments and both forecasts while a newer result was available for inspection.
+- [Check the offline journey at f4c9c19](evidence/scala-offline-f4c9c19.md) - The staged CLI kept a missing result, a failure and an unconfirmed pass visible alongside four resolved scope links.
 
 ## Proposals
 
