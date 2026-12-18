@@ -44,6 +44,14 @@ Give each finding a stable identifier. Preserve the reporting check, assessed su
 
 A failed recheck of a still-broken link continues the original problem. A skipped check leaves a gap in the history and cannot establish a fix. Similar wording alone cannot establish a duplicate. An absent relationship leaves the connection unknown.
 
+## Decide when reports match
+
+Mission Control can establish a relationship automatically when a deterministic check verifies it. For example, two checks can identify the same broken link by citing the same document revision, the same link occurrence and the same failure. Record the evidence and the rule used. This path must work without AI.
+
+If both reports name the same missing definition but one omits the link location, show the suggested relationship, the evidence, the confidence assessment and what is missing. AI can help suggest a match. The suggestion alone leaves scoring unchanged, regardless of confidence. Keep it separate from established RDF relationships until an authorized reviewer confirms it or an explicit policy establishes it. Show who or which policy made the decision and how it affected the score.
+
+An authorized reviewer can confirm, reject or correct a match, including an automatic one. Use the [event history](factory.md) to preserve the original assessment. Append the decision with the finding identifiers, supporting evidence, reviewer or policy revision and rationale. If a correction changes the score, show the revised assessment alongside the original and explain the difference.
+
 ## Choose the largest weighted penalty
 
 When several scorecards cite the same finding, compare their deductions in points on the combined score. Apply the weights along each path to the parent rubric before comparing. By default, count the largest resulting deduction once, even when several paths tie. Evaluation order cannot change the result. A parent rubric can explicitly override this default.
@@ -60,4 +68,4 @@ Link integrity has the largest effect on the combined score. The parent deducts 
 
 ## Open decisions
 
-The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. What evidence should allow Mission Control to mark two reports as duplicates automatically, and when should it ask a reviewer?
+The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. When can a later revision reuse a reviewer's decision about two findings?
