@@ -3,7 +3,7 @@
 Follow a product need from a decision to a checkable outcome. This repository holds the shared dictionary, knowledge base and roadmap for [Mission Control](kb/products/mission-control.md) and its planned [software factory](kb/products/software-factory.md).
 
 - **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md).
-- **Setting a document policy?** Try one example below. You can keep your current filenames and review process.
+- **Setting a document policy?** Try one example below. Choose the checks that fit your project. The ADR filename rule is a separate pack.
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).
 
 ## What works today?
@@ -14,7 +14,7 @@ Start with [implementation evidence](kb/index.md#implementation-evidence) and ch
 
 Use `https://moonrockz.github.io/` as the prefix for Moonrockz schemas, knowledge resources and RDF IRIs. Keep external vocabulary identifiers and intrinsic Mission Control terms as their publishers define them. An IRI identifies a resource even when no web page is served there.
 
-The suite dictionary uses `https://moonrockz.github.io/mission-control#`. The [catalog decision](kb/decisions/catalog.md) explains how to move an existing workspace to the new identifiers.
+The suite dictionary uses `https://moonrockz.github.io/mission-control#`. The [catalog decision](kb/decisions/0001-share-artifact-kinds-by-identifier.md) explains how to move an existing workspace to the new identifiers.
 
 ## Artifact catalog
 
@@ -22,7 +22,7 @@ Each row links to a working example. The [RDF vocabulary](standards/artifacts/te
 
 | Key | Example | The suite checks for | Severity | Weight |
 | --- | --- | --- | --- | ---: |
-| `adr` | [Architecture Decision Record](kb/decisions/catalog.md) | Owner, status, context, options, decision, rationale and consequences | Error | [ADR weights](#explain-an-architecture-decision) |
+| `adr` | [Architecture Decision Record](kb/decisions/0001-share-artifact-kinds-by-identifier.md) | Filename, owner, status, context, options, decision, rationale and consequences | Errors and warnings | [ADR weights](#explain-an-architecture-decision) |
 | `prd` | [Product Requirements Document](kb/examples/prd.md) | A user outcome and at least one requirement | Error | 15 for the outcome, 25 for requirements |
 | `erd` | [Engineering Requirements Document](kb/examples/erd.md) | A verification method and at least one requirement | Error | 10 for verification, 25 for requirements |
 | `test-plan` | [Test Plan](kb/examples/test-plan.md) | A test environment | Warning | 5 |
@@ -33,10 +33,15 @@ Write for someone who may need to reverse the decision. Can they explain
 what mattered then, what the team gave up and which changed assumption
 would lead them to reconsider?
 
-Copy the [suite MADR template](templates/adr.md) into `kb/decisions/` and
-add its title and description to the [index](kb/index.md). Compare the
-[two choices for Kyo data types](kb/decisions/rdf-data.md) with the
-[three choices for RDF](kb/decisions/rdf.md). Keep open questions in a
+Copy the [suite MADR template](templates/adr.md) to
+`kb/decisions/NNNN-title-with-dashes.md`. Follow the
+[MADR filename convention](https://adr.github.io/madr/) and take the next
+four-digit number in the suite, starting at `0001`. Check for a collision
+before sharing a new record. Keep the number when a decision is superseded
+and refer to it as `ADR-0001` in other records. Leave the title unnumbered.
+Add the title and description to the [index](kb/index.md). Compare the
+[two choices for Kyo data types](kb/decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) with the
+[three choices for RDF](kb/decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md). Keep open questions in a
 proposal until a decision is made. A draft template will flag gaps until
 you replace the prompts.
 
@@ -58,6 +63,7 @@ Acceptance alone says nothing about implementation.
 
 | Field or section | What a reader should learn | Deduction |
 | --- | --- | ---: |
+| Filename | Does the ADR have a unique four-digit number and a lowercase, hyphenated name? | 5 |
 | `owner` | Who can explain or revisit the decision? | 10 |
 | `status` and `decision-status` | Where do the document and the decision stand? | 5 |
 | Context and Problem Statement | What problem and constraints drove the decision? | 10 |
@@ -68,6 +74,13 @@ Acceptance alone says nothing about implementation.
 | Decision Confidence | What supports the current assessment and where does the evidence stop? | 5 |
 | Assumptions | What must remain true for this choice to work? | 5 |
 | Reconsideration Triggers | What observable change should prompt whom to revisit the decision? | 5 |
+
+The [filename rule](rules/adr-filenames.yaml) checks records with `type: ADR`
+in the same knowledge bundle, across folders. Use `0001` through `9999`,
+a dash, then one or more lowercase words or numbers separated by single
+dashes and the extension `.md`. An invalid name or a reused number costs
+each affected ADR five points once. If two branches take the same number,
+renumber the new record and update its links. Gaps carry no penalty.
 
 Write a context paragraph and list the competing priorities under Decision
 Drivers. Use a bullet for each considered option. Repeat its name in a
@@ -214,9 +227,9 @@ mission-control kb validate kb --strict
 mission-control kb rules test rules/*.yaml
 ```
 
-Expect the definition, a clean knowledge check and six passing fixture sets. They cover decision comparisons, missing fields, evidence, empty sections, both requirement formats, mixed documents and traceability errors.
+Expect the definition, a clean knowledge check and seven passing fixture sets. They cover ADR filenames, decision comparisons, missing fields, evidence, empty sections, both requirement formats, mixed documents and traceability errors.
 
-In a scratch copy, remove `owner` from [the ADR](kb/decisions/catalog.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
+In a scratch copy, remove `owner` from [the ADR](kb/decisions/0001-share-artifact-kinds-by-identifier.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
 
 ## Choose your own policy
 

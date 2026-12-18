@@ -39,9 +39,9 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Compare planning scenarios](designs/scenarios.md) - Explore alternatives against a common baseline without changing the workspace.
 - [Compose rubrics and explain results](designs/rubrics.md) - Trace a product assessment through each contributing scorecard to the findings and evidence.
 - [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.
-- [Share artifact kinds by identifier](decisions/catalog.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
-- [Treat RDF as a shared Moonrockz foundation](decisions/rdf.md) - Keep resource identity consistent across products and runtimes.
-- [Reuse Kyo data types in portable RDF](decisions/rdf-data.md) - Share error and absence types while leaving the effect runtime optional.
+- [Share artifact kinds by identifier](decisions/0001-share-artifact-kinds-by-identifier.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
+- [Treat RDF as a shared Moonrockz foundation](decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md) - Keep resource identity consistent across products and runtimes.
+- [Reuse Kyo data types in portable RDF](decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) - Share error and absence types while leaving the effect runtime optional.
 
 ## Products and ownership
 

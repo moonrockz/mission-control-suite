@@ -13,8 +13,8 @@ limits: Structural checks cannot verify which choices were considered or the qua
 
 Export the [tested revision](https://github.com/moonrockz/mission-control-suite/tree/89069e7f2ecd19554ffc3d94382e57e3e943b744)
 to a temporary directory and register it in an isolated Mission Control
-instance. Read each document with `read_scorecard`. The [catalog](../decisions/catalog.md),
-[RDF](../decisions/rdf.md) and [Kyo data](../decisions/rdf-data.md) records
+instance. Read each document with `read_scorecard`. The [catalog](../decisions/0001-share-artifact-kinds-by-identifier.md),
+[RDF](../decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md) and [Kyo data](../decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) records
 each scored 100 with no findings.
 
 In that copy, replace the RDF record with each fixture under

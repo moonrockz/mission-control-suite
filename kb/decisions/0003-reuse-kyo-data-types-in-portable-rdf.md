@@ -14,7 +14,7 @@ artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#a
 
 ## Context and Problem Statement
 
-The [portable RDF library](rdf.md) needs to distinguish an invalid query
+The [portable RDF library](0002-treat-rdf-as-a-shared-moonrockz-foundation.md) needs to distinguish an invalid query
 from a successful lookup with no match. Moonrockz developers already use
 Kyo data types in Eventing Scala. A caller may have a different effect
 runtime, and a benchmark dependency must never be required to query RDF.

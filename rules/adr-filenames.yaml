@@ -1,0 +1,47 @@
+pack: suite-adr-filenames
+rules:
+  - name: adr-filename
+    severity: warn
+    description: Give each ADR a unique four-digit number and a lowercase hyphenated title.
+    select: { type: ADR }
+    rego: |
+      package adrfilename
+
+      filename(doc) := name if {
+        parts := split(doc.path, "/")
+        name := parts[count(parts) - 1]
+      }
+
+      valid(name) if {
+        regex.match("^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*[.]md$", name)
+        not startswith(name, "0000-")
+      }
+
+      deny contains "Use NNNN-title-with-dashes.md, starting at 0001." if {
+        not valid(filename(input.document))
+      }
+
+      # A malformed name already has a finding. Flag each valid name at
+      # most once, even when several other records use the same number.
+      deny contains msg if {
+        current := filename(input.document)
+        valid(current)
+        number := split(current, "-")[0]
+        some peer in input.documents
+        peer.type == "ADR"
+        peer.bundle == input.document.bundle
+        peer.path != input.document.path
+        startswith(filename(peer), concat("", [number, "-"]))
+        msg := sprintf("ADR-%s is already in use. Assign a unique number to the new record.", [number])
+      }
+tests:
+  - fixture: fixtures/adr-filenames
+    expect:
+      - { rule: adr-filename, path: /plain.md }
+      - { rule: adr-filename, path: /001-short.md }
+      - { rule: adr-filename, path: /0000-zero.md }
+      - { rule: adr-filename, path: /0002-first.md }
+      - { rule: adr-filename, path: /nested/0002-second.md }
+      - { rule: adr-filename, path: /0002-third.md }
+      - { rule: adr-filename, path: /0004-bad--slug.md }
+      - { rule: adr-filename, path: /0005-Bad_Name.md }

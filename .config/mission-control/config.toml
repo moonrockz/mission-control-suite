@@ -1,7 +1,8 @@
 [kb]
-use = ["product", "planning", "./rules/artifacts.yaml", "./rules/decisions.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
+use = ["product", "planning", "./rules/artifacts.yaml", "./rules/decisions.yaml", "./rules/adr-filenames.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
 
 [kb.weight]
+adr-filename = "5"
 adr-owner = "10"
 adr-status = "5"
 adr-context = "10"

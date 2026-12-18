@@ -42,7 +42,7 @@ We rejected option "Implement the entire stack in Scala", because replacing work
 
 Moonrockz will maintain an independent RDF implementation as a shared
 foundation. Products should be able to exchange linked data and agree on
-the identity of a resource across runtimes. The [artifact catalog](catalog.md)
+the identity of a resource across runtimes. The [artifact catalog](0001-share-artifact-kinds-by-identifier.md)
 and [impact analysis](../designs/impact.md) are two consumers of that capability.
 
 ### Consequences
@@ -113,7 +113,7 @@ through the shared interfaces.
 
 ### Effect systems
 
-The [decision on Kyo data types](rdf-data.md) explains why shared modules
+The [decision on Kyo data types](0003-reuse-kyo-data-types-in-portable-rdf.md) explains why shared modules
 can use `Result` and `Maybe` while callers choose their own effect runtime.
 
 ### Product rules

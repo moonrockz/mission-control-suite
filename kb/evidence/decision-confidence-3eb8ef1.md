@@ -14,7 +14,7 @@ limits: These checks measure structural coverage. They cannot establish confiden
 Export the [suite revision](https://github.com/moonrockz/mission-control-suite/tree/3eb8ef1b588e8c537bc13c7c29f263f150a3ae22)
 to a temporary workspace. Register it in an isolated Mission Control instance.
 For [test case 6](../examples/test-plan.md), change only the confidence
-label in the [RDF decision](../decisions/rdf.md) and read its scorecard.
+label in the [RDF decision](../decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md) and read its scorecard.
 Then substitute each decision fixture, preserving the indexed title and
 description. Restore the original when finished.
 
