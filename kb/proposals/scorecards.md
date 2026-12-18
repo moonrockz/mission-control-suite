@@ -9,7 +9,7 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#proposal
 
 # Combine scorecards for one document
 
-**Draft for discussion.** The [suite roadmap scored 100 for link validity alone](../evidence/links-1ea96ec.md). A reviewer needs to know what that score covers before using it to make a decision.
+**Draft for discussion.** This example applies the [agreed design for composing rubrics](../designs/rubrics.md). The [suite roadmap scored 100 for link validity alone](../evidence/links-1ea96ec.md). A reviewer needs to know what that score covers before using it to make a decision.
 
 ## Start with one PRD
 

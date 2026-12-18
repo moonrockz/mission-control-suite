@@ -22,6 +22,14 @@
     skos:definition "A set of directed links between identified requirements, verification plans and revision-bound implementation evidence. Each relationship has a source, a relation and a target requirement."@en ;
     skos:prefLabel "Requirement map"@en .
 
+<https://moonrockz.org/mission-control#rubric> a skos:Concept ;
+    skos:definition "A reusable specification of what to assess and how to combine findings or the results of other rubrics into a scorecard."@en ;
+    skos:prefLabel "Rubric"@en .
+
+<https://moonrockz.org/mission-control#scorecard> a skos:Concept ;
+    skos:definition "The result of applying a rubric to a particular subject. It records the outcome and lets a reader trace it to the contributing assessments, findings and evidence."@en ;
+    skos:prefLabel "Scorecard"@en .
+
 <https://moonrockz.org/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .
