@@ -73,7 +73,22 @@ Use the [requirement map](../requirements/requirement-impact-map.md) to trace `i
 
 ## More Information
 
-Revisit an adapter if a round trip changes identity or loses information.
+### Decision Confidence
+
+Medium, because the [Scala impact reader](https://github.com/moonrockz/mission-control-scala/blob/443f75b05b1c0dd071ea29815bf3813b7d7836d8/src/main/scala/moonrockz/missioncontrol/TurtleWorkspace.scala)
+already separates Turtle parsing from graph traversal. The first portable
+build checks dependencies. We still need to compare actual RDF results
+across all three runtimes.
+
+### Assumptions
+
+- A shared model can preserve the distinctions the impact query needs across adapters.
+- Clients can traverse a graph without depending on the parser that produced it.
+
+### Reconsideration Triggers
+
+- If a round trip changes an identifier or loses a relationship, then RDF maintainers should review the adapter's mapping.
+- If the same dataset yields different impact paths on two targets, then RDF maintainers should revisit the shared traversal semantics.
 
 ### Repository and module boundaries
 

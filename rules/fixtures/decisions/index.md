@@ -21,3 +21,10 @@ title: Decision checks
 - [missing-consequence](missing-consequence.md) - Decision rule example.
 - [no-options](no-options.md) - Decision rule example.
 - [other-type](other-type.md) - Decision rule example.
+- [bare-rating](bare-rating.md) - Decision rule example.
+- [contradictory](contradictory.md) - Decision rule example.
+- [empty-assumption](empty-assumption.md) - Decision rule example.
+- [missing-action](missing-action.md) - Decision rule example.
+- [missing-condition](missing-condition.md) - Decision rule example.
+- [unassessed](unassessed.md) - Decision rule example.
+- [example-only](example-only.md) - Decision rule example.

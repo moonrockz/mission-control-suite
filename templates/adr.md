@@ -57,4 +57,18 @@ We rejected option "{Second real option}", because {explain the constraint it co
 
 ## More Information
 
-{Link related decisions or evidence. What change would cause us to reconsider?}
+### Decision Confidence
+
+{Low, Medium or High}, because {identify the evidence, uncertainty and limits of this assessment}.
+
+### Assumptions
+
+- {State one condition the decision relies on that could turn out to be false.}
+
+### Reconsideration Triggers
+
+- If {observable change or failed assumption}, then {who should revisit which choice}.
+
+### References
+
+{Link related decisions or evidence.}

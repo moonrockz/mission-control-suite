@@ -16,6 +16,7 @@ environment: Clean local checkouts with Mission Control and its tools CLI.
 3. Validate the suite workflow. A Test Plan alone must leave the check result missing. A check result alone must leave owner approval missing.
 4. Run the decision fixtures. Read the scorecard for the [catalog decision](../decisions/catalog.md) in an isolated copy. Keep two complete choices including the chosen one across the list, outcome and pros and cons. Expect full credit. Remove the rejected choice from all three places and expect one 25-point deduction. Restore the comparison and remove only the reason from the chosen sentence in Decision Outcome. Expect one 20-point deduction. Restore the original and check that the findings clear.
 5. Ask a reviewer to explain why offline review outweighed automatic updates, what cost the team accepted and what would make it reconsider. Record any gap in the explanation separately from the structural score.
+6. In a scratch copy, change only the confidence level of a complete ADR. Low, Medium and High should earn the same score. Remove the explanation, assumptions and reconsideration triggers one at a time, restoring the document between checks. Expect a distinct five-point warning for each omission and a total deduction of 15 when all three are absent. Ask a reviewer which observation would invalidate the assumption and who would act on it.
 
 ## Recording
 

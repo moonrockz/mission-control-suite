@@ -59,3 +59,17 @@ Replay a review without a network connection.
 
 * Good, because setup is simple.
 * Bad, because changes can go unnoticed.
+
+## More Information
+
+### Decision Confidence
+
+High, because all supported laptop images passed a disconnected review with this snapshot.
+
+### Assumptions
+
+- Reviewers can keep an approved copy on disk.
+
+### Reconsideration Triggers
+
+- If a disconnected review cannot load its rules, then maintainers should revisit the packaging.

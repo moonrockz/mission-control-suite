@@ -91,6 +91,38 @@ classify:
         balanced(s.key)
       }
 
+      # Score the explanation equally at every confidence level. An ADR
+      # with contradictory ratings needs the author to resolve them.
+      more := {s.key: s.title |
+        some s in input.parts
+        s.kind == "section"
+        s.level == 3
+        sections[s.parent] == "More Information"
+      }
+      ratings := [{"part": p.key, "reason": m[2]} |
+        some p in input.parts
+        p.kind == "paragraph"
+        more[p.parent] == "Decision Confidence"
+        some m in regex.find_all_string_submatch_n("(?i)^(low|medium|high), because (.+)$", prose(p), 1)
+      ]
+      facts contains {"part": r.part, "key": "type", "value": "ADR confidence"} if {
+        count(ratings) == 1
+        r := ratings[0]
+        substantive(r.reason)
+      }
+      facts contains {"part": i.section, "key": "type", "value": "ADR assumption"} if {
+        some i in items
+        more[i.section] == "Assumptions"
+        substantive(i.text)
+      }
+      facts contains {"part": i.section, "key": "type", "value": "ADR trigger"} if {
+        some i in items
+        more[i.section] == "Reconsideration Triggers"
+        some m in regex.find_all_string_submatch_n("(?i)^if (.+), then (.+)$", i.text, 1)
+        substantive(m[1])
+        substantive(m[2])
+      }
+
       comparisons := [s |
         some s in input.parts
         s.kind == "section"
@@ -140,6 +172,21 @@ rules:
     severity: error
     select: { type: ADR }
     parts: { of: { type: ADR consequences }, min: 1 }
+  - name: adr-confidence
+    description: Explain one Low, Medium or High assessment under Decision Confidence.
+    severity: warn
+    select: { type: ADR }
+    parts: { of: { type: ADR confidence }, min: 1 }
+  - name: adr-assumptions
+    description: List a condition the choice relies on under Assumptions.
+    severity: warn
+    select: { type: ADR }
+    parts: { of: { type: ADR assumption }, min: 1 }
+  - name: adr-reconsideration
+    description: Under Reconsideration Triggers, list an observable condition and a review action using If ..., then ... .
+    severity: warn
+    select: { type: ADR }
+    parts: { of: { type: ADR trigger }, min: 1 }
 tests:
   - fixture: fixtures/decisions
     expect:
@@ -162,3 +209,14 @@ tests:
       - { rule: adr-decision, path: /empty.md }
       - { rule: adr-rationale, path: /empty.md }
       - { rule: adr-consequences, path: /empty.md }
+      - { rule: adr-confidence, path: /bare-rating.md }
+      - { rule: adr-confidence, path: /contradictory.md }
+      - { rule: adr-confidence, path: /unassessed.md }
+      - { rule: adr-confidence, path: /example-only.md }
+      - { rule: adr-assumptions, path: /empty-assumption.md }
+      - { rule: adr-assumptions, path: /unassessed.md }
+      - { rule: adr-assumptions, path: /example-only.md }
+      - { rule: adr-reconsideration, path: /missing-action.md }
+      - { rule: adr-reconsideration, path: /missing-condition.md }
+      - { rule: adr-reconsideration, path: /unassessed.md }
+      - { rule: adr-reconsideration, path: /example-only.md }

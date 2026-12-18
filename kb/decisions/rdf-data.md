@@ -65,7 +65,24 @@ Build a small consumer on the JVM, Scala.js and Scala Native using only the four
 
 ## More Information
 
-Revisit this choice if a supported target loses that separation or callers cannot reconcile library versions.
+### Decision Confidence
+
+High, because the small consumer compiled on the JVM, Scala.js and Scala
+Native using the pinned data module without the Kyo effect runtime. This
+assessment covers the dependency boundary at that version. Compatibility
+with future releases and downstream dependency graphs remains unverified.
+
+### Assumptions
+
+- The data module remains separable from the effect runtime on each target.
+- Consumers can resolve a compatible version of the public data types.
+
+### Reconsideration Triggers
+
+- If a supported target starts requiring the effect runtime or bundled JMH classes, then RDF maintainers should reassess the dependency before upgrading.
+- If a consumer cannot reconcile the data types with its existing dependencies, then RDF maintainers should reconsider exposing them in the public API.
+
+### Verification details
 
 The [initial build](https://github.com/moonrockz/rdf-scala/blob/c39c31df50fb5646d071fa29a2aa57d9762cda37/build.sbt)
 includes a dependency check and a [small consumer](https://github.com/moonrockz/rdf-scala/blob/c39c31df50fb5646d071fa29a2aa57d9762cda37/modules/core/src/test/scala/DataOnlyConsumer.scala).

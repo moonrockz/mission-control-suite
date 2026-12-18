@@ -72,7 +72,22 @@ Run the [catalog test plan](../examples/test-plan.md) with the network disconnec
 
 ## More Information
 
-Revisit distribution if maintaining local snapshots prevents timely corrections.
+### Decision Confidence
+
+Medium, because the [local catalog checks](../evidence/catalog-38c552d.md)
+showed that two repositories could resolve the same terms while preserving
+a local meaning of PRD. Those checks covered an earlier snapshot and did
+not measure how quickly consumers adopt corrections.
+
+### Assumptions
+
+- Each consumer can keep an approved snapshot available offline.
+- Maintainers can review a new pin before a correction becomes urgent.
+
+### Reconsideration Triggers
+
+- If the same approved snapshot resolves a term differently in two projects, then suite maintainers should revisit the identity and lookup rules.
+- If a required correction misses its adoption deadline while awaiting a pin update, then suite maintainers should review how updates reach consumers.
 
 ### Adopt the current catalog
 

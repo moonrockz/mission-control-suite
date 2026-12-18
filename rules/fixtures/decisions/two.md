@@ -49,3 +49,17 @@ Replay a review without a network connection.
 
 - Good, because rules stay current.
 - Bad, because the review needs a connection.
+
+## More Information
+
+### Decision Confidence
+
+Low, because offline replay has not been tested yet.
+
+### Assumptions
+
+- Reviewers can keep an approved copy on disk.
+
+### Reconsideration Triggers
+
+- If a disconnected review cannot load its rules, then maintainers should revisit the packaging.

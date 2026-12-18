@@ -65,6 +65,9 @@ Acceptance alone says nothing about implementation.
 | Decision Outcome | What exactly did the team choose? | 20 |
 | Reason in Decision Outcome | Which constraint tipped the balance? | 20 |
 | Consequences | What gets better and what burden remains? | 10 |
+| Decision Confidence | What supports the current assessment and where does the evidence stop? | 5 |
+| Assumptions | What must remain true for this choice to work? | 5 |
+| Reconsideration Triggers | What observable change should prompt whom to revisit the decision? | 5 |
 
 Write a context paragraph and list the competing priorities under Decision
 Drivers. Use a bullet for each considered option. Repeat its name in a
@@ -74,12 +77,33 @@ and `because` clauses. State one choice and explain every rejection.
 For each option and for the overall Consequences, include both a
 `Good, because` bullet and a `Bad, because` bullet.
 
-Use Confirmation to explain how to check the outcome. Link supporting
-records and reconsideration triggers under More Information. These sections
-and Decision Drivers guide the reviewer without adding deductions.
+Use Confirmation to explain how to check the outcome. Confirmation and
+Decision Drivers guide the reviewer without adding deductions.
 The [decision rules](rules/decisions.yaml) charge once for an incomplete
 comparison. The [owner rule](rules/artifacts.yaml) and
 [weights](.config/mission-control/config.toml) remain configurable.
+
+### Explain uncertainty under More Information
+
+Use three level-three headings. Each missing or incomplete check raises
+its own five-point warning. Strict validation treats warnings as failures.
+The score starts at 100 and stops at zero. A well-explained low-confidence
+decision can earn 100.
+
+- **Decision Confidence** starts with `Low, because`, `Medium, because` or
+  `High, because`. Use one paragraph. Cite what you know and name the most
+  important gap. Use Low when a key claim is untested, Medium for partial
+  evidence and High for direct evidence within a stated scope.
+- **Assumptions** lists at least one condition that could prove false.
+  Separate assumptions from observations. For example, reviewers may
+  assume every offline checkout includes the approved snapshot.
+- **Reconsideration Triggers** lists at least one `If …, then …` bullet.
+  For example, if an offline checkout cannot resolve a pinned term, then
+  suite maintainers should revisit how snapshots are distributed.
+
+These are current assessments. Keep prior assessments in revision history
+and update the date when the judgment changes. A trigger calls for review.
+It cannot automatically reverse a decision or authorize delivery.
 
 **Reviewer check.** Look for two names describing the same choice, a
 strawman alternative, a mismatch between the outcome and the drivers,
