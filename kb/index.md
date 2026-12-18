@@ -38,6 +38,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Inspect the import gap at 42a5e8b](evidence/scala-gap-42a5e8b.md) - The import gap retained its original assignments and both forecasts while a newer result was available for inspection.
 - [Check the offline journey at f4c9c19](evidence/scala-offline-f4c9c19.md) - The staged CLI kept a missing result, a failure and an unconfirmed pass visible alongside four resolved scope links.
 - [Trace Harbor Desk reply times at 4a3fc0d](evidence/scala-support-4a3fc0d.md) - Two offline comparisons traced the report and Premium promise to different definitions of a reply.
+- [Combine Harbor Desk and suite folders at 855be0e](evidence/scala-folders-855be0e.md) - The staged Scala CLI traced suite requirements beside Harbor Desk with both checkouts protected from writes.
 
 ## Proposals
 

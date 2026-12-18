@@ -47,6 +47,23 @@ The sample dictionary gives Harbor Desk its own terms under
 explicit dependencies in the sample. See the [local results](../evidence/scala-support-4a3fc0d.md)
 for the exact revision and limits.
 
+## Keep shared knowledge in its own repository
+
+Check out Mission Control Suite beside Mission Control Scala. From the
+Scala repository, keep Harbor Desk as the workspace and add the suite
+folders for this query.
+
+```sh
+java -jar target/mission-control/mission-control.jar impact examples/harbor-desk impact-3 \
+  --dictionary suite=../mission-control-suite/.mission-control/dictionary \
+  --kb suite=../mission-control-suite/kb --json
+```
+
+Look for `sources/suite/kb/` in the result. The suite dictionary supplies
+the relationships used by the requirement map. You can choose each folder
+independently. Keep the name `suite` when moving the checkout so document
+identifiers stay stable. [Check the results and limits](../evidence/scala-folders-855be0e.md).
+
 ## What would Maya need next?
 
 Ask a customer to switch from the bot to a person. Can Sam see the missing
