@@ -3,7 +3,7 @@ type: PRD
 title: Adopt one artifact kind
 description: Let a project owner reuse a shared term and keep local policy.
 owner: Suite maintainers
-artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#prd
+artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#prd
 outcome: A project can require a decision owner without requiring other documents.
 ---
 

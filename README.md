@@ -10,9 +10,15 @@ Follow a product need from a decision to a checkable outcome. This repository ho
 
 Start with [implementation evidence](kb/index.md#implementation-evidence) and check the revision and limits before relying on a result. The [factory roadmap](kb/factory-roadmap.md) describes proposed outcomes. A design can be agreed while its implementation remains unverified.
 
+## Moonrockz identifiers
+
+Use `https://moonrockz.github.io/` as the prefix for Moonrockz schemas, knowledge resources and RDF IRIs. Keep external vocabulary identifiers and intrinsic Mission Control terms as their publishers define them. An IRI identifies a resource even when no web page is served there.
+
+The suite dictionary uses `https://moonrockz.github.io/mission-control#`. The [catalog decision](kb/decisions/catalog.md) explains how to move an existing workspace to the new identifiers.
+
 ## Artifact catalog
 
-Each row links to a working example. The [RDF vocabulary](standards/artifacts/terms.ttl) gives every kind an identifier under `https://moonrockz.org/standards/mission-control/artifacts#`. Append the key in the first column.
+Each row links to a working example. The [RDF vocabulary](standards/artifacts/terms.ttl) gives every kind an identifier under `https://moonrockz.github.io/standards/mission-control/artifacts#`. Append the key in the first column.
 
 | Key | Example | The suite checks for | Severity | Weight |
 | --- | --- | --- | --- | ---: |

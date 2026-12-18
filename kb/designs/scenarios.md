@@ -8,7 +8,7 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 # Compare planning scenarios
 
-**Agreed design.** A [planning scenario](https://moonrockz.org/mission-control#planning-scenario) captures what someone wants to try and the assumptions behind it. [Impact analysis](impact.md) explains what might follow. A scenario can span product and engineering work across the suite.
+**Agreed design.** A [planning scenario](https://moonrockz.github.io/mission-control#planning-scenario) captures what someone wants to try and the assumptions behind it. [Impact analysis](impact.md) explains what might follow. A scenario can span product and engineering work across the suite.
 
 ## Try two alternatives
 
@@ -23,6 +23,6 @@ The product owner can explore both alternatives without editing the dictionary, 
 
 ## Keep a scenario when it helps explain a decision
 
-Give each scenario its own identifier so a reader can refer to one alternative throughout a comparison. Let people discard exploratory work or save a scenario with its baseline, proposed changes, assumptions and forecast. A [decision](https://moonrockz.org/mission-control#decision) can cite the saved comparison and explain why the team chose one option.
+Give each scenario its own identifier so a reader can refer to one alternative throughout a comparison. Let people discard exploratory work or save a scenario with its baseline, proposed changes, assumptions and forecast. A [decision](https://moonrockz.github.io/mission-control#decision) can cite the saved comparison and explain why the team chose one option.
 
 Keep the forecast distinct from approval, implementation and observed results. After delivery, compare what happened with the forecast the team used. If the baseline has moved, show that difference when reassessing the plan.

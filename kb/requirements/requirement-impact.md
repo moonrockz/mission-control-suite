@@ -4,7 +4,7 @@ title: Preview the impact of a requirement change
 description: Compare two verification policies and show affected users, evidence gaps and responsibilities.
 owner: Suite maintainers
 status: draft
-artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#prd
+artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#prd
 outcome: A product owner can explain which policy preserves reading and drafting and what remains unknown about publishing before changing the workspace.
 ---
 
@@ -24,7 +24,7 @@ Use this hypothetical case for the first offline comparison.
 
 ### Functional requirement: impact-1 Compare two alternatives
 
-WHEN a product owner explores a change from the publishing requirement, Mission Control SHALL compare two [planning scenarios](https://moonrockz.org/mission-control#planning-scenario) with the same identified baseline.
+WHEN a product owner explores a change from the publishing requirement, Mission Control SHALL compare two [planning scenarios](https://moonrockz.github.io/mission-control#planning-scenario) with the same identified baseline.
 
 #### Acceptance criteria
 

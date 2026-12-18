@@ -4,7 +4,7 @@ title: Evaluate two requirement changes offline
 description: Isolate alternatives, trace effects and preserve the evidence behind a saved forecast.
 owner: Suite maintainers
 status: draft
-artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#erd
+artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#erd
 verification: Replay the Account comparison in a disconnected workspace and check results, history and side effects against the test plan.
 ---
 
@@ -22,7 +22,7 @@ Keep the comparison independent of the interface and storage adapter. Use the [s
 
 ### Functional requirement: impact-eng-1 Isolate alternatives
 
-WHEN the owner starts a comparison, Mission Control SHALL evaluate each [planning scenario](https://moonrockz.org/mission-control#planning-scenario) against one common, identifiable baseline.
+WHEN the owner starts a comparison, Mission Control SHALL evaluate each [planning scenario](https://moonrockz.github.io/mission-control#planning-scenario) against one common, identifiable baseline.
 
 #### Acceptance criteria
 
@@ -41,7 +41,7 @@ WHEN an alternative changes a rule or definition, Mission Control SHALL trace ea
 
 ### Functional requirement: impact-eng-3 Reassess only the affected claims
 
-WHEN a scenario changes an input to an [assessment](https://moonrockz.org/mission-control#assessment), Mission Control SHALL explain whether a prior result still applies to the claim under current policy.
+WHEN a scenario changes an input to an [assessment](https://moonrockz.github.io/mission-control#assessment), Mission Control SHALL explain whether a prior result still applies to the claim under current policy.
 
 #### Acceptance criteria
 

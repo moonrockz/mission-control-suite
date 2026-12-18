@@ -3,7 +3,7 @@ type: ERD
 title: Resolve terms offline
 description: Verify the installed vocabulary and preserve project terminology.
 owner: Suite maintainers
-artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#erd
+artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#erd
 verification: Compare lookup results in two clean checkouts.
 ---
 

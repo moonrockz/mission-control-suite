@@ -8,7 +8,7 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 # Compare predicted and observed impact
 
-**Agreed design.** Offer [impact analysis](https://moonrockz.org/mission-control#impact-analysis) as a first-class capability in Mission Control and across the suite. A product owner can start with a dictionary and linked requirements. The software factory can supply additional evidence about tasks, generated artifacts and runner costs. Its installation is optional.
+**Agreed design.** Offer [impact analysis](https://moonrockz.github.io/mission-control#impact-analysis) as a first-class capability in Mission Control and across the suite. A product owner can start with a dictionary and linked requirements. The software factory can supply additional evidence about tasks, generated artifacts and runner costs. Its installation is optional.
 
 ## Before a change
 

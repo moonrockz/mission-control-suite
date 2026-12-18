@@ -3,7 +3,7 @@ type: Test Plan
 title: Test the catalog journey
 description: Check offline reuse, rule selection and workflow evidence.
 owner: Suite maintainers
-artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#test-plan
+artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#test-plan
 environment: Clean local checkouts with Mission Control and its tools CLI.
 ---
 

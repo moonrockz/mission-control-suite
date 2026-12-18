@@ -8,7 +8,7 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 # Compose rubrics and explain results
 
-**Agreed design.** A [rubric](https://moonrockz.org/mission-control#rubric) defines how to assess something. Applying it produces a [scorecard](https://moonrockz.org/mission-control#scorecard). A rubric can include other rubrics. The resulting scorecard must let a reader follow each contribution back to the individual findings and evidence.
+**Agreed design.** A [rubric](https://moonrockz.github.io/mission-control#rubric) defines how to assess something. Applying it produces a [scorecard](https://moonrockz.github.io/mission-control#scorecard). A rubric can include other rubrics. The resulting scorecard must let a reader follow each contribution back to the individual findings and evidence.
 
 ## Follow a readiness assessment
 
@@ -25,7 +25,7 @@ Keep assessment coverage visible at every level. A strong document score alone c
 
 ## Count a shared finding once
 
-By default, a [finding](https://moonrockz.org/mission-control#finding) contributes at most one penalty to a combined score, however many paths through nested rubrics lead to it. Each affected scorecard explains the consequence for its own assessment. The combined scorecard shows which deduction counted and why. An organization can explicitly choose cumulative penalties in its rubric. In that case, show the policy and each deduction.
+By default, a [finding](https://moonrockz.github.io/mission-control#finding) contributes at most one penalty to a combined score, however many paths through nested rubrics lead to it. Each affected scorecard explains the consequence for its own assessment. The combined scorecard shows which deduction counted and why. An organization can explicitly choose cumulative penalties in its rubric. In that case, show the policy and each deduction.
 
 Suppose one link to the definition of “Account” breaks. Link integrity reports the broken reference. Domain clarity and traceability can both explain what the reader can no longer verify. All three point to the same finding. The author can follow it back to one edit and recheck all three consequences.
 
@@ -37,10 +37,10 @@ Give each finding a stable identifier. Preserve the reporting check, assessed su
 
 | Relationship | Example | Scoring consequence |
 | --- | --- | --- |
-| Duplicate — [duplicate-of](https://moonrockz.org/mission-control#duplicate-of) | Two checks report the same broken “Account” link in the same requirement. | Keep both reports and count one penalty by default. |
-| Related — [shares-cause-with](https://moonrockz.org/mission-control#shares-cause-with) | Removing one definition breaks separate links in a PRD and an ERD. | Group the repair and score each occurrence separately. |
-| Recurring — [recurrence-of](https://moonrockz.org/mission-control#recurrence-of) | A check confirms that the link works after a fix. A later edit breaks it again. | Give the new occurrence its own identity and link back to the resolved one. Score only the current occurrence in the new assessment. |
-| Independent — [independent-of](https://moonrockz.org/mission-control#independent-of) | Two checks report “Account” links. One fails because of a typo and the other because an unrelated definition was removed. | Score and address the problems separately. |
+| Duplicate — [duplicate-of](https://moonrockz.github.io/mission-control#duplicate-of) | Two checks report the same broken “Account” link in the same requirement. | Keep both reports and count one penalty by default. |
+| Related — [shares-cause-with](https://moonrockz.github.io/mission-control#shares-cause-with) | Removing one definition breaks separate links in a PRD and an ERD. | Group the repair and score each occurrence separately. |
+| Recurring — [recurrence-of](https://moonrockz.github.io/mission-control#recurrence-of) | A check confirms that the link works after a fix. A later edit breaks it again. | Give the new occurrence its own identity and link back to the resolved one. Score only the current occurrence in the new assessment. |
+| Independent — [independent-of](https://moonrockz.github.io/mission-control#independent-of) | Two checks report “Account” links. One fails because of a typo and the other because an unrelated definition was removed. | Score and address the problems separately. |
 
 A failed recheck of a still-broken link continues the original problem. A skipped check leaves a gap in the history and cannot establish a fix. Similar wording alone cannot establish a duplicate. An absent relationship leaves the connection unknown.
 
@@ -56,7 +56,7 @@ An authorized reviewer can confirm, reject or correct a match, including an auto
 
 Carry a reviewer's decision forward when the evidence establishes that its relevant inputs are unchanged and current policy permits reuse. Preserve the original decision and record which inputs Mission Control compared for the new revision. Show the reviewer why the decision carried forward or which change or missing evidence requires reassessment.
 
-Suppose a reviewer confirms that two reports refer to the same ambiguous use of “Account” in a [requirement](https://moonrockz.org/mission-control#requirement).
+Suppose a reviewer confirms that two reports refer to the same ambiguous use of “Account” in a [requirement](https://moonrockz.github.io/mission-control#requirement).
 
 - Moving the requirement to a dedicated file can preserve that decision if its identity, the reported occurrence, wording, resolved links and inherited meaning remain unchanged. A new path alone does not require another review.
 - Moving the same words under a section that defines “Account” as a bank account changes the context. Reassess the affected reports. Do the same if the referenced definition changes or the new context cannot be established.

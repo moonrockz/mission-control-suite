@@ -4,7 +4,7 @@ title: Check the offline Account comparison
 description: Test isolated alternatives, evidence gaps, reviewer decisions and a return to a saved forecast.
 owner: Suite maintainers
 status: draft
-artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#test-plan
+artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#test-plan
 environment: A local Mission Control workspace with external network access blocked, no AI, CI or factory configured, and a writable planning store separate from the source files.
 ---
 

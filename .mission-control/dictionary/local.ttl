@@ -1,62 +1,62 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-<https://moonrockz.org/mission-control#assessment> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#assessment> a skos:Concept ;
     skos:definition "An evaluation of an identified subject against criteria, with the evidence, outcome and gaps that explain the result. An assessment alone grants no authority to act."@en ;
     skos:prefLabel "Assessment"@en .
 
-<https://moonrockz.org/mission-control#decision> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#decision> a skos:Concept ;
     skos:definition "A recorded choice by a person or system for a specific subject and purpose. Its authority and applicability depend on the governing policy."@en ;
     skos:prefLabel "Decision"@en .
 
-<https://moonrockz.org/mission-control#evidence> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#evidence> a skos:Concept ;
     skos:definition "A record that supports or challenges a claim about an identified subject. Its source, scope and limits determine what it can establish."@en ;
     skos:prefLabel "Evidence"@en .
 
-<https://moonrockz.org/mission-control#finding> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#finding> a skos:Concept ;
     skos:definition "An observation that a check reports about a particular subject or occurrence. Several scorecards can cite the same observation. The rubric determines its effect on the score."@en ;
     skos:prefLabel "Finding"@en .
 
-<https://moonrockz.org/mission-control#functional-requirement> a skos:Concept ;
-    skos:broader <https://moonrockz.org/mission-control#requirement> ;
+<https://moonrockz.github.io/mission-control#functional-requirement> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#requirement> ;
     skos:definition "A requirement that specifies what a product or system must do for a user or in response to an event."@en ;
     skos:prefLabel "Functional requirement"@en .
 
-<https://moonrockz.org/mission-control#impact-analysis> a skos:Concept ;
-    skos:broader <https://moonrockz.org/mission-control#assessment> ;
+<https://moonrockz.github.io/mission-control#impact-analysis> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#assessment> ;
     skos:definition "An assessment of how a proposed or actual change affects connected subjects. It traces dependencies from a baseline and distinguishes predicted effects, observed effects and gaps in the evidence."@en ;
     skos:prefLabel "Impact analysis"@en .
 
-<https://moonrockz.org/mission-control#implementation-evidence> a skos:Concept ;
-    skos:broader <https://moonrockz.org/mission-control#evidence> ;
+<https://moonrockz.github.io/mission-control#implementation-evidence> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#evidence> ;
     skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
     skos:prefLabel "Implementation evidence"@en .
 
-<https://moonrockz.org/mission-control#non-functional-requirement> a skos:Concept ;
-    skos:broader <https://moonrockz.org/mission-control#requirement> ;
+<https://moonrockz.github.io/mission-control#non-functional-requirement> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#requirement> ;
     skos:definition "A requirement that specifies a quality or constraint on operation, such as response time or the ability to work without a network."@en ;
     skos:prefLabel "Non-functional requirement"@en .
 
-<https://moonrockz.org/mission-control#planning-scenario> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#planning-scenario> a skos:Concept ;
     skos:altLabel "What-if scenario"@en ;
     skos:definition "An identifiable set of hypothetical changes and assumptions relative to a baseline. A team can compare its predicted effects with other alternatives before deciding what to do."@en ;
     skos:prefLabel "Planning scenario"@en .
 
-<https://moonrockz.org/mission-control#requirement> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#requirement> a skos:Concept ;
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
     skos:prefLabel "Requirement"@en .
 
-<https://moonrockz.org/mission-control#requirement-map> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#requirement-map> a skos:Concept ;
     skos:definition "A set of directed links between identified requirements, verification plans and revision-bound implementation evidence. Each relationship has a source, a relation and a target requirement."@en ;
     skos:prefLabel "Requirement map"@en .
 
-<https://moonrockz.org/mission-control#rubric> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#rubric> a skos:Concept ;
     skos:definition "A reusable specification of what to assess and how to combine findings or the results of other rubrics into a scorecard."@en ;
     skos:prefLabel "Rubric"@en .
 
-<https://moonrockz.org/mission-control#scorecard> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#scorecard> a skos:Concept ;
     skos:definition "The result of applying a rubric to a particular subject. It records the outcome and lets a reader trace it to the contributing assessments, findings and evidence."@en ;
     skos:prefLabel "Scorecard"@en .
 
-<https://moonrockz.org/mission-control#suite> a skos:Concept ;
+<https://moonrockz.github.io/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .
