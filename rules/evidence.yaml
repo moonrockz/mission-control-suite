@@ -1,0 +1,18 @@
+pack: implementation-evidence
+vocabulary:
+  - key: revision
+  - key: method
+  - key: evidence_ref
+  - key: limits
+rules:
+  - name: evidence-needs-context
+    severity: error
+    select: { type: Implementation evidence }
+    require: { fields: [revision, method, evidence_ref, limits] }
+tests:
+  - fixture: fixtures/evidence
+    expect:
+      - { rule: evidence-needs-context, path: /missing-revision.md }
+      - { rule: evidence-needs-context, path: /missing-method.md }
+      - { rule: evidence-needs-context, path: /missing-reference.md }
+      - { rule: evidence-needs-context, path: /missing-limits.md }

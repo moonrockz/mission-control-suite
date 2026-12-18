@@ -6,16 +6,53 @@ description: Shared product knowledge, milestones and artifact examples.
 
 # Mission Control Suite
 
+## Implementation evidence
+
+Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
+
+- [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
+- [Local catalog checks at 38c552d and 151757c2](evidence/catalog-38c552d.md) - Local CLI results for pinned terms and a missing decision owner in two repository snapshots.
+
+## Proposals
+
+Ideas awaiting a decision or experiment.
+
+- [Compare task reuse with full verification](proposals/reuse.md) - Proposed experiment to measure savings and detect unsafe reuse before changing required checks.
+
+## Agreed designs and decisions
+
+The intended behavior and its rationale. Agreement alone says nothing about implementation or release.
+
+- [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
+- [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
+- [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.
+- [Share artifact kinds by identifier](decisions/catalog.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
+
+## Products and ownership
+
+Charters describe purpose and responsibility.
+
 - [Mission Control Suite](suite.md) - The shared home for product decisions, terms and delivery outcomes.
 - [Mission Control](products/mission-control.md) - Connect product knowledge to the work and evidence behind it.
 - [Software factory](products/software-factory.md) - Plan and verify delivery across projects and execution environments.
-- [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
+
+## Journeys and plans
+
+These are targets. Check the ledger for results and owner decisions.
+
+- [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
+- [Software factory roadmap](factory-roadmap.md) - A proposed path from a working download to a deliberate Stable promotion.
 - [Delivery](delivery.md) - Connect a product need to a verified result across repositories.
+- [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
 - [Adopt one rule offline](milestones/adopt.md) - A project owner can reuse one shared document kind and test its rule offline.
 - [Run a verified Linux download](milestones/download.md) - A Linux user gets a working Insiders download without waiting for another platform.
-- [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
-- [Share artifact kinds by identifier](decisions/catalog.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
+- [Explain readiness for one download](milestones/readiness.md) - A reviewer can trace a target to its checks, gaps and decision authority.
+- [Promote verified bytes to Stable](milestones/promote.md) - A release owner can promote an optimized artifact and finish remaining targets safely.
+
+## Requirements and test plans
+
+Examples of intent and planned verification.
+
 - [Adopt one artifact kind](examples/prd.md) - Let a project owner reuse a shared term and keep local policy.
 - [Resolve terms offline](examples/erd.md) - Verify the installed vocabulary and preserve project terminology.
 - [Test the catalog journey](examples/test-plan.md) - Check offline reuse, rule selection and workflow evidence.
-- [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.

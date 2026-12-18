@@ -1,5 +1,9 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+<https://moonrockz.org/mission-control#implementation-evidence> a skos:Concept ;
+    skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
+    skos:prefLabel "Implementation evidence"@en .
+
 <https://moonrockz.org/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .

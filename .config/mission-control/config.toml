@@ -1,5 +1,5 @@
 [kb]
-use = ["product", "planning", "./rules/artifacts.yaml"]
+use = ["product", "planning", "./rules/artifacts.yaml", "./rules/evidence.yaml"]
 
 [kb.weight]
 adr-owner = "10"

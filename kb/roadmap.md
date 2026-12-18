@@ -12,4 +12,6 @@ milestones:
 
 # Suite roadmap
 
+The [factory roadmap](factory-roadmap.md) follows the same download milestone through review and promotion.
+
 Confidence here describes the plan. Check the ledger for the owner's decision on [adoption](milestones/adopt.md) or [downloads](milestones/download.md).

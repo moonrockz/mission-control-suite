@@ -22,10 +22,6 @@ Teams using local builds, hosted CI or an existing enterprise pipeline.
 
 It does not require a specific planning framework or take control of an external pipeline.
 
-## Scope
+## Product direction
 
-Try guidance in Mission Control first. Its software factory owns the first version of the milestone guidance. Extract shared behavior after a second use case tests it. The suite's general factory is planned.
-
-The intended core is an embeddable Scala library using Moon-Lander, with event-sourced history and RDF vocabulary. Existing tools and build languages remain usable. GitHub Actions and Jenkins can supply execution and evidence. A fixed enterprise pipeline may own scheduling and decisions. Record that authority explicitly.
-
-Use the factory to build itself and Mission Control to track the results. No hosted scheduler or external retention service is required for this first journey.
+Start in Mission Control and test a second use case before extracting shared behavior. The [architecture design](../designs/factory.md) describes the intended core. The [factory roadmap](../factory-roadmap.md) proposes how to demonstrate it. For the existing workflow definitions, see the [source inspection](../evidence/workflows-473db45b.md).

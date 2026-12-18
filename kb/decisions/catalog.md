@@ -11,7 +11,7 @@ artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#adr
 
 ## Context
 
-A short label can have a local meaning. Mission Control already uses PRD in the BMAD vocabulary. A project may work offline or have its own review process.
+A short label can have a local meaning. The [catalog check](../evidence/catalog-38c552d.md) records how the consumer resolves PRD. A project may work offline or have its own review process.
 
 ## Accepted decision
 

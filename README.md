@@ -6,6 +6,10 @@ Follow a product need from a decision to a checkable outcome. This repository ho
 - **Setting a document policy?** Try one example below. You can keep your current filenames and review process.
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).
 
+## What works today?
+
+Start with [implementation evidence](kb/index.md#implementation-evidence) and check the revision and limits before relying on a result. The [factory roadmap](kb/factory-roadmap.md) describes proposed outcomes. A design can be agreed while its implementation remains unverified.
+
 ## Artifact catalog
 
 Each row links to a working example. The [RDF vocabulary](standards/artifacts/terms.ttl) gives every kind an identifier under `https://moonrockz.org/standards/mission-control/artifacts#`. Append the key in the first column.
@@ -37,6 +41,8 @@ In a scratch copy, remove `owner` from [the ADR](kb/decisions/catalog.md) and ru
 1. **Name the kind.** Use the full IRI in a workflow. In Mission Control, the short label PRD already refers to BMAD. Look up the suite term by its expanded label or IRI.
 2. **Select the documents.** Adapt one entry from the [rule pack](rules/artifacts.yaml). It checks the local frontmatter `type`. The example field `artifact_kind` records the corresponding IRI for readers. It does not automatically create workflow evidence.
 3. **Grade the finding.** Set severity in the rule and points in the [project configuration](.config/mission-control/config.toml). A missing ADR owner costs ten points on the document and raises an error. The score alone grants no approval.
+
+To check the distinction between plans and results, run `mission-control kb rules test rules/evidence.yaml`. The fixture expects four incomplete evidence records to fail. A proposal and a design need none of those fields. The [rule](rules/evidence.yaml) checks for the required fields. A reviewer still has to check that the cited evidence supports the claim.
 
 To inspect the [example workflow](.mission-control/workflows/suite-design.yaml), register this checkout once and run the checks below.
 
