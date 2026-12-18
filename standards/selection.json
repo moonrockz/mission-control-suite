@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "roots": ["moonrockz/mission-control-artifacts@1.0.0"],
+  "roots": ["moonrockz/mission-control-artifacts@0.2.0"],
   "sources": [
     {
-      "id": "moonrockz/mission-control-artifacts@1.0.0",
+      "id": "moonrockz/mission-control-artifacts@0.2.0",
       "directory": "artifacts",
-      "sha256": "e092ea9179eebe82036149f26787c26f88d4eedf8857bacb98d0a8b1d0f53600"
+      "sha256": "a349b30cc4d05dd6ec70a7e97f5636bf6e987c4feb3b88cb4dbe013c95073daa"
     }
   ]
 }

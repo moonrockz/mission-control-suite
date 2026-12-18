@@ -6,16 +6,80 @@ description: Shared product knowledge, milestones and artifact examples.
 
 # Mission Control Suite
 
+## Implementation evidence
+
+Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
+
+- [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
+- [Local catalog checks at 38c552d and 151757c2](evidence/catalog-38c552d.md) - Local CLI results for pinned terms and a missing decision owner in two repository snapshots.
+- [Requirement scorecards at c7a62ae](evidence/requirements-c7a62ae.md) - Local scorecard results for PRDs and ERDs with and without requirement statements.
+- [Requirement formats and OpenSpec mappings at 7b81cad](evidence/formats-7b81cad.md) - Local scorecards and resource facts for grouped, tabular and mixed examples.
+- [Link scoring and requirement relationships at 1ea96ec](evidence/links-1ea96ec.md) - Local scorecard checks for missing files, incorrect references and restored links.
+- [Catalog checks for the impact proposal at 065b12e](evidence/impact-065b12e.md) - Check requirement identities, document scores and relationship validation in a larger bundle.
+- [Engineering catalog checks at 4b30b54](evidence/impact-4b30b54.md) - Local validation of the impact ERD, requirement map and test plan.
+- [ADR scorecards at 89069e7](evidence/decisions-89069e7.md) - Local scores for real decisions, incomplete comparisons and missing rationale.
+- [MADR scorecards at 6491ddc](evidence/madr-6491ddc.md) - Verify option counts and separate rationale scoring after the MADR migration.
+- [Decision confidence checks at 3eb8ef1](evidence/decision-confidence-3eb8ef1.md) - Verify that explaining uncertainty earns equal credit at every confidence level.
+- [ADR filename checks at b0dc0e0](evidence/adr-filenames-b0dc0e0.md) - Measure the penalty for malformed filenames and duplicate ADR numbers.
+- [Journey diagram checks at 2ea838c](evidence/journey-diagrams-2ea838c.md) - Verify one deduction per journey and recovery when a diagram returns.
+- [Scala documentation and RDF checks at dac73ff](evidence/scala-sites-dac73ff.md) - Trace two planned checks through the portable RDF model and verify the three local Laika sites.
+
+## Proposals
+
+Ideas awaiting a decision or experiment.
+
+- [Compare task reuse with full verification](proposals/reuse.md) - Proposed experiment to measure savings and detect unsafe reuse before changing required checks.
+- [Combine scorecards for one document](proposals/scorecards.md) - Help an author see which checks ran and which words still need a precise meaning.
+
+## Agreed designs and decisions
+
+The intended behavior and its rationale. Agreement alone says nothing about implementation or release.
+
+- [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
+- [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
+- [Explain what a change affects](designs/reuse.md) - Share evidence and reassess only the work affected by a change.
+- [Compare predicted and observed impact](designs/impact.md) - Trace a change across products before and after it happens, even without the software factory.
+- [Compare planning scenarios](designs/scenarios.md) - Explore alternatives against a common baseline without changing the workspace.
+- [Compose rubrics and explain results](designs/rubrics.md) - Trace a product assessment through each contributing scorecard to the findings and evidence.
+- [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.
+- [Share artifact kinds by identifier](decisions/0001-share-artifact-kinds-by-identifier.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
+- [Treat RDF as a shared Moonrockz foundation](decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md) - Keep resource identity consistent across products and runtimes.
+- [Reuse Kyo data types in portable RDF](decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) - Share error and absence types while leaving the effect runtime optional.
+
+## Products and ownership
+
+Charters describe purpose and responsibility.
+
 - [Mission Control Suite](suite.md) - The shared home for product decisions, terms and delivery outcomes.
 - [Mission Control](products/mission-control.md) - Connect product knowledge to the work and evidence behind it.
 - [Software factory](products/software-factory.md) - Plan and verify delivery across projects and execution environments.
-- [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
+
+## Journeys and plans
+
+These are targets. Check the ledger for results and owner decisions.
+
+- [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
+- [Software factory roadmap](factory-roadmap.md) - A proposed path from a working download to a deliberate Stable promotion.
 - [Delivery](delivery.md) - Connect a product need to a verified result across repositories.
+- [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
+- [Choose where to require verification](journeys/requirement-impact.md) - A product owner explores two ways to protect publishing before changing a requirement.
+- [Assess a requirement change offline](milestones/requirement-impact.md) - A product owner can compare two changes and explain the consequences before committing to either.
 - [Adopt one rule offline](milestones/adopt.md) - A project owner can reuse one shared document kind and test its rule offline.
 - [Run a verified Linux download](milestones/download.md) - A Linux user gets a working Insiders download without waiting for another platform.
-- [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
-- [Share artifact kinds by identifier](decisions/catalog.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
+- [Explain readiness for one download](milestones/readiness.md) - A reviewer can trace a target to its checks, gaps and decision authority.
+- [Promote verified bytes to Stable](milestones/promote.md) - A release owner can promote an optimized artifact and finish remaining targets safely.
+
+## Requirements and test plans
+
+Proposed requirements and examples of planned verification.
+
+- [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.
+- [Evaluate two requirement changes offline](requirements/requirement-impact-erd.md) - Isolate alternatives, trace effects and preserve the evidence behind a saved forecast.
+- [Trace the impact requirements](requirements/requirement-impact-map.md) - Connect the six product requirements to engineering conditions and planned checks.
+- [Check the offline Account comparison](requirements/requirement-impact-tests.md) - Test isolated alternatives, evidence gaps, reviewer decisions and a return to a saved forecast.
+
 - [Adopt one artifact kind](examples/prd.md) - Let a project owner reuse a shared term and keep local policy.
+- [Trace the owner check](examples/relationships.md) - Follow product intent to engineering requirements, checks and evidence.
 - [Resolve terms offline](examples/erd.md) - Verify the installed vocabulary and preserve project terminology.
+- [Resolve terms without the publisher](examples/catalog-2.md) - Check offline use of the pinned catalog in two repositories.
 - [Test the catalog journey](examples/test-plan.md) - Check offline reuse, rule selection and workflow evidence.
-- [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.

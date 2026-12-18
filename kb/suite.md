@@ -27,6 +27,10 @@ The suite records common decisions. It leaves implementation and release authori
 
 ## How we work
 
+Capture the need, decision, reason and open questions as they emerge. A conversation can change intent without starting implementation. Link a short note to its journey. Expand it into a formal artifact only when a decision or handoff needs more detail.
+
+Keep proposals, designs, decisions and implementation evidence in [separate records](index.md). Accepting an approach does not establish that it shipped. When the implementation changes, preserve the earlier result and add a dated check for the new revision. A missing check means the behavior is unknown.
+
 Start with [one journey](journeys/adopt.md) and its [milestone](milestones/adopt.md). A small fix can use an issue and one check. When several products contribute, link their work to the same milestone and leave the evidence with its producer.
 
 Use the [roadmap](roadmap.md) for intended outcomes and the ledger for observations and owner decisions. A passing document check alone cannot make a decision.

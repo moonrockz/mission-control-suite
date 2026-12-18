@@ -1,0 +1,222 @@
+pack: suite-decisions
+vocabulary:
+  - key: decision-status
+  - key: decision-makers
+  - key: consulted
+  - key: informed
+classify:
+  - name: adr-content
+    in: { type: ADR }
+    rego: |
+      package decision
+
+      # Follow the Markdown outline. Ignore examples in fences and nested quotes.
+      sections := {s.key: s.title | some s in input.parts; s.kind == "section"; s.level == 2}
+      lists := {p.key: p.parent | some p in input.parts; p.kind == "list"}
+      lines := {l.number: trim_space(l.text) | some l in input.lines}
+
+      # Rejoin wrapped prose before reading an outcome or a list item.
+      prose(p) := concat(" ", [trim_space(l.text) |
+        some l in input.lines
+        l.number >= p.first_line
+        l.number <= p.last_line
+      ])
+      name(s) := concat(" ", regex.split("[[:space:]]+", lower(trim_space(s))))
+      substantive(value) if {
+        regex.match("[[:alnum:]]", value)
+        not startswith(trim_space(value), "{")
+        not regex.match("(?i)^[ *_-]*(tbd|todo|tba|n/?a|none|placeholder|option [a-z0-9])[ .!:_*?-]*$", value)
+      }
+
+      facts contains {"part": p.key, "key": "type", "value": "ADR context"} if {
+        some p in input.parts
+        p.kind == "paragraph"
+        sections[p.parent] == "Context and Problem Statement"
+        substantive(lines[p.first_line])
+      }
+
+      items := [{"section": lists[p.parent], "text": trim_space(substring(prose(p), 1, -1))} |
+        some p in input.parts
+        p.kind == "list-item"
+        regex.match("^[-*+] ", lines[p.first_line])
+      ]
+      options := [name(i.text) | some i in items; sections[i.section] == "Considered Options"]
+      unique := {n | some n in options; substantive(n)}
+
+      # Match each reason to its named option. Keep the decision and its
+      # rationale separately scorable even when the reasoning is absent.
+      outcomes := [m |
+        some p in input.parts
+        p.kind == "paragraph"
+        sections[p.parent] == "Decision Outcome"
+        some m in regex.find_all_string_submatch_n("^We (chose|rejected) option \"([^\"]+)\"(.*)$", prose(p), 1)
+      ]
+      chosen := [name(m[2]) | some m in outcomes; m[1] == "chose"]
+      reason(m) if {
+        startswith(m[3], ", because ")
+        substantive(trim_prefix(m[3], ", because "))
+      }
+
+      facts contains {"part": key, "key": "type", "value": "ADR decision"} if {
+        some key, title in sections
+        title == "Decision Outcome"
+        count(chosen) == 1
+        # Membership is scored once under comparison, even if the list is missing.
+        substantive(chosen[0])
+      }
+      facts contains {"part": key, "key": "type", "value": "ADR rationale"} if {
+        some key, title in sections
+        title == "Decision Outcome"
+        some m in outcomes
+        m[1] == "chose"
+        reason(m)
+      }
+
+      balanced(key) if {
+        some good in items
+        good.section == key
+        startswith(good.text, "Good, because ")
+        substantive(trim_prefix(good.text, "Good, because "))
+        some bad in items
+        bad.section == key
+        startswith(bad.text, "Bad, because ")
+        substantive(trim_prefix(bad.text, "Bad, because "))
+      }
+      facts contains {"part": s.key, "key": "type", "value": "ADR consequences"} if {
+        some s in input.parts
+        s.kind == "section"
+        s.level == 3
+        sections[s.parent] == "Decision Outcome"
+        s.title == "Consequences"
+        balanced(s.key)
+      }
+
+      # Score the explanation equally at every confidence level. An ADR
+      # with contradictory ratings needs the author to resolve them.
+      more := {s.key: s.title |
+        some s in input.parts
+        s.kind == "section"
+        s.level == 3
+        sections[s.parent] == "More Information"
+      }
+      ratings := [{"part": p.key, "reason": m[2]} |
+        some p in input.parts
+        p.kind == "paragraph"
+        more[p.parent] == "Decision Confidence"
+        some m in regex.find_all_string_submatch_n("(?i)^(low|medium|high), because (.+)$", prose(p), 1)
+      ]
+      facts contains {"part": r.part, "key": "type", "value": "ADR confidence"} if {
+        count(ratings) == 1
+        r := ratings[0]
+        substantive(r.reason)
+      }
+      facts contains {"part": i.section, "key": "type", "value": "ADR assumption"} if {
+        some i in items
+        more[i.section] == "Assumptions"
+        substantive(i.text)
+      }
+      facts contains {"part": i.section, "key": "type", "value": "ADR trigger"} if {
+        some i in items
+        more[i.section] == "Reconsideration Triggers"
+        some m in regex.find_all_string_submatch_n("(?i)^if (.+), then (.+)$", i.text, 1)
+        substantive(m[1])
+        substantive(m[2])
+      }
+
+      comparisons := [s |
+        some s in input.parts
+        s.kind == "section"
+        s.level == 3
+        sections[s.parent] == "Pros and Cons of the Options"
+      ]
+      facts contains {"part": key, "key": "type", "value": "ADR comparison"} if {
+        some key, title in sections
+        title == "Considered Options"
+        count(unique) >= 2
+        count(unique) == count(options)
+        count(comparisons) == count(unique)
+        {name(s.title) | some s in comparisons; balanced(s.key)} == unique
+        count(outcomes) == count(unique)
+        {name(m[2]) | some m in outcomes} == unique
+        count([m | some m in outcomes; m[1] == "rejected"; not reason(m)]) == 0
+      }
+
+rules:
+  - name: adr-status
+    description: Record document status and decision-status separately.
+    severity: error
+    select: { type: ADR }
+    require: { fields: [status, decision-status] }
+  - name: adr-context
+    description: Explain the problem and constraints under Context and Problem Statement.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR context }, min: 1 }
+  - name: adr-options
+    description: List at least two distinct choices in Considered Options. Match each to its pros, cons and outcome. Explain each rejection.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR comparison }, min: 1 }
+  - name: adr-decision
+    description: Name exactly one choice under Decision Outcome.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR decision }, min: 1 }
+  - name: adr-rationale
+    description: Explain why the selected option won in the choice sentence.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR rationale }, min: 1 }
+  - name: adr-consequences
+    description: List benefits and costs under Consequences within Decision Outcome.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR consequences }, min: 1 }
+  - name: adr-confidence
+    description: Explain one Low, Medium or High assessment under Decision Confidence.
+    severity: warn
+    select: { type: ADR }
+    parts: { of: { type: ADR confidence }, min: 1 }
+  - name: adr-assumptions
+    description: List a condition the choice relies on under Assumptions.
+    severity: warn
+    select: { type: ADR }
+    parts: { of: { type: ADR assumption }, min: 1 }
+  - name: adr-reconsideration
+    description: Under Reconsideration Triggers, list an observable condition and a review action using If ..., then ... .
+    severity: warn
+    select: { type: ADR }
+    parts: { of: { type: ADR trigger }, min: 1 }
+tests:
+  - fixture: fixtures/decisions
+    expect:
+      - { rule: adr-options, path: /one.md }
+      - { rule: adr-options, path: /duplicate.md }
+      - { rule: adr-decision, path: /two-chosen.md }
+      - { rule: adr-decision, path: /no-choice.md }
+      - { rule: adr-rationale, path: /no-choice.md }
+      - { rule: adr-options, path: /no-options.md }
+      - { rule: adr-options, path: /unlisted.md }
+      - { rule: adr-rationale, path: /no-rationale.md }
+      - { rule: adr-consequences, path: /missing-consequence.md }
+      - { rule: adr-options, path: /empty.md }
+      - { rule: adr-options, path: /no-reason.md }
+      - { rule: adr-options, path: /empty-cost.md }
+      - { rule: adr-options, path: /fenced.md }
+      - { rule: adr-options, path: /misplaced.md }
+      - { rule: adr-status, path: /empty.md }
+      - { rule: adr-context, path: /empty.md }
+      - { rule: adr-decision, path: /empty.md }
+      - { rule: adr-rationale, path: /empty.md }
+      - { rule: adr-consequences, path: /empty.md }
+      - { rule: adr-confidence, path: /bare-rating.md }
+      - { rule: adr-confidence, path: /contradictory.md }
+      - { rule: adr-confidence, path: /unassessed.md }
+      - { rule: adr-confidence, path: /example-only.md }
+      - { rule: adr-assumptions, path: /empty-assumption.md }
+      - { rule: adr-assumptions, path: /unassessed.md }
+      - { rule: adr-assumptions, path: /example-only.md }
+      - { rule: adr-reconsideration, path: /missing-action.md }
+      - { rule: adr-reconsideration, path: /missing-condition.md }
+      - { rule: adr-reconsideration, path: /unassessed.md }
+      - { rule: adr-reconsideration, path: /example-only.md }

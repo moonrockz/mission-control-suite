@@ -9,6 +9,8 @@ workstream: /delivery.md
 
 # Run a verified Linux download
 
+**Target outcome.** See the [workflow inspection](../evidence/workflows-473db45b.md) for the verified scope of the existing definitions.
+
 ## Journey
 
 A Linux user chooses an Insiders build, downloads it and checks what they received before running it.

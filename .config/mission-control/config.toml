@@ -1,8 +1,27 @@
 [kb]
-use = ["product", "planning", "./rules/artifacts.yaml"]
+use = ["product", "planning", "./rules/artifacts.yaml", "./rules/decisions.yaml", "./rules/adr-filenames.yaml", "./rules/evidence.yaml", "./rules/journeys.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
 
 [kb.weight]
+adr-filename = "5"
 adr-owner = "10"
+adr-status = "5"
+adr-context = "10"
+adr-options = "25"
+adr-decision = "20"
+adr-rationale = "20"
+adr-consequences = "10"
+adr-confidence = "5"
+adr-assumptions = "5"
+adr-reconsideration = "5"
 prd-outcome = "15"
 erd-verification = "10"
 plan-environment = "5"
+journey-diagram = "5"
+prd-needs-requirement = "25"
+erd-needs-requirement = "25"
+prd-choose-grouped-or-table = "5"
+erd-choose-grouped-or-table = "5"
+link-broken = "10"
+linked-requirement-identity = "10"
+requirement-relationship-target = "10"
+prd-map-change-to-declared-id = "10"

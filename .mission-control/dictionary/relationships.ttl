@@ -1,0 +1,34 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://moonrockz.github.io/mission-control#depends-on> a rdf:Property ;
+    rdfs:comment "A requirement relies on another requirement as a prerequisite. The target is the prerequisite."@en ;
+    rdfs:label "depends-on"@en .
+
+<https://moonrockz.github.io/mission-control#duplicate-of> a rdf:Property ;
+    rdfs:comment "Two findings report the same occurrence of the same problem. Their evidence remains available and they share one penalty by default."@en ;
+    rdfs:label "duplicate-of"@en .
+
+<https://moonrockz.github.io/mission-control#independent-of> a rdf:Property ;
+    rdfs:comment "An assessment established that two findings concern separate problems in the assessed scope. A missing relationship alone leaves independence unknown."@en ;
+    rdfs:label "independent-of"@en .
+
+<https://moonrockz.github.io/mission-control#recurrence-of> a rdf:Property ;
+    rdfs:comment "The source finding reports a new occurrence of a problem after the issue reported by the target finding was resolved."@en ;
+    rdfs:label "recurrence-of"@en .
+
+<https://moonrockz.github.io/mission-control#refines> a rdf:Property ;
+    rdfs:comment "A requirement adds detail or a tighter constraint to another requirement. The source is the more specific requirement."@en ;
+    rdfs:label "refines"@en .
+
+<https://moonrockz.github.io/mission-control#satisfies> a rdf:Property ;
+    rdfs:comment "A claim that an implementation identified by revision-bound evidence meets a requirement within the recorded scope. This relation alone grants no acceptance."@en ;
+    rdfs:label "satisfies"@en .
+
+<https://moonrockz.github.io/mission-control#shares-cause-with> a rdf:Property ;
+    rdfs:comment "Two distinct findings have a common cause. They can be addressed together while retaining separate scoring consequences."@en ;
+    rdfs:label "shares-cause-with"@en .
+
+<https://moonrockz.github.io/mission-control#verifies> a rdf:Property ;
+    rdfs:comment "A test plan identifies a check for a requirement. The relation describes intended coverage and makes no claim that the check ran or passed."@en ;
+    rdfs:label "verifies"@en .

@@ -17,4 +17,4 @@ workstream: /delivery.md
 
 ## Evidence to collect
 
-Use the [test plan](../examples/test-plan.md). Link the suite revision, consuming revision, catalog digest and results for each condition to `milestone:adopt-one-rule`. Keep failed attempts and retries. The suite owner records the outcome after checking each condition.
+See [local catalog results](../evidence/catalog-38c552d.md) for partial evidence. Use the [test plan](../examples/test-plan.md). Link the suite revision, consuming revision, catalog digest and results for each condition to `milestone:adopt-one-rule`. Keep failed attempts and retries. The suite owner records the outcome after checking each condition.

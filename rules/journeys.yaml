@@ -1,0 +1,69 @@
+pack: suite-journeys
+classify:
+  - name: journey-diagrams
+    in: { type: User journey }
+    rego: |
+      package journeys
+
+      # Use Markdown parts so examples inside a larger code block stay examples.
+      # Check for diagram source, leaving rendering and meaning to review.
+      content(lang, body) if {
+        lang in {"mermaid", "mmd", "zenuml"}
+        lines := [s | some s in body; not startswith(s, "%%")]
+        header := "^(flowchart|graph|journey|sequenceDiagram|stateDiagram(-v2)?|swimlane-beta|zenuml|architecture-beta)([[:space:];]|$)"
+        regex.match(header, lines[0])
+        # A flowchart can put the first action after a semicolon.
+        some line in lines
+        some item in split(line, ";")
+        step := trim_space(item)
+        step != ""
+        not startswith(step, "%%")
+        not regex.match(header, step)
+        not regex.match("^(title|section)([[:space:]]|$)", step)
+      }
+      content(lang, body) if {
+        lang in {"plantuml", "puml", "uml"}
+        startswith(body[0], "@startuml")
+        body[count(body) - 1] == "@enduml"
+        some s in body
+        not startswith(s, "@")
+        not startswith(s, "'")
+      }
+      content(lang, body) if {
+        lang in {"bpmn", "bpmn2"}
+        some s in body
+        regex.match("<([a-zA-Z0-9_-]+:)?(process|collaboration)([[:space:]/>]|$)", s)
+        some node in body
+        regex.match("<([a-zA-Z0-9_-]+:)?([a-zA-Z]*(Task|Event|Gateway)|task|subProcess|participant|callActivity)([[:space:]/>]|$)", node)
+      }
+
+      facts contains {"part": p.key, "key": "type", "value": "Journey diagram"} if {
+        some p in input.parts
+        p.kind == "code-block"
+        opening := lower(trim_space(input.lines[p.first_line - 1].text))
+        some m in regex.find_all_string_submatch_n("^(`{3,}|~{3,})[[:space:]]*([a-z0-9]+)([[:space:]]|$)", opening, 1)
+        closing := trim_space(input.lines[p.last_line - 1].text)
+        startswith(closing, m[1])
+        regex.match("^(`+|~+)$", closing)
+        body := [s |
+          some l in array.slice(input.lines, p.first_line, p.last_line - 1)
+          s := trim_space(l.text)
+          s != ""
+        ]
+        content(m[2], body)
+      }
+rules:
+  - name: journey-diagram
+    severity: warn
+    description: Add a diagram showing how the user reaches the outcome alongside the written steps.
+    select: { type: User journey }
+    parts: { of: { type: Journey diagram }, min: 1 }
+tests:
+  - fixture: fixtures/journeys
+    expect:
+      - { rule: journey-diagram, path: /missing.md }
+      - { rule: journey-diagram, path: /empty.md }
+      - { rule: journey-diagram, path: /header-only.md }
+      - { rule: journey-diagram, path: /example.md }
+      - { rule: journey-diagram, path: /unclosed.md }
+      - { rule: journey-diagram, path: /quoted.md }

@@ -1,0 +1,241 @@
+pack: suite-requirements
+vocabulary:
+  - key: category
+  - key: id
+classify:
+  - name: prd-functional-section
+    in: { type: PRD }
+    match: { kind: section, level: 3, title: "Functional requirement: {name}" }
+    assert: { type: Functional requirement, name: "{name}" }
+  - name: prd-non-functional-section
+    in: { type: PRD }
+    match: { kind: section, level: 3, title: "Non-functional requirement: {name}" }
+    assert: { type: Non-functional requirement, name: "{name}" }
+  - name: erd-functional-section
+    in: { type: ERD }
+    match: { kind: section, level: 3, title: "Functional requirement: {name}" }
+    assert: { type: Functional requirement, name: "{name}" }
+  - name: erd-non-functional-section
+    in: { type: ERD }
+    match: { kind: section, level: 3, title: "Non-functional requirement: {name}" }
+    assert: { type: Non-functional requirement, name: "{name}" }
+  - name: functional-statement
+    match: { kind: paragraph, inside: { type: Functional requirement } }
+    assert: { type: Requirement, category: functional }
+  - name: non-functional-statement
+    match: { kind: paragraph, inside: { type: Non-functional requirement } }
+    assert: { type: Requirement, category: non-functional }
+  - name: requirement-tables
+    rego: |
+      package requirements
+
+      # Use parsed Markdown tables so fenced examples and unrelated tables never count.
+      eligible if { some t in input.resource.facts.type; t in {"PRD", "ERD"} }
+      identifier := "^[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)*-[0-9]+$"
+
+      sections := {s.key: s.title | eligible; some s in input.parts; s.kind == "section"; s.level == 2}
+      lines := {l.number: trim_space(l.text) | eligible; some l in input.lines}
+
+      tables contains p if {
+        some p in input.parts
+        p.kind == "table"
+        sections[p.parent] == "Requirements"
+        regex.match("^[|] *ID *[|] *Type *[|] *Requirement *[|]$", lines[p.first_line])
+      }
+
+      table_rows(p) := rows if {
+        rows := [{"part": p.key, "line": l.number, "start": l.start, "end": l.end, "cells": cells} |
+          some l in input.lines
+          l.number >= p.first_line + 2
+          l.number <= p.last_line
+          cells := [trim_space(c) | some c in split(trim_space(l.text), "|")]
+        ]
+      }
+
+      rows := [r | some p in tables; some r in table_rows(p)]
+
+      description(s) if { s != ""; not startswith(s, "[") }
+      description(s) if { regex.match("^[[][^]]+[]][(][^ )]+[.]md[)]$", s) }
+
+      valid(row) if {
+        count(row.cells) == 5
+        row.cells[0] == ""
+        row.cells[4] == ""
+        regex.match(identifier, row.cells[1])
+        lower(row.cells[2]) in {"functional", "non-functional"}
+        description(row.cells[3])
+      }
+
+      valid_rows := [r | some r in rows; valid(r)]
+      facts contains {"part": r.part, "key": "type", "value": "Requirement"} if { some r in valid_rows }
+      facts contains {"part": r.part, "key": "type", "value": "Invalid row"} if {
+        some r in rows
+        not valid(r)
+      }
+
+      # Count a named group once, even if its statement spans several paragraphs.
+      groups := {p.parent | eligible; some p in input.parts; p.kind == "paragraph"; "Requirement" in p.facts.type}
+      facts contains {"part": p.key, "key": "type", "value": "Mixed formats"} if {
+        some p in tables
+        count(groups) > 0
+      }
+
+      ids contains {"id": r.cells[1], "part": r.part, "line": r.line} if {
+        some r in valid_rows
+      }
+      ids contains {"id": id, "part": p.key, "line": p.first_line} if {
+        some p in input.parts
+        p.key in groups
+        id := split(p.title, " ")[2]
+        regex.match(identifier, id)
+      }
+      # A table is one outline part. Bind its IDs to row spans so each is addressable.
+      facts contains {"part": r.part, "key": "requirement-id", "value": r.id} if {
+        some r in ids
+        r.part in groups
+      }
+      facts contains {"part": r.part, "start": r.start, "end": r.end, "key": "requirement-id", "value": r.cells[1]} if {
+        some r in valid_rows
+      }
+      facts contains {"part": r.part, "start": r.start, "end": r.end, "key": "category", "value": lower(r.cells[2])} if {
+        some r in valid_rows
+      }
+      declared_ids := {r.id | some r in ids}
+      facts contains {"part": r.part, "key": "type", "value": "Duplicate ID"} if {
+        count(declared_ids) < count(ids)
+        some r in ids
+        r.line == min([v.line | some v in ids])
+      }
+
+      # Each mapping joins one change link to an ID declared in the same PRD.
+      mappings contains row if {
+        "PRD" in input.resource.facts.type
+        some p in input.parts
+        p.kind == "table"
+        sections[p.parent] == "OpenSpec changes"
+        some row in table_rows(p)
+      }
+      valid_mapping(r) if {
+        count(r.cells) == 4
+        regex.match("^[[][^]]+[]][(].*/openspec/changes/[^ )]+/proposal[.]md[)]$", r.cells[1])
+        r.cells[2] in declared_ids
+      }
+      facts contains {"part": r.part, "key": "type", "value": "Invalid mapping"} if {
+        some r in mappings
+        not valid_mapping(r)
+      }
+      facts contains {"part": r.part, "start": r.start, "end": r.end, "key": "openspec-change", "value": url} if {
+        some r in mappings
+        valid_mapping(r)
+        url := trim_suffix(split(r.cells[1], "](")[1], ")")
+      }
+      facts contains {"part": r.part, "start": r.start, "end": r.end, "key": "requirement-ref", "value": r.cells[2]} if {
+        some r in mappings
+        valid_mapping(r)
+      }
+rules:
+  - name: prd-needs-requirement
+    severity: error
+    select: { type: PRD }
+    parts: { of: { type: Requirement }, min: 1 }
+  - name: erd-needs-requirement
+    severity: error
+    select: { type: ERD }
+    parts: { of: { type: Requirement }, min: 1 }
+  - name: prd-choose-grouped-or-table
+    description: Use grouped sections or a requirements table throughout this document.
+    severity: warn
+    select: { type: PRD }
+    parts: { of: { type: Mixed formats }, min: 0, max: 0 }
+  - name: erd-choose-grouped-or-table
+    description: Use grouped sections or a requirements table throughout this document.
+    severity: warn
+    select: { type: ERD }
+    parts: { of: { type: Mixed formats }, min: 0, max: 0 }
+  - name: invalid-requirement-row
+    severity: error
+    select: {}
+    parts: { of: { type: Invalid row }, min: 0, max: 0 }
+  - name: duplicate-requirement-id
+    severity: error
+    select: {}
+    parts: { of: { type: Duplicate ID }, min: 0, max: 0 }
+  - name: prd-map-change-to-declared-id
+    description: Link a change proposal and name one requirement ID from this PRD.
+    severity: error
+    select: { type: PRD }
+    parts: { of: { type: Invalid mapping }, min: 0, max: 0 }
+  - name: dedicated-requirement-fields
+    severity: error
+    select: { type: Requirement }
+    require: { fields: [id, category] }
+  - name: dedicated-requirement-category
+    severity: error
+    select: { type: Requirement }
+    field: category
+    one-of: [Functional, Non-functional]
+  - name: dedicated-requirement-acceptance
+    severity: error
+    select: { type: Requirement }
+    section: Acceptance criteria
+  - name: linked-requirement-identity
+    severity: error
+    select: {}
+    rego: |
+      package links
+
+      # Classifiers only see one document. Resolve linked rows against the bundle graph here.
+      matches(id, category, target) if {
+        some link in input.document.links
+        link.raw == target
+        link.kind == "doc"
+        some doc in input.documents
+        doc.bundle == link.to_bundle
+        doc.path == link.to_path
+        doc.type == "Requirement"
+        doc.fields.id == id
+        lower(doc.fields.category) == lower(category)
+      }
+
+      deny contains msg if {
+        input.document.type in {"PRD", "ERD"}
+        body := replace(input.document.body, "\r\n", "\n")
+        some section in regex.split("(?m)^## +", body)
+        startswith(section, "Requirements\n")
+        some table in regex.find_n("(?m)^ *[|] *ID *[|] *Type *[|] *Requirement *[|] *(\\n *[|][^\\n]+[|] *)+", section, -1)
+        some line in split(table, "\n")
+        cells := [trim_space(c) | some c in split(trim_space(line), "|")]
+        count(cells) == 5
+        lower(cells[2]) in {"functional", "non-functional"}
+        startswith(cells[3], "[")
+        target := trim_suffix(split(cells[3], "](")[1], ")")
+        some link in input.document.links
+        link.raw == target
+        # The built-in link-broken rule already charges for an unresolved path.
+        link.kind != "broken"
+        not matches(cells[1], cells[2], target)
+        msg := sprintf("Link %s to a Requirement document with the same ID and type.", [cells[1]])
+      }
+tests:
+  - fixture: fixtures/requirements
+    expect:
+      - { rule: prd-needs-requirement, path: /prd-missing.md }
+      - { rule: erd-needs-requirement, path: /erd-missing.md }
+      - { rule: prd-needs-requirement, path: /prd-empty.md }
+      - { rule: erd-needs-requirement, path: /erd-empty.md }
+      - { rule: erd-needs-requirement, path: /erd-unknown.md }
+      - { rule: prd-needs-requirement, path: /prd-missing-name.md }
+      - { rule: erd-needs-requirement, path: /erd-empty-code.md }
+  - fixture: fixtures/formats
+    expect:
+      - { rule: prd-choose-grouped-or-table, path: /prd-mixed.md }
+      - { rule: erd-choose-grouped-or-table, path: /erd-mixed.md }
+      - { rule: linked-requirement-identity, path: /wrong-link.md }
+      - { rule: prd-map-change-to-declared-id, path: /prd-bad-mapping.md }
+      - { rule: duplicate-requirement-id, path: /prd-duplicate.md }
+      - { rule: invalid-requirement-row, path: /erd-bad-row.md }
+      - { rule: erd-needs-requirement, path: /erd-bad-row.md }
+      - { rule: prd-needs-requirement, path: /prd-unrelated.md }
+      - { rule: duplicate-requirement-id, path: /erd-groups-duplicate.md }
+      - { rule: prd-map-change-to-declared-id, path: /prd-trace-wrong-path.md }
+      - { rule: linked-requirement-identity, path: /erd-link-category.md }

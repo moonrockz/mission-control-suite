@@ -1,0 +1,140 @@
+pack: suite-relationships
+classify:
+  - name: trace-rows
+    in: { type: Requirement map }
+    rego: |
+      package trace
+      # Keep the three facts on the same Markdown row for resource view readers.
+      facts contains {"part": p.key, "start": line.start, "end": line.end, "key": key, "value": value} if {
+        some section in input.parts
+        section.kind == "section"
+        section.title == "Relationships"
+        some p in input.parts
+        p.parent == section.key
+        p.kind == "table"
+        some line in input.lines
+        line.number >= p.first_line + 2
+        line.number <= p.last_line
+        cells := split(trim_space(line.text), "|")
+        count(cells) == 5
+        some i, key in ["trace-source", "trace-relation", "trace-target"]
+        value := trim_space(cells[i + 1])
+        value != ""
+      }
+rules:
+  - name: requirement-relationship-target
+    severity: error
+    select: { type: Requirement map }
+    rego: |
+      package tracecheck
+
+      # The bundle graph resolves relative paths. Never open a URL to validate a row.
+      target_path(cell) := path if {
+        startswith(cell, "[")
+        endswith(cell, ")")
+        path := trim_suffix(split(cell, "](")[1], ")")
+      }
+
+      # Index links once per map. Multiple rows can point to the same document.
+      destinations := {edge.raw: json.marshal([edge.to_bundle, edge.to_path]) |
+        some edge in input.document.links
+        edge.kind == "doc"
+      }
+      documents := {json.marshal([doc.bundle, doc.path]): doc |
+        some doc in input.documents
+      }
+      missing := {edge.raw |
+        some edge in input.document.links
+        edge.kind == "broken"
+      }
+
+      linked_doc(cell) := documents[destinations[target_path(cell)]]
+      broken(cell) if { target_path(cell) in missing }
+
+      declared(doc, id) if {
+        doc.type == "Requirement"
+        doc.fields.id == id
+      }
+      declared(doc, id) if {
+        doc.type in {"PRD", "ERD"}
+        some heading in doc.headings
+        regex.match("^(Functional|Non-functional) requirement: ", heading)
+        split(heading, " ")[2] == id
+      }
+      declared(doc, id) if {
+        doc.type in {"PRD", "ERD"}
+        some section in regex.split("(?m)^## +", replace(doc.body, "\r\n", "\n"))
+        startswith(section, "Requirements\n")
+        some line in split(section, "\n")
+        cells := split(trim_space(line), "|")
+        count(cells) == 5
+        trim_space(cells[1]) == id
+        lower(trim_space(cells[2])) in {"functional", "non-functional"}
+        trim_space(cells[3]) != ""
+      }
+
+      requirement(cell) if {
+        id := trim_prefix(split(cell, "](")[0], "[")
+        regex.match("^[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)*-[0-9]+$", id)
+        doc := linked_doc(cell)
+        declared(doc, id)
+      }
+
+      source_ok(cell, relation) if {
+        relation in {"refines", "depends-on"}
+        requirement(cell)
+      }
+      source_ok(cell, "satisfies") if {
+        doc := linked_doc(cell)
+        doc.type == "Implementation evidence"
+        doc.fields.revision != ""
+        doc.fields.evidence_ref != ""
+      }
+      source_ok(cell, "verifies") if {
+        doc := linked_doc(cell)
+        doc.type == "Test Plan"
+      }
+
+      rows := [cells |
+        some section in regex.split("(?m)^## +", replace(input.document.body, "\r\n", "\n"))
+        startswith(section, "Relationships\n")
+        some line in split(section, "\n")
+        startswith(trim_space(line), "|")
+        cells := [trim_space(c) | some c in split(trim_space(line), "|")]
+        cells != ["", "Source", "Relation", "Target", ""]
+        not regex.match("^[ |:-]+$", line)
+      ]
+
+      deny contains "Add a Relationships table with source, relation and target." if { count(rows) == 0 }
+      deny contains "Use three cells with outer pipes in each relationship row." if {
+        some r in rows
+        count(r) != 5
+      }
+      deny contains msg if {
+        some r in rows
+        count(r) == 5
+        not broken(r[3])
+        not requirement(r[3])
+        msg := sprintf("Use a declared requirement ID as target: %s", [r[3]])
+      }
+      deny contains msg if {
+        some r in rows
+        count(r) == 5
+        not broken(r[1])
+        not source_ok(r[1], r[2])
+        msg := sprintf("Check the source and relation: %s %s", [r[1], r[2]])
+      }
+      deny contains msg if {
+        some r in rows
+        count(r) == 5
+        r[1] == r[3]
+        msg := sprintf("A requirement cannot refer to itself here: %s", [r[1]])
+      }
+tests:
+  - fixture: fixtures/relationships
+    expect:
+      - { rule: requirement-relationship-target, path: /unknown-id.md }
+      - { rule: requirement-relationship-target, path: /wrong-kind.md }
+      - { rule: requirement-relationship-target, path: /self.md }
+      - { rule: requirement-relationship-target, path: /unknown-relation.md }
+      - { rule: requirement-relationship-target, path: /wrong-target.md }
