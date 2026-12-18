@@ -33,10 +33,12 @@ Write for someone who may need to reverse the decision. Can they explain
 what mattered then, what the team gave up and which changed assumption
 would lead them to reconsider?
 
-Use `type: ADR` for a decision record. Compare the [two choices for Kyo
-data types](kb/decisions/rdf-data.md) with the [three choices for RDF](kb/decisions/rdf.md).
-Keep undecided ideas in a proposal. An ADR can describe an agreed design
-before it ships. Link implementation evidence separately.
+Copy the [suite MADR template](templates/adr.md) into `kb/decisions/` and
+add its title and description to the [index](kb/index.md). Compare the
+[two choices for Kyo data types](kb/decisions/rdf-data.md) with the
+[three choices for RDF](kb/decisions/rdf.md). Keep open questions in a
+proposal until a decision is made. A draft template will flag gaps until
+you replace the prompts.
 
 **Compare at least two real choices, including the one selected.** Prefer
 three when the team genuinely weighed three. Two can earn full credit.
@@ -44,35 +46,43 @@ Include keeping the current approach only if someone actually considered
 it. If only one path was available, explain the constraint and leave the
 comparison finding visible. Never invent a rejected option to clear it.
 
-| Field or level-two heading | What a reader should learn | Deduction |
+### Use MADR with Mission Control
+
+The suite follows [MADR](https://github.com/adr/madr/blob/main/template/adr-template.md)
+with one metadata adjustment. Mission Control reserves `status` for document
+maturity (`draft`, `stable`, `deprecated`). Use `decision-status` for the MADR
+lifecycle, such as `proposed`, `accepted` or `superseded by ADR-0123`. Set
+`date` to the last decision update. Record the decision makers and, when
+known, who was consulted and informed. Keep `type: ADR` so the rules apply.
+Acceptance alone says nothing about implementation.
+
+| Field or section | What a reader should learn | Deduction |
 | --- | --- | ---: |
 | `owner` | Who can explain or revisit the decision? | 10 |
-| `status` | Where does the decision stand in its lifecycle? | 5 |
-| Context | What problem, constraints and competing priorities drove the decision? | 10 |
-| Options considered | What did each option offer, what would it cost and why was it chosen or rejected? | 25 |
-| Decision or Accepted decision | What exactly did the team choose and where does it apply? | 20 |
-| Rationale | Which constraint tipped the balance over the strongest alternative? | 20 |
-| Consequences | What gets better, what burden remains and what would justify revisiting it? | 10 |
+| `status` and `decision-status` | Where do the document and the decision stand? | 5 |
+| Context and Problem Statement | What problem and constraints drove the decision? | 10 |
+| Considered Options and Pros and Cons of the Options | What did each option offer and cost? Why was each alternative rejected? | 25 |
+| Decision Outcome | What exactly did the team choose? | 20 |
+| Reason in Decision Outcome | Which constraint tipped the balance? | 20 |
+| Consequences | What gets better and what burden remains? | 10 |
 
-Write a paragraph directly under each narrative heading. Under
-`## Options considered`, use one table with these columns in order.
+Write a context paragraph and list the competing priorities under Decision
+Drivers. Use a bullet for each considered option. Repeat its name in a
+level-three heading under Pros and Cons of the Options. Use one paragraph
+per choice in Decision Outcome, following the template's quoted names
+and `because` clauses. State one choice and explain every rejection.
+For each option and for the overall Consequences, include both a
+`Good, because` bullet and a `Bad, because` bullet.
 
-```markdown
-| Option | Benefit | Cost or risk | Outcome | Reason |
-| --- | --- | --- | --- | --- |
-| Pin a copy | Offline use | Manual updates | Chosen | Reviewers need repeatable inputs. |
-| Fetch on demand | Latest rules | Network dependency | Rejected | Disconnected reviews would fail. |
-```
-
-Name each option once. Mark exactly one `Chosen` and the rest `Rejected`.
-Keep each row on one line with outer pipes and avoid pipes inside cells.
-Explain each outcome against the same constraints. The [decision rules](rules/decisions.yaml)
-charge once for an incomplete comparison. The [owner rule](rules/artifacts.yaml)
-and [weights](.config/mission-control/config.toml) are independently configurable.
-Every missing requirement raises an error even if the remaining score is high.
+Use Confirmation to explain how to check the outcome. Link supporting
+records and reconsideration triggers under More Information. These sections
+and Decision Drivers guide the reviewer without adding deductions.
+The [decision rules](rules/decisions.yaml) charge once for an incomplete
+comparison. The [owner rule](rules/artifacts.yaml) and
+[weights](.config/mission-control/config.toml) remain configurable.
 
 **Reviewer check.** Look for two names describing the same choice, a
-strawman alternative, a mismatch between the chosen row and the decision,
+strawman alternative, a mismatch between the outcome and the drivers,
 or a rationale that repeats the choice. Ask for a source when a claim
 depends on a measurement or external constraint. The automated checks
 can verify structure and catch common placeholders. They cannot establish

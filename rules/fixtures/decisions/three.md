@@ -4,30 +4,58 @@ description: Decision rule example.
 type: ADR
 owner: Test team
 status: stable
+decision-status: accepted
 ---
 
 # three
 
-## Context
+## Context and Problem Statement
 
 Reviewers need to repeat a check without a connection.
 
-## Options considered
+## Decision Drivers
 
-| Option | Benefit | Cost or risk | Outcome | Reason |
-| --- | --- | --- | --- | --- |
-| Pin a copy | Works offline | Manual updates | Chosen | Preserves the reviewed input |
-| Fetch on demand | Always current | Requires a network | Rejected | Fails on a disconnected laptop |
-| Copy by hand | Simple setup | Changes go unnoticed | Rejected | Cannot identify the reviewed version |
+* Repeat reviews offline.
+* Keep rules up to date.
 
-## Accepted decision
+## Considered Options
 
-Keep a pinned copy of the rules.
+* Pin a copy
+* Fetch on demand
+* Copy by hand
 
-## Rationale
+## Decision Outcome
 
-Reproducing a review offline matters more than receiving changes immediately.
+We chose option "Pin a copy", because
+reproducing a review offline matters more than receiving changes immediately.
 
-## Consequences
+We rejected option "Fetch on demand", because a disconnected laptop cannot download the rules.
 
-Reviewers can work offline but must check for new versions.
+We rejected option "Copy by hand", because we could not identify the reviewed version.
+
+### Consequences
+
+* Good, because reviewers can work offline.
+* Bad, because they must check for updates.
+
+### Confirmation
+
+Replay a review without a network connection.
+
+## Pros and Cons of the Options
+
+### Pin a copy
+
+* Good, because
+  inputs stay available offline.
+* Bad, because updates need a manual step.
+
+### Fetch on demand
+
+* Good, because rules stay current.
+* Bad, because the review needs a connection.
+
+### Copy by hand
+
+* Good, because setup is simple.
+* Bad, because changes can go unnoticed.

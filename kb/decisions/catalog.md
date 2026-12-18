@@ -4,24 +4,37 @@ title: Share artifact kinds by identifier
 description: Use a versioned RDF vocabulary with a pinned copy in each consumer.
 owner: Suite maintainers
 status: stable
+decision-status: accepted
+date: 2026-12-18
+decision-makers: [Suite maintainers]
 artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#adr
 ---
 
 # Share artifact kinds by identifier
 
-## Context
+## Context and Problem Statement
 
 A project needs to recognize the same artifact across repositories while keeping local terms intact. In Mission Control, PRD already names a BMAD concept. The [catalog check](../evidence/catalog-38c552d.md) records how the consumer resolves it. A team must also be able to repeat a review offline using the definitions in force when the review began.
 
-## Options considered
+## Decision Drivers
 
-| Option | Benefit | Cost or risk | Outcome | Reason |
-| --- | --- | --- | --- | --- |
-| Copy definitions into each project | Each team can edit its copy offline. | Definitions drift independently. | Rejected | Two projects can use the same label without knowing which definition the other reviewed. |
-| Fetch the latest vocabulary during the build | A correction reaches consumers immediately. | Builds depend on network access and a changing source. | Rejected | Repeating a review could silently change its inputs. |
-| Pin a shared vocabulary by digest | Each project can verify its local snapshot offline. | Each update needs a review and a new pin. | Chosen | A reviewer can identify the exact definitions used across repositories. |
+- Recognize the same document kind in every repository.
+- Preserve local terminology and review policies.
+- Repeat reviews offline with the original inputs.
 
-## Accepted decision
+## Considered Options
+
+- Copy definitions into each project
+- Fetch the latest vocabulary during the build
+- Pin a shared vocabulary by digest
+
+## Decision Outcome
+
+We chose option "Pin a shared vocabulary by digest", because the digest fixes the exact definitions used in a review, even offline. A stable IRI distinguishes the suite's product document from the BMAD concept. Reproducing the review matters more than receiving updates immediately.
+
+We rejected option "Copy definitions into each project", because two projects can use the same label without knowing which definition the other reviewed.
+
+We rejected option "Fetch the latest vocabulary during the build", because repeating a review could silently change its inputs.
 
 Give each document kind a stable IRI. Publish the vocabulary here. Consumers review and pin a digest. Keep the BMAD term distinct and relate it to Product Requirements Document. Keep rules, score weights and workflow choices with the adopting project.
 
@@ -31,15 +44,37 @@ Keep Moonrockz catalogs on `0.x.0` while their contracts evolve. Advance the
 minor version when publishing a changed catalog. Preserve the version and
 digest of each existing snapshot.
 
-## Rationale
+### Consequences
 
-Reproducible offline review matters more than receiving updates immediately. The IRI distinguishes the suite's product document from the BMAD concept, and the digest fixes the definitions a particular review used. Neither a short label nor a moving download supplies both guarantees.
+- Good, because teams can share terms and choose their own rules.
+- Bad, because each consumer must verify the publisher and review new pins. A digest alone cannot identify the publisher.
 
-## Consequences
+### Confirmation
 
-Teams can use a common vocabulary while choosing their own rules. They must review the publisher and update their pins deliberately. A digest detects changed bytes but cannot establish who published them. Revisit distribution if maintaining local snapshots prevents teams from adopting necessary corrections.
+Run the [catalog test plan](../examples/test-plan.md) with the network disconnected. Check the snapshot digest and look up both meanings of PRD. The [earlier catalog check](../evidence/catalog-38c552d.md) covers its recorded revision only.
 
-## Adopt the current catalog
+## Pros and Cons of the Options
+
+### Copy definitions into each project
+
+- Good, because each team can edit its copy offline.
+- Bad, because definitions drift independently.
+
+### Fetch the latest vocabulary during the build
+
+- Good, because a correction reaches consumers immediately.
+- Bad, because builds depend on network access and a changing source.
+
+### Pin a shared vocabulary by digest
+
+- Good, because each project can verify its local snapshot offline.
+- Bad, because each update needs a review and a new pin.
+
+## More Information
+
+Revisit distribution if maintaining local snapshots prevents timely corrections.
+
+### Adopt the current catalog
 
 Select `moonrockz/mission-control-artifacts@0.2.0` explicitly. Earlier
 snapshots used higher version numbers. A consumer that already uses the

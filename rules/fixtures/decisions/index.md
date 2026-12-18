@@ -14,6 +14,10 @@ title: Decision checks
 - [no-reason](no-reason.md) - Decision rule example.
 - [empty-cost](empty-cost.md) - Decision rule example.
 - [fenced](fenced.md) - Decision rule example.
-- [empty](empty.md) - Decision rule example.
-- [other-type](other-type.md) - Decision rule example.
 - [misplaced](misplaced.md) - Decision rule example.
+- [empty](empty.md) - Decision rule example.
+- [no-rationale](no-rationale.md) - Decision rule example.
+- [unlisted](unlisted.md) - Decision rule example.
+- [missing-consequence](missing-consequence.md) - Decision rule example.
+- [no-options](no-options.md) - Decision rule example.
+- [other-type](other-type.md) - Decision rule example.

@@ -4,31 +4,50 @@ description: Decision rule example.
 type: ADR
 owner: Test team
 status: stable
+decision-status: accepted
 ---
 
 # misplaced
 
-## Context
+## Context and Problem Statement
 
 Reviewers need to repeat a check without a connection.
 
-## Options considered
+## Decision Drivers
 
-## Notes
+- Repeat reviews offline.
+- Keep rules up to date.
 
-| Option | Benefit | Cost or risk | Outcome | Reason |
-| --- | --- | --- | --- | --- |
-| Pin a copy | Works offline | Manual updates | Chosen | Preserves the reviewed input |
-| Fetch on demand | Always current | Requires a network | Rejected | Fails on a disconnected laptop |
+## Considered Options
 
-## Decision
+- Pin a copy
+- Fetch on demand
 
-Keep a pinned copy of the rules.
+## Decision Outcome
 
-## Rationale
+We chose option "Pin a copy", because reproducing a review offline matters more than receiving changes immediately.
 
-Reproducing a review offline matters more than receiving changes immediately.
+We rejected option "Fetch on demand", because a disconnected laptop cannot download the rules.
 
-## Consequences
+### Consequences
 
-Reviewers can work offline but must check for new versions.
+- Good, because reviewers can work offline.
+- Bad, because they must check for updates.
+
+### Confirmation
+
+Replay a review without a network connection.
+
+## Pros and Cons of the Options
+
+### Pin a copy
+
+- Good, because inputs stay available offline.
+- Bad, because updates need a manual step.
+
+## More Information
+
+### Fetch on demand
+
+- Good, because rules stay current.
+- Bad, because the review needs a connection.

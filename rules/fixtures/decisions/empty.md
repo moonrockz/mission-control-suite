@@ -3,31 +3,45 @@ title: empty
 description: Decision rule example.
 type: ADR
 owner: Test team
+status: stable
 ---
 
 # empty
 
-## Context
+## Context and Problem Statement
 
 TODO
 
-## Options considered
+## Decision Drivers
 
-| Option | Benefit | Cost or risk | Outcome | Reason |
-| --- | --- | --- | --- | --- |
-| Pin a copy | Works offline | Manual updates | Chosen | Preserves the reviewed input |
-| Fetch on demand | Always current | Requires a network | Rejected | Fails on a disconnected laptop |
+- Repeat reviews offline.
+- Keep rules up to date.
 
-## Decision
+## Considered Options
 
-## Rationale
+- Pin a copy
+- Fetch on demand
+
+## Decision Outcome
 
 ```text
-Placeholder explanation.
+We chose option "Pin a copy", because an example is not an outcome.
 ```
 
-## Consequences
+### Consequences
 
-## Notes
+### Confirmation
 
-This paragraph is in the wrong section.
+Replay a review without a network connection.
+
+## Pros and Cons of the Options
+
+### Pin a copy
+
+- Good, because inputs stay available offline.
+- Bad, because updates need a manual step.
+
+### Fetch on demand
+
+- Good, because rules stay current.
+- Bad, because the review needs a connection.
