@@ -294,3 +294,9 @@ If you already have a lock, preserve existing roots in a combined selection and 
 ## Next steps
 
 Browse the [knowledge base](kb/index.md) or check the [first milestone](kb/milestones/adopt.md) against the [test plan](kb/examples/test-plan.md).
+
+## Show interface changes in pull requests
+
+The check covers web UI files, page layouts and site assets. Edits to knowledge pages or Markdown templates alone do not trigger it. Apply the `ui-change` label for a visible change outside the [configured paths](.github/workflows/ui-screenshots.yaml).
+
+Embed a current screenshot under `## Screenshots` in the PR description. Use sample data, descriptive alt text and a short explanation. Show before and after when a comparison helps. The [Moonbase rule](https://github.com/moonrockz/moonbase/blob/53d1c1c04eca37fd7ab0b8fbc9d7a7d351ea9fb9/kb/standards/ui-screenshots.md) checks for an embedded image. Reviewers verify that it loads and shows the change.
