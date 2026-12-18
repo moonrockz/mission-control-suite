@@ -15,10 +15,23 @@ A small team wants to find who owns a decision. It has no separate requirements 
 
 ## Requirements
 
-### Functional requirement: Find an unowned decision
+### Functional requirement: catalog-1 Find an unowned decision
 
-When a project owner checks a decision without an owner, the product shall identify the document and the missing field.
+WHEN a project owner checks a decision without an owner, the product SHALL identify the document and the missing field.
 
-## Success
+#### Acceptance criteria
 
-The team can follow the [adoption journey](../journeys/adopt.md) with one decision file. The choice to use an ADR imposes no obligation to write an ERD or a test plan. Publishing a score or approving a release is outside this requirement.
+- Checking one unowned decision and one unrelated note flags only the decision and names the owner field.
+- Adding the owner clears the finding without requiring a new planning document.
+
+## OpenSpec changes
+
+| Change | Requirement ID |
+| --- | --- |
+| [add-kb-validate-command](https://github.com/moonrockz/mission-control/blob/151757c25259145c658ecbf12e38d18289d04756/openspec/changes/archive/2026-12-01-add-kb-validate-command/proposal.md) | catalog-1 |
+
+The [Required fields check](https://github.com/moonrockz/mission-control/blob/151757c25259145c658ecbf12e38d18289d04756/openspec/changes/archive/2026-12-01-add-kb-validate-command/specs/okf/rule-packs/spec.md#requirement-required-fields-check) explains how a rule detects a missing owner. This mapping records scope only.
+
+## Traceability
+
+For catalog-1, compare the [owner rule at the tested revision](https://github.com/moonrockz/mission-control-suite/blob/38c552d4617f812e7d2e45b3575e0613071214d8/rules/artifacts.yaml) with [test case 2](test-plan.md) and the [observed result](../evidence/catalog-38c552d.md). The prior run covered the example bundle. Repeat the check for a new revision before claiming it applies there.

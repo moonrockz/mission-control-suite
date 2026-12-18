@@ -11,14 +11,15 @@ verification: Compare lookup results in two clean checkouts.
 
 ## Requirements
 
-### Non-functional requirement: Offline operation
+| ID | Type | Requirement |
+| --- | --- | --- |
+| catalog-2 | Non-functional | [Resolve terms offline](catalog-2.md) |
+| catalog-3 | Functional | When a user looks up PRD in Mission Control, the CLI shall return the existing BMAD term without ambiguity. |
 
-With the publisher unreachable, the CLI shall resolve all four catalog IRIs from the committed lock and snapshot in both checkouts without a network request.
+## Acceptance criteria
 
-### Functional requirement: Preserve the local term
+For catalog-2, follow the [disconnected check](catalog-2.md). For catalog-3, require exactly one match for PRD, with the BMAD identifier and no ambiguity warning. The full suite IRI must still resolve separately.
 
-When a user looks up PRD in Mission Control, the CLI shall return the existing BMAD term without ambiguity.
+## Traceability
 
-## Verification
-
-Check the [product outcome](prd.md) with the [test plan](test-plan.md). Select the owner rule by local document type and check that a related term cannot satisfy a workflow contract for a different IRI.
+For catalog-3, compare the [consumer dictionary](https://github.com/moonrockz/mission-control/blob/151757c25259145c658ecbf12e38d18289d04756/.mission-control/dictionary/frameworks/bmad.ttl) with [test case 1](test-plan.md) and the [local lookup result](../evidence/catalog-38c552d.md). See the [product requirement](prd.md) for the user journey.

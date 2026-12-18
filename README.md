@@ -21,23 +21,71 @@ Each row links to a working example. The [RDF vocabulary](standards/artifacts/te
 | `erd` | [Engineering Requirements Document](kb/examples/erd.md) | A verification method and at least one requirement | Error | 10 for verification, 25 for requirements |
 | `test-plan` | [Test Plan](kb/examples/test-plan.md) | A test environment | Warning | 5 |
 
-## Write a requirement
+## Write requirements
 
-In each PRD and ERD, give at least one requirement a level-three heading and a paragraph stating what must hold. Either kind is enough. A functional requirement describes behavior. A non-functional requirement sets a quality or constraint.
+Choose one format per PRD or ERD. Both formats support functional behavior and non-functional constraints. Keep the same ID when editing a statement or moving it to a file. Use a slug and sequence number such as `catalog-1`, unique within the document. Reference the document and ID together across projects.
+
+### Grouped requirements
+
+The [PRD](kb/examples/prd.md) uses a level-three heading per requirement. State the behavior in a paragraph. EARS wording helps separate a trigger from the expected response.
 
 ```markdown
-### Functional requirement: Identify an unowned decision
+## Requirements
 
-The checker shall name the file missing an owner.
+### Functional requirement: catalog-1 Find an unowned decision
 
-### Non-functional requirement: Offline operation
+WHEN a reviewer checks an unowned decision, the checker SHALL identify its file.
 
-The checker shall complete the owner check without a network request.
+#### Acceptance criteria
+
+- The report names the file and the missing owner field.
 ```
 
-The [requirement rules](rules/requirements.yaml) look for a paragraph under either heading pattern. A bare title, a general Requirements section or an example inside a code block cannot satisfy the minimum. Missing requirements raise one error and cost 25 points per document. Set the weights in the [suite configuration](.config/mission-control/config.toml).
+Use `Non-functional requirement:` for a constraint. Existing named groups without an ID still count for presence. Give them an ID before mapping changes to them.
 
-This check measures structure. Reviewers still assess whether the statement is clear and testable. [Implementation evidence](kb/index.md#implementation-evidence) is recorded separately.
+### Requirements table
+
+The [ERD](kb/examples/erd.md) uses this table directly under `## Requirements`. Keep each row on one line and use the columns and outer pipes shown here.
+
+```markdown
+## Requirements
+
+| ID | Type | Requirement |
+| --- | --- | --- |
+| catalog-2 | Non-functional | [Offline operation](catalog-2.md) |
+| catalog-3 | Functional | The CLI shall preserve the local PRD label. |
+```
+
+Inline statements and links can share the table. A [dedicated document](kb/examples/catalog-2.md) uses `type: Requirement`, a matching `id` and `category`, and an Acceptance criteria section. Use a local Markdown link for the entire cell. Move long descriptions or text containing literal pipes into that file.
+
+### Map OpenSpec changes to a PRD
+
+Add an `## OpenSpec changes` table to the PRD. Use one row per change and requirement pair. Repeat either column to map several changes to one requirement or one change to several requirements.
+
+```markdown
+## OpenSpec changes
+
+| Change | Requirement ID |
+| --- | --- |
+| [add-export](https://github.com/acme/app/blob/main/openspec/changes/add-export/proposal.md) | catalog-1 |
+```
+
+Use a revision permalink when available. The [worked example](kb/examples/prd.md) links an archived change. The rule checks the path format and local ID. Review the source to confirm scope. This mapping neither fetches the remote file nor synchronizes its text.
+
+Inspect IDs, change URLs and references with Mission Control. Each mapping row carries `openspec-change` and `requirement-ref` on the same text range. Each declaration has a `requirement-id` on its group or row.
+
+```sh
+mission-control tool call read_resource_view --json-arg '{"path":"kb/examples/prd.md"}' --format jsonl
+```
+
+### Scoring and traceability
+
+- Missing all requirement statements costs 25 points and raises an error.
+- Mixing grouped requirements and a requirements table in one document costs five points once. Follow the warning by moving all entries to either format. Strict validation treats warnings as failures.
+- Duplicate IDs, invalid rows, invalid mappings and inconsistent links raise errors. Check these separately from the numeric score.
+- Record acceptance criteria and link to the implementation, [test plan](kb/examples/test-plan.md) and [verification results](kb/evidence/catalog-38c552d.md). A mapped change or a high document score supplies no proof of fulfillment.
+
+See the [rules](rules/requirements.yaml) and [weights](.config/mission-control/config.toml).
 
 ## Try a rule
 
@@ -50,7 +98,7 @@ mission-control kb validate kb --strict
 mission-control kb rules test rules/artifacts.yaml rules/requirements.yaml
 ```
 
-Expect the definition, a clean knowledge check and two passing fixtures. The examples cover missing fields, both requirement kinds and empty sections.
+Expect the definition, a clean knowledge check and three passing fixtures. They cover missing fields, empty sections, both formats, mixed documents and traceability errors.
 
 In a scratch copy, remove `owner` from [the ADR](kb/decisions/catalog.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
 
