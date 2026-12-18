@@ -6,6 +6,9 @@ description: A product owner explores two ways to protect publishing before chan
 
 # Choose where to require verification
 
+This Account example remains a regression case for the Scala planner.
+For an introduction, start with [Jo's chat at Harbor Desk](harbor-desk.md).
+
 **Proposed journey.** A product owner wants to prevent publishing without a verified external identity. They want to know whether people who only read or draft content would lose access. The workspace and publishing rules below are hypothetical.
 
 ```mermaid

@@ -10,7 +10,17 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 **Agreed design.** A [planning scenario](https://moonrockz.github.io/mission-control#planning-scenario) captures what someone wants to try and the assumptions behind it. [Impact analysis](impact.md) explains what might follow. A scenario can span product and engineering work across the suite.
 
-## Try two alternatives
+## Explore a customer support decision
+
+In [Harbor Desk](../journeys/harbor-desk.md), everyone currently reaches a
+person. Keep that starting point and the same Premium promise for each
+option. Compare drafts for staff, a bot answering first and a choice for
+customers. Ask when Jo reaches a person and what Sam can see at transfer.
+
+The [working comparison](../examples/harbor-desk.md) traces two measures.
+Comparing the three service options in the planner is future work.
+
+## Try two alternatives in the Account regression example
 
 Suppose a product owner wants to prevent an unverified user from publishing. The current definition of “Account” allows a user to have no verified external identity.
 

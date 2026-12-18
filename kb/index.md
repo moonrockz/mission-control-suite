@@ -6,6 +6,14 @@ description: Shared product knowledge, milestones and artifact examples.
 
 # Mission Control Suite
 
+## Start with Harbor Desk
+
+Harbor Desk is our fictional reference product. Read the customer story
+first, then try the same question in Mission Control.
+
+- [Did Jo get help in time?](journeys/harbor-desk.md) - A customer needs a missing lamp and a product owner has to decide when a bot should answer.
+- [Which wait did the report measure?](examples/harbor-desk.md) - Trace the two meanings of reply time in Harbor Desk with the Scala CLI.
+
 ## Implementation evidence
 
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
@@ -29,6 +37,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Explain evidence applicability at 7c5f307](evidence/scala-applicability-7c5f307.md) - Five offline comparisons distinguished a changed Account definition from a change to the accepted reviewer.
 - [Inspect the import gap at 42a5e8b](evidence/scala-gap-42a5e8b.md) - The import gap retained its original assignments and both forecasts while a newer result was available for inspection.
 - [Check the offline journey at f4c9c19](evidence/scala-offline-f4c9c19.md) - The staged CLI kept a missing result, a failure and an unconfirmed pass visible alongside four resolved scope links.
+- [Trace Harbor Desk reply times at 4a3fc0d](evidence/scala-support-4a3fc0d.md) - Two offline comparisons traced the report and Premium promise to different definitions of a reply.
 
 ## Proposals
 
