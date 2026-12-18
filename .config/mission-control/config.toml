@@ -1,5 +1,5 @@
 [kb]
-use = ["product", "planning", "./rules/artifacts.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml"]
+use = ["product", "planning", "./rules/artifacts.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
 
 [kb.weight]
 adr-owner = "10"
@@ -10,3 +10,7 @@ prd-needs-requirement = "25"
 erd-needs-requirement = "25"
 prd-choose-grouped-or-table = "5"
 erd-choose-grouped-or-table = "5"
+link-broken = "10"
+linked-requirement-identity = "10"
+requirement-relationship-target = "10"
+prd-map-change-to-declared-id = "10"

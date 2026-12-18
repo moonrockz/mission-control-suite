@@ -211,6 +211,8 @@ rules:
         target := trim_suffix(split(cells[3], "](")[1], ")")
         some link in input.document.links
         link.raw == target
+        # The built-in link-broken rule already charges for an unresolved path.
+        link.kind != "broken"
         not matches(cells[1], cells[2], target)
         msg := sprintf("Link %s to a Requirement document with the same ID and type.", [cells[1]])
       }

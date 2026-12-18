@@ -12,7 +12,7 @@ environment: Clean local checkouts with Mission Control and its tools CLI.
 ## Cases
 
 1. For catalog-2 and catalog-3 in the [ERD](erd.md), run the [disconnected check](catalog-2.md) and record any limits. In each checkout, verify the installed standards. Look up each full IRI in the installed vocabulary described by the [catalog decision](../decisions/catalog.md) and compare the digest and preferred labels. Check that PRD still resolves to the BMAD term in Mission Control.
-2. For catalog-1 in the [PRD](prd.md), run the incomplete fixture. Expect one finding per missing field. In a temporary copy of the suite, remove the owner from the catalog decision. Expect `adr-owner` only on that document. Restore the owner and expect no finding.
+2. For catalog-1 in the [PRD](prd.md) and catalog-4 and catalog-5 in the [ERD](erd.md), run the incomplete fixture. Expect one finding per missing field. In a temporary copy of the suite, remove the owner from the catalog decision. Expect `adr-owner` only on that document. Restore the owner and expect no finding.
 3. Validate the suite workflow. A Test Plan alone must leave the check result missing. A check result alone must leave owner approval missing.
 
 ## Recording

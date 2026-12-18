@@ -18,6 +18,10 @@
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
     skos:prefLabel "Requirement"@en .
 
+<https://moonrockz.org/mission-control#requirement-map> a skos:Concept ;
+    skos:definition "A set of directed links between identified requirements, verification plans and revision-bound implementation evidence. Each relationship has a source, a relation and a target requirement."@en ;
+    skos:prefLabel "Requirement map"@en .
+
 <https://moonrockz.org/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .

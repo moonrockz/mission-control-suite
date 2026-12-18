@@ -56,6 +56,7 @@ These are targets. Check the ledger for results and owner decisions.
 Examples of intent and planned verification.
 
 - [Adopt one artifact kind](examples/prd.md) - Let a project owner reuse a shared term and keep local policy.
+- [Trace the owner check](examples/relationships.md) - Follow product intent to engineering requirements, checks and evidence.
 - [Resolve terms offline](examples/erd.md) - Verify the installed vocabulary and preserve project terminology.
 - [Resolve terms without the publisher](examples/catalog-2.md) - Check offline use of the pinned catalog in two repositories.
 - [Test the catalog journey](examples/test-plan.md) - Check offline reuse, rule selection and workflow evidence.

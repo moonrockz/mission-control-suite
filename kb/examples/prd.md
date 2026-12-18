@@ -34,4 +34,6 @@ The [Required fields check](https://github.com/moonrockz/mission-control/blob/15
 
 ## Traceability
 
+Follow catalog-1 through the [requirement relationships](relationships.md) to its engineering detail, checks and evidence.
+
 For catalog-1, compare the [owner rule at the tested revision](https://github.com/moonrockz/mission-control-suite/blob/38c552d4617f812e7d2e45b3575e0613071214d8/rules/artifacts.yaml) with [test case 2](test-plan.md) and the [observed result](../evidence/catalog-38c552d.md). The prior run covered the example bundle. Repeat the check for a new revision before claiming it applies there.

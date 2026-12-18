@@ -15,10 +15,14 @@ verification: Compare lookup results in two clean checkouts.
 | --- | --- | --- |
 | catalog-2 | Non-functional | [Resolve terms offline](catalog-2.md) |
 | catalog-3 | Functional | When a user looks up PRD in Mission Control, the CLI shall return the existing BMAD term without ambiguity. |
+| catalog-4 | Functional | When a decision has no owner, validation shall report its path and the missing owner field. |
+| catalog-5 | Functional | The validator shall load the project owner rule for ADR documents. |
 
 ## Acceptance criteria
 
 For catalog-2, follow the [disconnected check](catalog-2.md). For catalog-3, require exactly one match for PRD, with the BMAD identifier and no ambiguity warning. The full suite IRI must still resolve separately.
+
+For catalog-4 and catalog-5, run the validator with the project rules active. A decision missing its owner must produce one `adr-owner` error with the file path and field. Adding the owner must clear it. See the [requirement relationships](relationships.md).
 
 ## Traceability
 

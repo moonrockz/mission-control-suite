@@ -78,11 +78,28 @@ Inspect IDs, change URLs and references with Mission Control. Each mapping row c
 mission-control tool call read_resource_view --json-arg '{"path":"kb/examples/prd.md"}' --format jsonl
 ```
 
+### Trace a requirement across documents
+
+Start from the [owner check example](kb/examples/relationships.md). In a document with `type: Requirement map`, put a table under `## Relationships`. Use local Markdown links for both ends and the exact ID as a requirement link's label.
+
+| Source | Relation | Target |
+| --- | --- | --- |
+| [catalog-4](kb/examples/erd.md) | refines | [catalog-1](kb/examples/prd.md) |
+| [catalog-4](kb/examples/erd.md) | depends-on | [catalog-5](kb/examples/erd.md) |
+| [Owner rule at 38c552d](kb/evidence/catalog-38c552d.md) | satisfies | [catalog-4](kb/examples/erd.md) |
+| [Owner check](kb/examples/test-plan.md) | verifies | [catalog-1](kb/examples/prd.md) |
+
+Read each row from left to right. An engineering requirement can refine a product requirement or depend on a prerequisite. A test plan describes coverage. A satisfaction claim points to the revision and scope of an observed result. A reviewer still needs to check that the result supports the claim.
+
+The [relationship rules](rules/relationships.yaml) expose source, relation and target on the same text range. Inspect the [dictionary](.mission-control/dictionary/relationships.ttl) for the meaning of each relation.
+
 ### Scoring and traceability
 
 - Missing all requirement statements costs 25 points and raises an error.
 - Mixing grouped requirements and a requirements table in one document costs five points once. Follow the warning by moving all entries to either format. Strict validation treats warnings as failures.
-- Duplicate IDs, invalid rows, invalid mappings and inconsistent links raise errors. Check these separately from the numeric score.
+- Each local link that Mission Control reports as broken costs 10 points. Two occurrences cost 20, even if they point to the same file. A missing file incurs no second identity penalty. The check runs offline and does not test external URLs.
+- A link to the wrong requirement ID or category, an invalid relationship or an invalid OpenSpec mapping costs 10 points per finding. Duplicate IDs and malformed requirement rows raise errors independently of the numeric score.
+- Link scoring applies across the knowledge base. A document previously marked unscored can now earn 100 from link checks alone. Read the rubric to see what the score covers.
 - Record acceptance criteria and link to the implementation, [test plan](kb/examples/test-plan.md) and [verification results](kb/evidence/catalog-38c552d.md). A mapped change or a high document score supplies no proof of fulfillment.
 
 See the [rules](rules/requirements.yaml) and [weights](.config/mission-control/config.toml).
@@ -95,10 +112,10 @@ Start in the repository root. The examples were checked with [Mission Control](h
 mission-control-tools standards check
 mission-control dictionary show "Engineering Requirements Document"
 mission-control kb validate kb --strict
-mission-control kb rules test rules/artifacts.yaml rules/requirements.yaml
+mission-control kb rules test rules/artifacts.yaml rules/requirements.yaml rules/relationships.yaml
 ```
 
-Expect the definition, a clean knowledge check and three passing fixtures. They cover missing fields, empty sections, both formats, mixed documents and traceability errors.
+Expect the definition, a clean knowledge check and four passing fixtures. They cover missing fields, empty sections, both formats, mixed documents and traceability errors.
 
 In a scratch copy, remove `owner` from [the ADR](kb/decisions/catalog.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
 
