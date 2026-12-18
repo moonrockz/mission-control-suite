@@ -35,22 +35,21 @@ rules:
         path := trim_suffix(split(cell, "](")[1], ")")
       }
 
-      # Resolve the link first so unrelated documents never repeat the link scan.
-      linked_doc(cell) := doc if {
-        path := target_path(cell)
+      # Index links once per map. Multiple rows can point to the same document.
+      destinations := {edge.raw: json.marshal([edge.to_bundle, edge.to_path]) |
         some edge in input.document.links
-        edge.raw == path
         edge.kind == "doc"
-        some doc in input.documents
-        edge.to_bundle == doc.bundle
-        edge.to_path == doc.path
       }
-
-      broken(cell) if {
+      documents := {json.marshal([doc.bundle, doc.path]): doc |
+        some doc in input.documents
+      }
+      missing := {edge.raw |
         some edge in input.document.links
-        edge.raw == target_path(cell)
         edge.kind == "broken"
       }
+
+      linked_doc(cell) := documents[destinations[target_path(cell)]]
+      broken(cell) if { target_path(cell) in missing }
 
       declared(doc, id) if {
         doc.type == "Requirement"
