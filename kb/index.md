@@ -17,6 +17,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Link scoring and requirement relationships at 1ea96ec](evidence/links-1ea96ec.md) - Local scorecard checks for missing files, incorrect references and restored links.
 - [Catalog checks for the impact proposal at 065b12e](evidence/impact-065b12e.md) - Check requirement identities, document scores and relationship validation in a larger bundle.
 - [Engineering catalog checks at 4b30b54](evidence/impact-4b30b54.md) - Local validation of the impact ERD, requirement map and test plan.
+- [ADR scorecards at 89069e7](evidence/decisions-89069e7.md) - Local scores for real decisions, incomplete comparisons and missing rationale.
 
 ## Proposals
 
