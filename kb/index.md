@@ -24,6 +24,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Journey diagram checks at 2ea838c](evidence/journey-diagrams-2ea838c.md) - Verify one deduction per journey and recovery when a diagram returns.
 - [Scala documentation and RDF checks at dac73ff](evidence/scala-sites-dac73ff.md) - Trace two planned checks through the portable RDF model and verify the three local Laika sites.
 - [Trace mapped requirements at 1f215b5](evidence/scala-trace-1f215b5.md) - A packaged JVM query reproduced all 19 relationships in the two suite maps.
+- [Compare verification scenarios at 4b3a962](evidence/scala-planning-4b3a962.md) - Three local proposals showed how the point of verification changes the predicted effects on access and publishing.
 
 ## Proposals
 
