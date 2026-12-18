@@ -27,6 +27,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Compare verification scenarios at 4b3a962](evidence/scala-planning-4b3a962.md) - Three local proposals showed how the point of verification changes the predicted effects on access and publishing.
 - [Reopen and reassess forecasts at 775771b](evidence/scala-history-775771b.md) - Separate JVM processes preserved the original gap, a failed import check and its passing retry in a local Eventing history.
 - [Explain evidence applicability at 7c5f307](evidence/scala-applicability-7c5f307.md) - Five offline comparisons distinguished a changed Account definition from a change to the accepted reviewer.
+- [Inspect the import gap at 42a5e8b](evidence/scala-gap-42a5e8b.md) - The import gap retained its original assignments and both forecasts while a newer result was available for inspection.
 
 ## Proposals
 
