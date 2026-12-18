@@ -1,0 +1,5 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://moonrockz.org/mission-control#suite> a skos:Concept ;
+    skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
+    skos:prefLabel "Mission Control Suite"@en .

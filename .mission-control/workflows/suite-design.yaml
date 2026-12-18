@@ -1,0 +1,67 @@
+workflow: suite-design
+title: Suite design review
+description: Trace a product outcome through design and verification.
+initial: scope
+stages:
+  - id: scope
+    label: Define the outcome
+    produces:
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#prd
+  - id: design
+    label: Specify the change
+    requires:
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#prd
+    produces:
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#erd
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#adr
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#test-plan
+  - id: verify
+    label: Check the outcome
+    requires:
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#test-plan
+    produces:
+      - kind: check-result
+  - id: decide
+    label: Record the decision
+    requires:
+      - kind: check-result
+    produces:
+      - kind: owner-approval
+transitions:
+  - from: scope
+    to: design
+  - from: design
+    to: verify
+  - from: verify
+    to: decide
+tests:
+  - name: a plan alone leaves verification open
+    stage: verify
+    facts:
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#test-plan
+    expect:
+      produces:
+        check-result: missing
+  - name: a result alone leaves the decision open
+    stage: decide
+    facts:
+      - kind: check-result
+    expect:
+      requires:
+        check-result: present
+      produces:
+        owner-approval: missing
+  - name: a related BMAD term does not satisfy the suite contract
+    stage: design
+    facts:
+      - kind: https://mission-control.local/ns/framework/bmad#prd
+    expect:
+      requires:
+        "https://moonrockz.org/standards/mission-control/artifacts#prd": missing
+  - name: the suite document satisfies the contract
+    stage: design
+    facts:
+      - kind: https://moonrockz.org/standards/mission-control/artifacts#prd
+    expect:
+      requires:
+        "https://moonrockz.org/standards/mission-control/artifacts#prd": present

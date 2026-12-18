@@ -1,0 +1,20 @@
+---
+type: Test Plan
+title: Test the catalog journey
+description: Check offline reuse, rule selection and workflow evidence.
+owner: Suite maintainers
+artifact_kind: https://moonrockz.org/standards/mission-control/artifacts#test-plan
+environment: Clean local checkouts with Mission Control and its tools CLI.
+---
+
+# Test the catalog journey
+
+## Cases
+
+1. In each checkout, verify the installed standards. Look up each full IRI in the installed vocabulary described by the [catalog decision](../decisions/catalog.md) and compare the digest and preferred labels. Check that PRD still resolves to the BMAD term in Mission Control.
+2. Run the incomplete fixture. Expect one finding per missing field. In a temporary copy of the suite, remove the owner from the catalog decision. Expect `adr-owner` only on that document. Restore the owner and expect no finding.
+3. Validate the suite workflow. A Test Plan alone must leave the check result missing. A check result alone must leave owner approval missing.
+
+## Recording
+
+Record the commands, versions, revisions, digest, observed findings and any retry against the [milestone](../milestones/adopt.md). This plan describes intended checks. It contains no pass claim.

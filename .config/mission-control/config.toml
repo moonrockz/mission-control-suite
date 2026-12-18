@@ -1,0 +1,8 @@
+[kb]
+use = ["product", "planning", "./rules/artifacts.yaml"]
+
+[kb.weight]
+adr-owner = "10"
+prd-outcome = "15"
+erd-verification = "10"
+plan-environment = "5"

@@ -1,0 +1,30 @@
+pack: suite-artifacts
+vocabulary:
+  - key: artifact_kind
+  - key: outcome
+  - key: verification
+  - key: environment
+rules:
+  - name: adr-owner
+    severity: error
+    select: { type: ADR }
+    require: { fields: [owner] }
+  - name: prd-outcome
+    severity: error
+    select: { type: PRD }
+    require: { fields: [outcome] }
+  - name: erd-verification
+    severity: error
+    select: { type: ERD }
+    require: { fields: [verification] }
+  - name: plan-environment
+    severity: warn
+    select: { type: Test Plan }
+    require: { fields: [environment] }
+tests:
+  - fixture: fixtures/incomplete
+    expect:
+      - { rule: adr-owner, path: /adr.md }
+      - { rule: prd-outcome, path: /prd.md }
+      - { rule: erd-verification, path: /erd.md }
+      - { rule: plan-environment, path: /test-plan.md }
