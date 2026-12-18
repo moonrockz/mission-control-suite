@@ -19,6 +19,8 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 ## Inspect intent separately from implementation
 
+Use the [shared foundation for reuse](reuse.md) to trace a change in a requirement through review, verification and delivery.
+
 Let a reader switch between proposed changes, agreed direction and implementation evidence for the same product or suite. Show which revision and method each result covers. If a requirement lacks evidence, display the gap. The score of a PRD or ERD describes the document. It cannot establish that its requirements have been delivered.
 
 ## Make responsibility explicit

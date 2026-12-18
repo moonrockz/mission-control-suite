@@ -18,6 +18,8 @@ Use Scala for the strongly typed, embeddable core and as a first-class authoring
 
 ## Preserve the reasoning
 
+Use the [shared foundation for reuse](reuse.md) to explain which task results remain applicable when a revision, input or policy changes.
+
 Use the Moonrockz eventing model as the default backing store. Keep the request, input identities, policy revision, producer, result and decision linked so readers can reconstruct why a task ran. Derive views from events. Use stable RDF identifiers and linked data for shared terms. A project extension should inherit its parent's behavior.
 
 Separate workflow transitions and policy evaluation from storage, timers and scheduling. Share those capabilities with Mission Control and Moon-Lander. Make persistence and integration adapters selectable. The extra boundary costs contract tests, but lets a small team start without operating a cluster.

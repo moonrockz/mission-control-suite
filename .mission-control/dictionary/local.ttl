@@ -1,5 +1,17 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+<https://moonrockz.org/mission-control#assessment> a skos:Concept ;
+    skos:definition "An evaluation of an identified subject against criteria, with the evidence, outcome and gaps that explain the result. An assessment alone grants no authority to act."@en ;
+    skos:prefLabel "Assessment"@en .
+
+<https://moonrockz.org/mission-control#decision> a skos:Concept ;
+    skos:definition "A recorded choice by a person or system for a specific subject and purpose. Its authority and applicability depend on the governing policy."@en ;
+    skos:prefLabel "Decision"@en .
+
+<https://moonrockz.org/mission-control#evidence> a skos:Concept ;
+    skos:definition "A record that supports or challenges a claim about an identified subject. Its source, scope and limits determine what it can establish."@en ;
+    skos:prefLabel "Evidence"@en .
+
 <https://moonrockz.org/mission-control#finding> a skos:Concept ;
     skos:definition "An observation that a check reports about a particular subject or occurrence. Several scorecards can cite the same observation. The rubric determines its effect on the score."@en ;
     skos:prefLabel "Finding"@en .
@@ -10,6 +22,7 @@
     skos:prefLabel "Functional requirement"@en .
 
 <https://moonrockz.org/mission-control#implementation-evidence> a skos:Concept ;
+    skos:broader <https://moonrockz.org/mission-control#evidence> ;
     skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
     skos:prefLabel "Implementation evidence"@en .
 
