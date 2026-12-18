@@ -65,6 +65,9 @@ These are targets. Check the ledger for results and owner decisions.
 Proposed requirements and examples of planned verification.
 
 - [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.
+- [Evaluate two requirement changes offline](requirements/requirement-impact-erd.md) - Isolate alternatives, trace effects and preserve the evidence behind a saved forecast.
+- [Trace the impact requirements](requirements/requirement-impact-map.md) - Connect the six product requirements to engineering conditions and planned checks.
+- [Check the offline Account comparison](requirements/requirement-impact-tests.md) - Test isolated alternatives, evidence gaps, reviewer decisions and a return to a saved forecast.
 
 - [Adopt one artifact kind](examples/prd.md) - Let a project owner reuse a shared term and keep local policy.
 - [Trace the owner check](examples/relationships.md) - Follow product intent to engineering requirements, checks and evidence.

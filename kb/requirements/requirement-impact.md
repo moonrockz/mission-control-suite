@@ -81,4 +81,6 @@ WHILE external services are unavailable, Mission Control SHALL support the entir
 
 ## Scope and delivery
 
+Follow the [requirement map](requirement-impact-map.md) to the proposed [engineering requirements](requirement-impact-erd.md) and [test plan](requirement-impact-tests.md).
+
 This milestone ends with an informed choice or a documented gap. Enacting the policy, contacting participants and running the missing tests are separate activities. Link future implementation changes to these requirement IDs when they exist. No implementation or acceptance result is claimed here.
