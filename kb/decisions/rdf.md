@@ -16,6 +16,26 @@ foundation. Products should be able to exchange linked data and agree on
 the identity of a resource across runtimes. The [artifact catalog](catalog.md)
 and [impact analysis](../designs/impact.md) are two consumers of that capability.
 
+## Repository and module boundaries
+
+Develop the Scala implementation in `moonrockz/rdf-scala`. Mission Control
+Scala will be its first consumer. Keep the library usable independently of
+Mission Control, Moon-Lander and the software factory. Leave the MoonBit
+implementation in Mission Control until there is a concrete reason to extract it.
+
+The first four modules target the JVM, Scala.js and Scala Native from the
+start. A platform can implement a parser without exposing its own types
+through the shared interfaces.
+
+| Planned module | Responsibility |
+| --- | --- |
+| `rdf-core` | Represent RDF terms, triples, quads and datasets. |
+| `rdf-vocabulary` | Define typed vocabularies and support extensions. |
+| `rdf-query` | Match and traverse graphs in memory. |
+| `rdf-io` | Define contracts for reading and writing RDF. |
+| `rdf-rdf4j` | Adapt the existing JVM Turtle reader to the shared contracts. |
+| `rdf-conformance` | Check common behavior across runtimes and adapters. |
+
 ## Why
 
 A product owner should be able to follow the same requirement from a
@@ -38,6 +58,6 @@ same blank node label for different things.
 
 ## Open choices
 
-Decide how to package the Scala implementation and which parsers to reuse.
-The decision leaves room for RDF4J, Apache Jena and other platform libraries.
-Cross-platform support remains to be demonstrated.
+Parsers for Scala.js and Scala Native remain open. Consider Apache Jena
+when a specific use case calls for it. Verify each runtime against shared
+examples and report parser coverage separately from graph operations.
