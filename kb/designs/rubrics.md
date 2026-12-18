@@ -52,6 +52,18 @@ If both reports name the same missing definition but one omits the link location
 
 An authorized reviewer can confirm, reject or correct a match, including an automatic one. Use the [event history](factory.md) to preserve the original assessment. Append the decision with the finding identifiers, supporting evidence, reviewer or policy revision and rationale. If a correction changes the score, show the revised assessment alongside the original and explain the difference.
 
+## Reuse a review decision across revisions
+
+Carry a reviewer's decision forward when the evidence establishes that its relevant inputs are unchanged and current policy permits reuse. Preserve the original decision and record which inputs Mission Control compared for the new revision. Show the reviewer why the decision carried forward or which change or missing evidence requires reassessment.
+
+Suppose a reviewer confirms that two reports refer to the same ambiguous use of “Account” in a [requirement](https://moonrockz.org/mission-control#requirement).
+
+- Moving the requirement to a dedicated file can preserve that decision if its identity, the reported occurrence, wording, resolved links and inherited meaning remain unchanged. A new path alone does not require another review.
+- Moving the same words under a section that defines “Account” as a bank account changes the context. Reassess the affected reports. Do the same if the referenced definition changes or the new context cannot be established.
+- Changing only a scoring weight leaves the finding relationship intact. Apply the current rubric to calculate the new score.
+
+Keep the decision tied to the occurrence the reviewer assessed. A recurrence after a confirmed fix is a new occurrence. The previous decision provides history for the reviewer.
+
 ## Choose the largest weighted penalty
 
 When several scorecards cite the same finding, compare their deductions in points on the combined score. Apply the weights along each path to the parent rubric before comparing. By default, count the largest resulting deduction once, even when several paths tie. Evaluation order cannot change the result. A parent rubric can explicitly override this default.
@@ -68,4 +80,4 @@ Link integrity has the largest effect on the combined score. The parent deducts 
 
 ## Open decisions
 
-The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. When can a later revision reuse a reviewer's decision about two findings?
+The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open.
