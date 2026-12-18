@@ -20,6 +20,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [ADR scorecards at 89069e7](evidence/decisions-89069e7.md) - Local scores for real decisions, incomplete comparisons and missing rationale.
 - [MADR scorecards at 6491ddc](evidence/madr-6491ddc.md) - Verify option counts and separate rationale scoring after the MADR migration.
 - [Decision confidence checks at 3eb8ef1](evidence/decision-confidence-3eb8ef1.md) - Verify that explaining uncertainty earns equal credit at every confidence level.
+- [ADR filename checks at b0dc0e0](evidence/adr-filenames-b0dc0e0.md) - Measure the penalty for malformed filenames and duplicate ADR numbers.
 
 ## Proposals
 
