@@ -15,6 +15,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Requirement scorecards at c7a62ae](evidence/requirements-c7a62ae.md) - Local scorecard results for PRDs and ERDs with and without requirement statements.
 - [Requirement formats and OpenSpec mappings at 7b81cad](evidence/formats-7b81cad.md) - Local scorecards and resource facts for grouped, tabular and mixed examples.
 - [Link scoring and requirement relationships at 1ea96ec](evidence/links-1ea96ec.md) - Local scorecard checks for missing files, incorrect references and restored links.
+- [Catalog checks for the impact proposal at 065b12e](evidence/impact-065b12e.md) - Check requirement identities, document scores and relationship validation in a larger bundle.
 
 ## Proposals
 
