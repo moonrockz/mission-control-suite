@@ -52,6 +52,8 @@ These are targets. Check the ledger for results and owner decisions.
 - [Software factory roadmap](factory-roadmap.md) - A proposed path from a working download to a deliberate Stable promotion.
 - [Delivery](delivery.md) - Connect a product need to a verified result across repositories.
 - [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
+- [Choose where to require verification](journeys/requirement-impact.md) - A product owner explores two ways to protect publishing before changing a requirement.
+- [Assess a requirement change offline](milestones/requirement-impact.md) - A product owner can compare two changes and explain the consequences before committing to either.
 - [Adopt one rule offline](milestones/adopt.md) - A project owner can reuse one shared document kind and test its rule offline.
 - [Run a verified Linux download](milestones/download.md) - A Linux user gets a working Insiders download without waiting for another platform.
 - [Explain readiness for one download](milestones/readiness.md) - A reviewer can trace a target to its checks, gaps and decision authority.
@@ -59,7 +61,9 @@ These are targets. Check the ledger for results and owner decisions.
 
 ## Requirements and test plans
 
-Examples of intent and planned verification.
+Proposed requirements and examples of planned verification.
+
+- [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.
 
 - [Adopt one artifact kind](examples/prd.md) - Let a project owner reuse a shared term and keep local policy.
 - [Trace the owner check](examples/relationships.md) - Follow product intent to engineering requirements, checks and evidence.
