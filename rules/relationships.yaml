@@ -35,10 +35,13 @@ rules:
         path := trim_suffix(split(cell, "](")[1], ")")
       }
 
-      resolves(cell, doc) if {
+      # Resolve the link first so unrelated documents never repeat the link scan.
+      linked_doc(cell) := doc if {
+        path := target_path(cell)
         some edge in input.document.links
-        edge.raw == target_path(cell)
+        edge.raw == path
         edge.kind == "doc"
+        some doc in input.documents
         edge.to_bundle == doc.bundle
         edge.to_path == doc.path
       }
@@ -74,8 +77,7 @@ rules:
       requirement(cell) if {
         id := trim_prefix(split(cell, "](")[0], "[")
         regex.match("^[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)*-[0-9]+$", id)
-        some doc in input.documents
-        resolves(cell, doc)
+        doc := linked_doc(cell)
         declared(doc, id)
       }
 
@@ -84,15 +86,13 @@ rules:
         requirement(cell)
       }
       source_ok(cell, "satisfies") if {
-        some doc in input.documents
-        resolves(cell, doc)
+        doc := linked_doc(cell)
         doc.type == "Implementation evidence"
         doc.fields.revision != ""
         doc.fields.evidence_ref != ""
       }
       source_ok(cell, "verifies") if {
-        some doc in input.documents
-        resolves(cell, doc)
+        doc := linked_doc(cell)
         doc.type == "Test Plan"
       }
 
