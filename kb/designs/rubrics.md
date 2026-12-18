@@ -31,6 +31,19 @@ Suppose one link to the definition of “Account” breaks. Link integrity repor
 
 Two separate links to the same missing file are two occurrences. Each can incur its own penalty. The [link scoring trial](../evidence/links-1ea96ec.md) illustrates this distinction for document checks. It did not test nested rubrics.
 
+## Identify findings across checks and revisions
+
+Give each finding a stable identifier. Preserve the reporting check, assessed subject, revision and evidence so a reviewer can follow the same problem through multiple reports. Use explicit RDF relationships to explain how findings relate. Only duplicates share a deduction automatically.
+
+| Relationship | Example | Scoring consequence |
+| --- | --- | --- |
+| Duplicate — [duplicate-of](https://moonrockz.org/mission-control#duplicate-of) | Two checks report the same broken “Account” link in the same requirement. | Keep both reports and count one penalty by default. |
+| Related — [shares-cause-with](https://moonrockz.org/mission-control#shares-cause-with) | Removing one definition breaks separate links in a PRD and an ERD. | Group the repair and score each occurrence separately. |
+| Recurring — [recurrence-of](https://moonrockz.org/mission-control#recurrence-of) | A check confirms that the link works after a fix. A later edit breaks it again. | Give the new occurrence its own identity and link back to the resolved one. Score only the current occurrence in the new assessment. |
+| Independent — [independent-of](https://moonrockz.org/mission-control#independent-of) | Two checks report “Account” links. One fails because of a typo and the other because an unrelated definition was removed. | Score and address the problems separately. |
+
+A failed recheck of a still-broken link continues the original problem. A skipped check leaves a gap in the history and cannot establish a fix. Similar wording alone cannot establish a duplicate. An absent relationship leaves the connection unknown.
+
 ## Choose the largest weighted penalty
 
 When several scorecards cite the same finding, compare their deductions in points on the combined score. Apply the weights along each path to the parent rubric before comparing. By default, count the largest resulting deduction once, even when several paths tie. Evaluation order cannot change the result. A parent rubric can explicitly override this default.
@@ -47,4 +60,4 @@ Link integrity has the largest effect on the combined score. The parent deducts 
 
 ## Open decisions
 
-The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. How should independent checks establish that they reported the same finding?
+The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. What evidence should allow Mission Control to mark two reports as duplicates automatically, and when should it ask a reviewer?
