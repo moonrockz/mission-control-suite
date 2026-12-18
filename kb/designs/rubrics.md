@@ -23,6 +23,14 @@ The same domain clarity rubric can assess an engineering requirements document. 
 
 Keep assessment coverage visible at every level. A strong document score alone cannot establish implementation or authorize delivery. See [product and delivery responsibilities](lifecycle.md).
 
+## Count a shared finding once
+
+By default, a [finding](https://moonrockz.org/mission-control#finding) contributes at most one penalty to a combined score, however many paths through nested rubrics lead to it. Each affected scorecard explains the consequence for its own assessment. The combined scorecard shows which deduction counted and why. An organization can explicitly choose cumulative penalties in its rubric. In that case, show the policy and each deduction.
+
+Suppose one link to the definition of “Account” breaks. Link integrity reports the broken reference. Domain clarity and traceability can both explain what the reader can no longer verify. All three point to the same finding. The author can follow it back to one edit and recheck all three consequences.
+
+Two separate links to the same missing file are two occurrences. Each can incur its own penalty. The [link scoring trial](../evidence/links-1ea96ec.md) illustrates this distinction for document checks. It did not test nested rubrics.
+
 ## Open decisions
 
-The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. In particular, if both domain clarity and traceability cite the same broken reference, how should the parent rubric count its effect?
+The [document example](../proposals/scorecards.md) proposes a weighted mean, rules for missing assessments and ways to identify a term in context. These details remain open. If two rubrics assign different penalties to the same finding, which contribution should the combined score use?

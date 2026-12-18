@@ -1,5 +1,9 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+<https://moonrockz.org/mission-control#finding> a skos:Concept ;
+    skos:definition "An observation that a check reports about a particular subject or occurrence. Several scorecards can cite the same observation. The rubric determines its effect on the score."@en ;
+    skos:prefLabel "Finding"@en .
+
 <https://moonrockz.org/mission-control#functional-requirement> a skos:Concept ;
     skos:broader <https://moonrockz.org/mission-control#requirement> ;
     skos:definition "A requirement that specifies what a product or system must do for a user or in response to an event."@en ;
