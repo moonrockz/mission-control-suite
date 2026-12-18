@@ -30,6 +30,7 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
 - [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
 - [Explain what a change affects](designs/reuse.md) - Share evidence and reassess only the work affected by a change.
+- [Compare predicted and observed impact](designs/impact.md) - Trace a change across products before and after it happens, even without the software factory.
 - [Compose rubrics and explain results](designs/rubrics.md) - Trace a product assessment through each contributing scorecard to the findings and evidence.
 - [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.
 - [Share artifact kinds by identifier](decisions/catalog.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.

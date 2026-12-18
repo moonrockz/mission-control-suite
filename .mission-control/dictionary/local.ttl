@@ -21,6 +21,11 @@
     skos:definition "A requirement that specifies what a product or system must do for a user or in response to an event."@en ;
     skos:prefLabel "Functional requirement"@en .
 
+<https://moonrockz.org/mission-control#impact-analysis> a skos:Concept ;
+    skos:broader <https://moonrockz.org/mission-control#assessment> ;
+    skos:definition "An assessment of how a proposed or actual change affects connected subjects. It traces dependencies from a baseline and distinguishes predicted effects, observed effects and gaps in the evidence."@en ;
+    skos:prefLabel "Impact analysis"@en .
+
 <https://moonrockz.org/mission-control#implementation-evidence> a skos:Concept ;
     skos:broader <https://moonrockz.org/mission-control#evidence> ;
     skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
