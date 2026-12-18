@@ -18,6 +18,7 @@ first, then try the same question in Mission Control.
 
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
 
+- [Pack-local Rego helpers at 3ceeb765](evidence/rego-3ceeb765.md) - Four local documentation fixtures passed with inline helpers shared by checks in one rule pack.
 - [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
 - [Local catalog checks at 38c552d and 151757c2](evidence/catalog-38c552d.md) - Local CLI results for pinned terms and a missing decision owner in two repository snapshots.
 - [Requirement scorecards at c7a62ae](evidence/requirements-c7a62ae.md) - Local scorecard results for PRDs and ERDs with and without requirement statements.
@@ -44,6 +45,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 
 Ideas awaiting a decision or experiment.
 
+- [Choose the next delivery thread](proposals/handoffs.md) - Copy one assignment with its owner, starting point, dependencies and acceptance checks.
 - [Compare task reuse with full verification](proposals/reuse.md) - Proposed experiment to measure savings and detect unsafe reuse before changing required checks.
 - [Combine scorecards for one document](proposals/scorecards.md) - Help an author see which checks ran and which words still need a precise meaning.
 
@@ -51,6 +53,9 @@ Ideas awaiting a decision or experiment.
 
 The intended behavior and its rationale. Agreement alone says nothing about implementation or release.
 
+- [Explain who scheduled work and why](designs/execution.md) - Connect task inputs, authority, capacity, attempts and costs to the delivery decision.
+- [Share behavior across implementations](designs/foundations.md) - Set ownership boundaries for the factory, policies, workflows, actors, event history and linked data.
+- [From candidate to recoverable release](designs/release-identity.md) - Keep the same bytes through promotion, late platform delivery and recovery.
 - [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
 - [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
 - [Explain what a change affects](designs/reuse.md) - Share evidence and reassess only the work affected by a change.

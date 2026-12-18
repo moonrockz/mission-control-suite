@@ -8,6 +8,7 @@ Follow a product need from a decision to a checkable outcome. This repository ho
 - **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md), or [illustrate your own journey](#illustrate-a-user-journey).
 - **Setting a document policy?** Try one example below. Choose the checks that fit your project. The ADR filename rule is a separate pack.
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).
+- **Picking up work?** [Choose a handoff](kb/proposals/handoffs.md) for the owning repository, dependencies and acceptance checks.
 
 ## What works today?
 

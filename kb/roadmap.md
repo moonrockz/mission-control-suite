@@ -14,6 +14,8 @@ milestones:
 
 The [factory roadmap](factory-roadmap.md) follows the same download milestone through review and promotion.
 
+Use the [implementation handoffs](proposals/handoffs.md) to choose a starting point and see which experiments can run independently.
+
 Confidence here describes the plan. Check the ledger for the owner's decision on [adoption](milestones/adopt.md) or [downloads](milestones/download.md).
 
 ## Proposed milestone
