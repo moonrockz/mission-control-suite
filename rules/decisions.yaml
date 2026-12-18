@@ -1,0 +1,111 @@
+pack: suite-decisions
+classify:
+  - name: adr-content
+    in: { type: ADR }
+    rego: |
+      package decision
+
+      # Only inspect real Markdown parts. A fenced example is not a decision.
+      sections := {s.key: s.title | some s in input.parts; s.kind == "section"; s.level == 2}
+      lines := {l.number: trim_space(l.text) | some l in input.lines}
+
+      substantive(value) if {
+        regex.match("[[:alnum:]]", value)
+        not regex.match("(?i)^[ *_-]*(tbd|todo|tba|n/?a|none|placeholder|option [a-z0-9])[ .!:_*?-]*$", value)
+      }
+
+      prose := {"Context": "ADR context", "Decision": "ADR decision", "Accepted decision": "ADR decision", "Rationale": "ADR rationale", "Consequences": "ADR consequences"}
+      facts contains {"part": p.key, "key": "type", "value": kind} if {
+        some p in input.parts
+        p.kind == "paragraph"
+        kind := prose[sections[p.parent]]
+        some l in input.lines
+        l.number >= p.first_line
+        l.number <= p.last_line
+        substantive(trim_space(l.text))
+      }
+
+      tables := [p |
+        some p in input.parts
+        p.kind == "table"
+        sections[p.parent] == "Options considered"
+        regex.match("^[|] *Option *[|] *Benefit *[|] *Cost or risk *[|] *Outcome *[|] *Reason *[|]$", lines[p.first_line])
+      ]
+
+      # Keep incomplete and duplicate rows visible. Do not count extra rows
+      # towards the score or award a bonus for inventing a third choice.
+      rows := [cells |
+        some p in tables
+        some l in input.lines
+        l.number >= p.first_line + 2
+        l.number <= p.last_line
+        cells := [trim_space(c) | some c in split(trim_space(l.text), "|")]
+      ]
+
+      complete(row) if {
+        count(row) == 7
+        row[0] == ""
+        row[6] == ""
+        substantive(row[1])
+        substantive(row[2])
+        substantive(row[3])
+        lower(row[4]) in {"chosen", "rejected"}
+        substantive(row[5])
+      }
+
+      facts contains {"part": p.key, "key": "type", "value": "ADR comparison"} if {
+        count(tables) == 1
+        p := tables[0]
+        count(rows) >= 2
+        count([r | some r in rows; complete(r)]) == count(rows)
+        names := {concat(" ", regex.split("[[:space:]]+", lower(r[1]))) | some r in rows}
+        count(names) == count(rows)
+        count([r | some r in rows; lower(r[4]) == "chosen"]) == 1
+      }
+rules:
+  - name: adr-status
+    description: Record the decision's lifecycle status.
+    severity: error
+    select: { type: ADR }
+    require: { fields: [status] }
+  - name: adr-context
+    description: Explain the problem and constraints in a Context paragraph.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR context }, min: 1 }
+  - name: adr-options
+    description: Compare at least two distinct options under Options considered. Give each a benefit, cost or risk, outcome and reason. Mark one Chosen and the others Rejected.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR comparison }, min: 1 }
+  - name: adr-decision
+    description: State the choice in a Decision or Accepted decision paragraph.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR decision }, min: 1 }
+  - name: adr-rationale
+    description: Explain in Rationale which constraints determined the choice.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR rationale }, min: 1 }
+  - name: adr-consequences
+    description: Explain the benefits and accepted costs in a Consequences paragraph.
+    severity: error
+    select: { type: ADR }
+    parts: { of: { type: ADR consequences }, min: 1 }
+tests:
+  - fixture: fixtures/decisions
+    expect:
+      - { rule: adr-options, path: /one.md }
+      - { rule: adr-options, path: /duplicate.md }
+      - { rule: adr-options, path: /two-chosen.md }
+      - { rule: adr-options, path: /no-choice.md }
+      - { rule: adr-options, path: /no-reason.md }
+      - { rule: adr-options, path: /empty-cost.md }
+      - { rule: adr-options, path: /fenced.md }
+      - { rule: adr-options, path: /misplaced.md }
+      - { rule: adr-status, path: /empty.md }
+      - { rule: adr-context, path: /empty.md }
+      - { rule: adr-decision, path: /empty.md }
+      - { rule: adr-rationale, path: /empty.md }
+      - { rule: adr-consequences, path: /empty.md }

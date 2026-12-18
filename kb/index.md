@@ -38,6 +38,7 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Delivery direction](decisions/delivery.md) - Keep delivery decisions separate from the evidence that supports them.
 - [Share artifact kinds by identifier](decisions/catalog.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
 - [Treat RDF as a shared Moonrockz foundation](decisions/rdf.md) - Keep resource identity consistent across products and runtimes.
+- [Reuse Kyo data types in portable RDF](decisions/rdf-data.md) - Share error and absence types while leaving the effect runtime optional.
 
 ## Products and ownership
 

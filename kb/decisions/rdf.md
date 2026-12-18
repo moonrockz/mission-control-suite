@@ -9,12 +9,43 @@ artifact_kind: https://moonrockz.github.io/standards/mission-control/artifacts#a
 
 # Treat RDF as a shared Moonrockz foundation
 
+## Context
+
+A product owner needs the same requirement to have the same identity in
+a browser and in a local tool. Mission Control Scala already reads Turtle
+with RDF4J on the JVM. We want the core graph operations to work on
+Scala.js and Scala Native too. The team has limited time to build and
+maintain parsers, query engines and storage.
+
+## Options considered
+
+| Option | Benefit | Cost or risk | Outcome | Reason |
+| --- | --- | --- | --- | --- |
+| Adopt a JVM library's model throughout | RDF4J already reads our files and Jena offers broader server capabilities. | The shared model would expose Java library types. | Rejected | The browser and native clients need to use the model without a JVM. |
+| Implement the entire stack in Scala | One team controls every layer on every target. | We would maintain parsers and advanced query capabilities before the product needs them. | Rejected | Replacing working libraries would delay the first offline impact comparison. |
+| Own the portable model and adapt existing libraries | Products share identities and graph operations while reusing working parsers. | Adapters can disagree about the same input. | Chosen | We can test shared behavior independently and keep the existing JVM reader. |
+
 ## Accepted decision
 
 Moonrockz will maintain an independent RDF implementation as a shared
 foundation. Products should be able to exchange linked data and agree on
 the identity of a resource across runtimes. The [artifact catalog](catalog.md)
 and [impact analysis](../designs/impact.md) are two consumers of that capability.
+
+## Rationale
+
+The first [impact journey](../journeys/requirement-impact.md) depends on
+distinguishing two meanings of Account and tracing the right relationships.
+Those semantics must travel with the client. The choice of Turtle parser
+can vary by platform. This boundary keeps the first journey small enough
+to test without committing every consumer to a server.
+
+## Consequences
+
+Clients can work directly with the same graph model. We take on the cost
+of conformance tests and of keeping adapters compatible. A passing graph
+test leaves file support on each platform unproven. Revisit an adapter if
+it changes identity or loses information in a round trip.
 
 ## Repository and module boundaries
 
@@ -39,35 +70,8 @@ through the shared interfaces.
 
 ## Effect systems
 
-Keep RDF values, vocabulary definitions and in-memory queries pure Scala.
-The shared modules, including the reader and writer contracts in `rdf-io`,
-may use `Result` for expected errors and `Maybe` for optional values from
-`kyo-data`. Consumers take a dependency on those data types. They can
-still choose their own effect runtime.
-
-Keep the Java Microbenchmark Harness (JMH) out of ordinary dependencies.
-Exclude `org.openjdk.jmh` during resolution and on each Kyo dependency
-in the generated Maven POM. Check both the graph and the runtime JARs
-because exclusions cannot remove embedded classes.
-
-Applications can opt into Kyo to acquire a resource, stream input through
-a parser and release the resource on success, failure or cancellation.
-The integration depends on the shared contracts. The shared modules have
-no runtime dependency on the integration or its effect system.
-
-To verify this boundary, build a small consumer on the JVM, Scala.js and
-Scala Native with only the four shared modules. Check its resolved runtime
-dependencies for effect runtimes and JMH. Construct the same dataset in memory
-and compare the results of the same query on each target. Test resource
-cleanup separately in the Kyo integration.
-
-## Why
-
-A product owner should be able to follow the same requirement from a
-browser or a local tool. Choosing a JVM parser for one application should
-leave that journey open to Scala.js and Scala Native. Owning the shared
-semantics brings a continuing cost in conformance tests and compatibility
-across implementations.
+The [decision on Kyo data types](rdf-data.md) explains why shared modules
+can use `Result` and `Maybe` while callers choose their own effect runtime.
 
 ## Proposed first use
 

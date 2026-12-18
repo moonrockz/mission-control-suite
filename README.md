@@ -22,10 +22,69 @@ Each row links to a working example. The [RDF vocabulary](standards/artifacts/te
 
 | Key | Example | The suite checks for | Severity | Weight |
 | --- | --- | --- | --- | ---: |
-| `adr` | [Architecture Decision Record](kb/decisions/catalog.md) | An owner | Error | 10 |
+| `adr` | [Architecture Decision Record](kb/decisions/catalog.md) | Owner, status, context, options, decision, rationale and consequences | Error | [ADR weights](#explain-an-architecture-decision) |
 | `prd` | [Product Requirements Document](kb/examples/prd.md) | A user outcome and at least one requirement | Error | 15 for the outcome, 25 for requirements |
 | `erd` | [Engineering Requirements Document](kb/examples/erd.md) | A verification method and at least one requirement | Error | 10 for verification, 25 for requirements |
 | `test-plan` | [Test Plan](kb/examples/test-plan.md) | A test environment | Warning | 5 |
+
+## Explain an architecture decision
+
+Write for someone who may need to reverse the decision. Can they explain
+what mattered then, what the team gave up and which changed assumption
+would lead them to reconsider?
+
+Use `type: ADR` for a decision record. Compare the [two choices for Kyo
+data types](kb/decisions/rdf-data.md) with the [three choices for RDF](kb/decisions/rdf.md).
+Keep undecided ideas in a proposal. An ADR can describe an agreed design
+before it ships. Link implementation evidence separately.
+
+**Compare at least two real choices, including the one selected.** Prefer
+three when the team genuinely weighed three. Two can earn full credit.
+Include keeping the current approach only if someone actually considered
+it. If only one path was available, explain the constraint and leave the
+comparison finding visible. Never invent a rejected option to clear it.
+
+| Field or level-two heading | What a reader should learn | Deduction |
+| --- | --- | ---: |
+| `owner` | Who can explain or revisit the decision? | 10 |
+| `status` | Where does the decision stand in its lifecycle? | 5 |
+| Context | What problem, constraints and competing priorities drove the decision? | 10 |
+| Options considered | What did each option offer, what would it cost and why was it chosen or rejected? | 25 |
+| Decision or Accepted decision | What exactly did the team choose and where does it apply? | 20 |
+| Rationale | Which constraint tipped the balance over the strongest alternative? | 20 |
+| Consequences | What gets better, what burden remains and what would justify revisiting it? | 10 |
+
+Write a paragraph directly under each narrative heading. Under
+`## Options considered`, use one table with these columns in order.
+
+```markdown
+| Option | Benefit | Cost or risk | Outcome | Reason |
+| --- | --- | --- | --- | --- |
+| Pin a copy | Offline use | Manual updates | Chosen | Reviewers need repeatable inputs. |
+| Fetch on demand | Latest rules | Network dependency | Rejected | Disconnected reviews would fail. |
+```
+
+Name each option once. Mark exactly one `Chosen` and the rest `Rejected`.
+Keep each row on one line with outer pipes and avoid pipes inside cells.
+Explain each outcome against the same constraints. The [decision rules](rules/decisions.yaml)
+charge once for an incomplete comparison. The [owner rule](rules/artifacts.yaml)
+and [weights](.config/mission-control/config.toml) are independently configurable.
+Every missing requirement raises an error even if the remaining score is high.
+
+**Reviewer check.** Look for two names describing the same choice, a
+strawman alternative, a mismatch between the chosen row and the decision,
+or a rationale that repeats the choice. Ask for a source when a claim
+depends on a measurement or external constraint. The automated checks
+can verify structure and catch common placeholders. They cannot establish
+what the team actually discussed or whether the trade-off was sound.
+
+The [MADR template](https://github.com/adr/madr/blob/main/template/adr-template.md)
+shows how to compare options and justify their outcomes. Its option count
+can vary. The two-choice minimum and weights are suite policy.
+[Michael Nygard's ADR guidance](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+emphasizes the forces behind a decision and its positive and negative effects.
+[Microsoft's ADR guidance](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record)
+also recommends recording rejected options, trade-offs and confidence.
 
 ## Write requirements
 
@@ -118,10 +177,10 @@ Start in the repository root. The examples were checked with [Mission Control](h
 mission-control-tools standards check
 mission-control dictionary show "Engineering Requirements Document"
 mission-control kb validate kb --strict
-mission-control kb rules test rules/artifacts.yaml rules/requirements.yaml rules/relationships.yaml
+mission-control kb rules test rules/*.yaml
 ```
 
-Expect the definition, a clean knowledge check and four passing fixtures. They cover missing fields, empty sections, both formats, mixed documents and traceability errors.
+Expect the definition, a clean knowledge check and six passing fixture sets. They cover decision comparisons, missing fields, evidence, empty sections, both requirement formats, mixed documents and traceability errors.
 
 In a scratch copy, remove `owner` from [the ADR](kb/decisions/catalog.md) and run the knowledge check again. Expect `adr-owner` on that file alone. Restore the owner and repeat the check.
 

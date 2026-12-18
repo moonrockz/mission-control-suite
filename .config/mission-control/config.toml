@@ -1,8 +1,14 @@
 [kb]
-use = ["product", "planning", "./rules/artifacts.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
+use = ["product", "planning", "./rules/artifacts.yaml", "./rules/decisions.yaml", "./rules/evidence.yaml", "./rules/requirements.yaml", "./rules/relationships.yaml"]
 
 [kb.weight]
 adr-owner = "10"
+adr-status = "5"
+adr-context = "10"
+adr-options = "25"
+adr-decision = "20"
+adr-rationale = "20"
+adr-consequences = "10"
 prd-outcome = "15"
 erd-verification = "10"
 plan-environment = "5"
