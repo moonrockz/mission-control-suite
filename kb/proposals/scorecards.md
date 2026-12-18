@@ -37,7 +37,7 @@ In this example the first account belongs to an external provider. The second is
 
 ## Read the result
 
-Keep each scorecard, its findings and its contribution visible. Combine complete, applicable scores by weighted mean. Record the document revision, dictionary version and rubric used. A policy can require a minimum on an individual scorecard independently of the average.
+Keep each scorecard, its findings and its contribution visible. Use a weighted mean for complete, applicable scores, adjusting for [shared findings](../designs/rubrics.md#choose-the-largest-weighted-penalty) so only the largest weighted deduction counts by default. Record the document revision, dictionary version and rubric used. A policy can require a minimum on an individual scorecard independently of the average.
 
 Show the count of evaluated checks over applicable checks for each scorecard. Include the counts even at 100% coverage. Exclude justified inapplicable checks and show why. If a required check cannot run or applicability is unknown, mark the result incomplete and keep available scores visible. Leave a document with no applicable checks unscored.
 
