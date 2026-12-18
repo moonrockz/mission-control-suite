@@ -19,6 +19,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [Engineering catalog checks at 4b30b54](evidence/impact-4b30b54.md) - Local validation of the impact ERD, requirement map and test plan.
 - [ADR scorecards at 89069e7](evidence/decisions-89069e7.md) - Local scores for real decisions, incomplete comparisons and missing rationale.
 - [MADR scorecards at 6491ddc](evidence/madr-6491ddc.md) - Verify option counts and separate rationale scoring after the MADR migration.
+- [Decision confidence checks at 3eb8ef1](evidence/decision-confidence-3eb8ef1.md) - Verify that explaining uncertainty earns equal credit at every confidence level.
 
 ## Proposals
 
