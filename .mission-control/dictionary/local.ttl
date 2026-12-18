@@ -36,6 +36,11 @@
     skos:definition "A requirement that specifies a quality or constraint on operation, such as response time or the ability to work without a network."@en ;
     skos:prefLabel "Non-functional requirement"@en .
 
+<https://moonrockz.org/mission-control#planning-scenario> a skos:Concept ;
+    skos:altLabel "What-if scenario"@en ;
+    skos:definition "An identifiable set of hypothetical changes and assumptions relative to a baseline. A team can compare its predicted effects with other alternatives before deciding what to do."@en ;
+    skos:prefLabel "Planning scenario"@en .
+
 <https://moonrockz.org/mission-control#requirement> a skos:Concept ;
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
     skos:prefLabel "Requirement"@en .

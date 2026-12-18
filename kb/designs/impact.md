@@ -12,6 +12,8 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 ## Before a change
 
+Use [planning scenarios](scenarios.md) to compare alternatives against the same baseline. Each scenario describes a possible change and the assumptions to use in the assessment.
+
 Compare a proposed change with a named baseline. Use the dependency graph and [assessment rules](reuse.md) to show what the change could affect, what remains valid and what is uncertain. Let the reader follow each conclusion back to the relationship and evidence that support it.
 
 For example, suppose a product owner proposes changing the definition of “Account” to require a verified external identity. A linked requirement permits an account without one. Show the conflict, the dependent test plan, the milestone it supports and the people responsible and accountable under [RACI](lifecycle.md). A second product explicitly uses a different dictionary concept for bank accounts. The shared label alone gives no reason to reopen its review.
