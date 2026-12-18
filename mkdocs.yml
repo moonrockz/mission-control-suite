@@ -1,0 +1,22 @@
+site_name: Mission Control Suite
+site_url: https://moonrockz.github.io/mission-control-suite/
+repo_url: https://github.com/moonrockz/mission-control-suite
+repo_name: Artifact catalog on GitHub
+docs_dir: kb
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  links:
+    anchors: warn

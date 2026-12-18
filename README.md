@@ -1,5 +1,7 @@
 # Mission Control Suite
 
+[Browse the suite knowledge base](https://moonrockz.github.io/mission-control-suite/)
+
 Follow a product need from a decision to a checkable outcome. This repository holds the shared dictionary, knowledge base and roadmap for [Mission Control](kb/products/mission-control.md) and its planned [software factory](kb/products/software-factory.md).
 
 - **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md), or [illustrate your own journey](#illustrate-a-user-journey).

@@ -1,3 +1,4 @@
 .DS_Store
 /.mission-control/standards/.writer
 /.mission-control/standards/.stage-*
+/site/
