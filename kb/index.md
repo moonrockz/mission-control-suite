@@ -21,6 +21,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 Ideas awaiting a decision or experiment.
 
 - [Compare task reuse with full verification](proposals/reuse.md) - Proposed experiment to measure savings and detect unsafe reuse before changing required checks.
+- [Combine scorecards for one document](proposals/scorecards.md) - Help an author see which checks ran and which words still need a precise meaning.
 
 ## Agreed designs and decisions
 
