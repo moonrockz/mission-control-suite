@@ -34,7 +34,26 @@ through the shared interfaces.
 | `rdf-query` | Match and traverse graphs in memory. |
 | `rdf-io` | Define contracts for reading and writing RDF. |
 | `rdf-rdf4j` | Adapt the existing JVM Turtle reader to the shared contracts. |
+| `rdf-kyo` | Offer optional Kyo integration for streaming, resource management and persistence. |
 | `rdf-conformance` | Check common behavior across runtimes and adapters. |
+
+## Effect systems
+
+Keep RDF values, vocabulary definitions and in-memory queries pure Scala.
+The shared modules, including the reader and writer contracts in `rdf-io`,
+must work without an effect library. Return expected errors as data so a
+caller can choose how to handle them.
+
+Applications can opt into Kyo to acquire a resource, stream input through
+a parser and release the resource on success, failure or cancellation.
+The integration depends on the shared contracts. The shared modules have
+no runtime dependency on the integration or its effect system.
+
+To verify this boundary, build a small consumer on the JVM, Scala.js and
+Scala Native with only the four shared modules. Check its resolved runtime
+dependencies for effect libraries. Construct the same dataset in memory
+and compare the results of the same query on each target. Test resource
+cleanup separately in the Kyo integration.
 
 ## Why
 
