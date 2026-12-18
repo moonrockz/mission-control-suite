@@ -41,8 +41,14 @@ through the shared interfaces.
 
 Keep RDF values, vocabulary definitions and in-memory queries pure Scala.
 The shared modules, including the reader and writer contracts in `rdf-io`,
-must work without an effect library. Return expected errors as data so a
-caller can choose how to handle them.
+may use `Result` for expected errors and `Maybe` for optional values from
+`kyo-data`. Consumers take a dependency on those data types. They can
+still choose their own effect runtime.
+
+Keep the Java Microbenchmark Harness (JMH) out of ordinary dependencies.
+Exclude `org.openjdk.jmh` during resolution and on each Kyo dependency
+in the generated Maven POM. Check both the graph and the runtime JARs
+because exclusions cannot remove embedded classes.
 
 Applications can opt into Kyo to acquire a resource, stream input through
 a parser and release the resource on success, failure or cancellation.
@@ -51,7 +57,7 @@ no runtime dependency on the integration or its effect system.
 
 To verify this boundary, build a small consumer on the JVM, Scala.js and
 Scala Native with only the four shared modules. Check its resolved runtime
-dependencies for effect libraries. Construct the same dataset in memory
+dependencies for effect runtimes and JMH. Construct the same dataset in memory
 and compare the results of the same query on each target. Test resource
 cleanup separately in the Kyo integration.
 
