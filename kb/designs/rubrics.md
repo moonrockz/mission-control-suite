@@ -23,6 +23,26 @@ The same domain clarity rubric can assess an engineering requirements document. 
 
 Keep assessment coverage visible at every level. A strong document score alone cannot establish implementation or authorize delivery. See [product and delivery responsibilities](lifecycle.md).
 
+## Explain a configuration gap
+
+Use a rule's declared default when available. A missing required parameter
+leaves the check incomplete. An invalid value fails configuration validation
+before evaluation. Both outcomes leave a gap in coverage. Neither earns a
+pass or deducts points from the artifact.
+
+Suppose four checks pass and a fifth requires the project's approved
+domains. Show **Incomplete · 4 of 5 checks evaluated** and identify the
+missing setting. Keep completed results visible. Once the owner supplies
+a valid list, a link outside that list can produce a document finding.
+Preserve the earlier assessment so reviewers can see why coverage changed.
+
+A project can share one approved domain list across rule packs through
+explicit bindings. Matching names alone create no dependency. Let the
+owner trace each affected check back to that list through its pack
+parameter. When the list changes, mark dependent assessments stale and
+show which settings changed. Unrelated results remain eligible for reuse.
+Keep the earlier scorecard tied to the values that produced it.
+
 ## Count a shared finding once
 
 By default, a [finding](https://moonrockz.github.io/mission-control#finding) contributes at most one penalty to a combined score, however many paths through nested rubrics lead to it. Each affected scorecard explains the consequence for its own assessment. The combined scorecard shows which deduction counted and why. An organization can explicitly choose cumulative penalties in its rubric. In that case, show the policy and each deduction.

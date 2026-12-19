@@ -31,6 +31,10 @@
     skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
     skos:prefLabel "Implementation evidence"@en .
 
+<https://moonrockz.github.io/mission-control#knowledge-projection> a skos:Concept ;
+    skos:definition "The view of documents, terms and relationships supplied to a check for a given revision. It preserves the identity of each source so a finding can lead back to it."@en ;
+    skos:prefLabel "Knowledge projection"@en .
+
 <https://moonrockz.github.io/mission-control#non-functional-requirement> a skos:Concept ;
     skos:broader <https://moonrockz.github.io/mission-control#requirement> ;
     skos:definition "A requirement that specifies a quality or constraint on operation, such as response time or the ability to work without a network."@en ;
@@ -40,6 +44,10 @@
     skos:altLabel "What-if scenario"@en ;
     skos:definition "An identifiable set of hypothetical changes and assumptions relative to a baseline. A team can compare its predicted effects with other alternatives before deciding what to do."@en ;
     skos:prefLabel "Planning scenario"@en .
+
+<https://moonrockz.github.io/mission-control#policy-refinement> a skos:Concept ;
+    skos:definition "A change to an inherited policy within the authority granted to a more specific scope. The effective policy records which source supplied each setting."@en ;
+    skos:prefLabel "Policy refinement"@en .
 
 <https://moonrockz.github.io/mission-control#requirement> a skos:Concept ;
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
@@ -52,6 +60,10 @@
 <https://moonrockz.github.io/mission-control#rubric> a skos:Concept ;
     skos:definition "A reusable specification of what to assess and how to combine findings or the results of other rubrics into a scorecard."@en ;
     skos:prefLabel "Rubric"@en .
+
+<https://moonrockz.github.io/mission-control#rule-pack> a skos:Concept ;
+    skos:definition "A named collection of checks and their supporting resources that a project can select together. Each check can report its own findings."@en ;
+    skos:prefLabel "Rule pack"@en .
 
 <https://moonrockz.github.io/mission-control#scorecard> a skos:Concept ;
     skos:definition "The result of applying a rubric to a particular subject. It records the outcome and lets a reader trace it to the contributing assessments, findings and evidence."@en ;

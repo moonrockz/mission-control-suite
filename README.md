@@ -4,9 +4,11 @@
 
 Follow a product need from a decision to a checkable outcome. This repository holds the shared dictionary, knowledge base and roadmap for [Mission Control](kb/products/mission-control.md) and its planned [software factory](kb/products/software-factory.md).
 
+- **New here?** Start with [Jo's missing lamp](kb/journeys/harbor-desk.md). Harbor Desk is our fictional reference product. [Try the Scala comparison](kb/examples/harbor-desk.md) to see how a bot can change a report while a customer still waits for help.
 - **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md), or [illustrate your own journey](#illustrate-a-user-journey).
 - **Setting a document policy?** Try one example below. Choose the checks that fit your project. The ADR filename rule is a separate pack.
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).
+- **Picking up work?** [Choose a handoff](kb/proposals/handoffs.md) for the owning repository, dependencies and acceptance checks.
 
 ## What works today?
 
@@ -33,9 +35,9 @@ Each row links to a working example. The [RDF vocabulary](standards/artifacts/te
 
 Name the person and their goal, then show the path to the outcome before
 the written steps. Keep the text useful for anyone who cannot see the
-diagram. The [adoption journey](kb/journeys/adopt.md) shows what happens
-to two documents. The [proposed verification journey](kb/journeys/requirement-impact.md)
-shows how two policies affect the same people.
+diagram. The [Harbor Desk story](kb/journeys/harbor-desk.md) follows Jo
+through a chat. Keep the explanation of how to use Mission Control in a
+[separate walkthrough](kb/examples/harbor-desk.md).
 
 For `type: User journey`, the [journey rule](rules/journeys.yaml) expects
 at least one diagram in a closed Markdown code block. Use a Mermaid
@@ -48,10 +50,12 @@ A missing diagram raises one `journey-diagram` warning per journey and
 costs [five points by default](.config/mission-control/config.toml).
 Strict validation fails on the warning. A second diagram earns no bonus.
 
-**Review the rendered diagram with the text.** Can you follow the same
-person through each choice and reach the same outcome? In the verification
-journey, check that the saved comparison still shows the original gap
-after a later import check fails. Rendering and agreement with the text
+### Review the rendered diagram with the text
+
+Can you follow the same
+person through each choice and reach the same outcome? In Jo's chat,
+check who replied after eight seconds, who answered after seven minutes
+and why Jo had to repeat the order number. Rendering and agreement with the text
 remain manual checks.
 
 ## Explain an architecture decision
@@ -242,6 +246,10 @@ The [relationship rules](rules/relationships.yaml) expose source, relation and t
 - Record acceptance criteria and link to the implementation, [test plan](kb/examples/test-plan.md) and [verification results](kb/evidence/catalog-38c552d.md). A mapped change or a high document score supplies no proof of fulfillment.
 
 See the [rules](rules/requirements.yaml) and [weights](.config/mission-control/config.toml).
+
+## Change a shared policy
+
+Use the [software factory](SOFTWARE_FACTORY.md) to check a document, rule or vocabulary change before sharing it. See [what both readers should agree on](kb/designs/policy-contracts.md) and the [rule pack proposal](kb/proposals/rule-pack-sources.md) for the proposed authoring experience.
 
 ## Try a rule
 

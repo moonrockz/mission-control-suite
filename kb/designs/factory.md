@@ -10,6 +10,8 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 
 **Agreed design.** This describes how the [software factory](../products/software-factory.md) should work. The [roadmap](../factory-roadmap.md) identifies the outcomes that would demonstrate it.
 
+The [ownership map](foundations.md) identifies shared capabilities and the [execution design](execution.md) shows how to participate in an externally controlled pipeline.
+
 ## Start with an existing build
 
 A contributor should be able to point the factory at a project and inspect its tasks before configuring a service. Use project defaults, show inferred inputs and ask only for missing information that changes a decision. Keep planning and execution usable without AI.

@@ -9,6 +9,8 @@ owner: Suite maintainers
 
 **Agreed policy for the target design.** See the [workflow inspection](../evidence/workflows-473db45b.md) for what the inspected revision actually defines.
 
+Follow [one candidate through recovery](../designs/release-identity.md) or [inspect scheduling and authority](../designs/execution.md) for worked examples and open decisions.
+
 ## Push, review and land
 
 - Work from trunk. A development branch is optional. Dev can serve branch builds. Run checks, tests and Chromium on PRs. Offer smoke tests on request. Run the other browser engines independently on main so a WebKit issue can be assessed separately.

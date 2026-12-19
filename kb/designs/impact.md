@@ -16,7 +16,9 @@ Use [planning scenarios](scenarios.md) to compare alternatives against the same 
 
 Compare a proposed change with a named baseline. Use the dependency graph and [assessment rules](reuse.md) to show what the change could affect, what remains valid and what is uncertain. Let the reader follow each conclusion back to the relationship and evidence that support it.
 
-For example, suppose a product owner proposes changing the definition of “Account” to require a verified external identity. A linked requirement permits an account without one. Show the conflict, the dependent test plan, the milestone it supports and the people responsible and accountable under [RACI](lifecycle.md). A second product explicitly uses a different dictionary concept for bank accounts. The shared label alone gives no reason to reopen its review.
+In [Harbor Desk](../examples/harbor-desk.md), accepting bot replies changes what the first reply report can tell Maya. The Premium promise still depends on a reply from a person. The report alone cannot establish that the shop met its promise.
+
+In the separate [Account regression example](../journeys/requirement-impact.md), suppose a product owner proposes changing the definition of “Account” to require a verified external identity. A linked requirement permits an account without one. Show the conflict, the dependent test plan, the milestone it supports and the people responsible and accountable under [RACI](lifecycle.md). A second product explicitly uses a different dictionary concept for bank accounts. The shared label alone gives no reason to reopen its review.
 
 Where evidence permits, identify affected workflows, releases, builds and generated files. Estimate effort and resource use with the assumptions behind each estimate. If build dependencies are unavailable, show that gap. The owner can still act on the requirements conflict.
 

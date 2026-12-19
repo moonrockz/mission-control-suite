@@ -6,10 +6,21 @@ description: Shared product knowledge, milestones and artifact examples.
 
 # Mission Control Suite
 
+## Start with Harbor Desk
+
+Harbor Desk is our fictional reference product. Read the customer story
+first, then try the same question in Mission Control.
+
+- [Did Jo get help in time?](journeys/harbor-desk.md) - A customer needs a missing lamp and a product owner has to decide when a bot should answer.
+- [Which wait did the report measure?](examples/harbor-desk.md) - Trace the two meanings of reply time in Harbor Desk with the Scala CLI.
+
 ## Implementation evidence
 
+- [Check a shared decision with Mission Control](evidence/policy-authoring.md) - Three edits to the same ADR exposed independent checks for ownership, reasoning and filename layout.
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
 
+- [Check an accepted decision with the MoonBit CLI](evidence/rego-owner-51ab24cb.md) - The missing-owner finding cleared after repair while a separate status warning remained.
+- [Pack-local Rego helpers at 3ceeb765](evidence/rego-3ceeb765.md) - Four local documentation fixtures passed with inline helpers shared by checks in one rule pack.
 - [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
 - [Local catalog checks at 38c552d and 151757c2](evidence/catalog-38c552d.md) - Local CLI results for pinned terms and a missing decision owner in two repository snapshots.
 - [Requirement scorecards at c7a62ae](evidence/requirements-c7a62ae.md) - Local scorecard results for PRDs and ERDs with and without requirement statements.
@@ -23,18 +34,32 @@ Each entry states what was observed, how and at which revision. Source inspectio
 - [ADR filename checks at b0dc0e0](evidence/adr-filenames-b0dc0e0.md) - Measure the penalty for malformed filenames and duplicate ADR numbers.
 - [Journey diagram checks at 2ea838c](evidence/journey-diagrams-2ea838c.md) - Verify one deduction per journey and recovery when a diagram returns.
 - [Scala documentation and RDF checks at dac73ff](evidence/scala-sites-dac73ff.md) - Trace two planned checks through the portable RDF model and verify the three local Laika sites.
+- [Trace mapped requirements at 1f215b5](evidence/scala-trace-1f215b5.md) - A packaged JVM query reproduced all 19 relationships in the two suite maps.
+- [Compare verification scenarios at 4b3a962](evidence/scala-planning-4b3a962.md) - Three local proposals showed how the point of verification changes the predicted effects on access and publishing.
+- [Reopen and reassess forecasts at 775771b](evidence/scala-history-775771b.md) - Separate JVM processes preserved the original gap, a failed import check and its passing retry in a local Eventing history.
+- [Explain evidence applicability at 7c5f307](evidence/scala-applicability-7c5f307.md) - Five offline comparisons distinguished a changed Account definition from a change to the accepted reviewer.
+- [Inspect the import gap at 42a5e8b](evidence/scala-gap-42a5e8b.md) - The import gap retained its original assignments and both forecasts while a newer result was available for inspection.
+- [Check the offline journey at f4c9c19](evidence/scala-offline-f4c9c19.md) - The staged CLI kept a missing result, a failure and an unconfirmed pass visible alongside four resolved scope links.
+- [Trace Harbor Desk reply times at 4a3fc0d](evidence/scala-support-4a3fc0d.md) - Two offline comparisons traced the report and Premium promise to different definitions of a reply.
+- [Combine Harbor Desk and suite folders at 855be0e](evidence/scala-folders-855be0e.md) - The staged Scala CLI traced suite requirements beside Harbor Desk with both checkouts protected from writes.
 
 ## Proposals
 
+- [Keep Rego in files beside a rule pack](proposals/rule-pack-sources.md) - Let a policy author edit one Rego file and see every affected check without copying source into YAML.
 Ideas awaiting a decision or experiment.
 
+- [Choose the next delivery thread](proposals/handoffs.md) - Copy one assignment with its owner, starting point, dependencies and acceptance checks.
 - [Compare task reuse with full verification](proposals/reuse.md) - Proposed experiment to measure savings and detect unsafe reuse before changing required checks.
 - [Combine scorecards for one document](proposals/scorecards.md) - Help an author see which checks ran and which words still need a precise meaning.
 
 ## Agreed designs and decisions
 
+- [Explain the same policy result in both products](designs/policy-contracts.md) - Follow an ADR from its source document to the check, finding, score and authority behind the result.
 The intended behavior and its rationale. Agreement alone says nothing about implementation or release.
 
+- [Explain who scheduled work and why](designs/execution.md) - Connect task inputs, authority, capacity, attempts and costs to the delivery decision.
+- [Share behavior across implementations](designs/foundations.md) - Set ownership boundaries for the factory, policies, workflows, actors, event history and linked data.
+- [From candidate to recoverable release](designs/release-identity.md) - Keep the same bytes through promotion, late platform delivery and recovery.
 - [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
 - [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
 - [Explain what a change affects](designs/reuse.md) - Share evidence and reassess only the work affected by a change.
@@ -45,6 +70,8 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Share artifact kinds by identifier](decisions/0001-share-artifact-kinds-by-identifier.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
 - [Treat RDF as a shared Moonrockz foundation](decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md) - Keep resource identity consistent across products and runtimes.
 - [Reuse Kyo data types in portable RDF](decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) - Share error and absence types while leaving the effect runtime optional.
+- [Extract the MoonBit Rego engine and port it to Scala](decisions/0004-extract-rego-and-port-it-to-scala.md) - Give both engines a shared behavioral contract and keep Mission Control responsible for product policy.
+- [Share policy contracts in the suite](decisions/0005-share-policy-contracts-in-the-suite.md) - Give both Mission Control implementations one place to check expected policy behavior.
 
 ## Products and ownership
 
@@ -73,6 +100,7 @@ These are targets. Check the ledger for results and owner decisions.
 
 Proposed requirements and examples of planned verification.
 
+- [Compare rule pack readers](requirements/rule-pack-tests.md) - Check sources, imports, metadata, policy settings and reuse against one set of examples.
 - [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.
 - [Evaluate two requirement changes offline](requirements/requirement-impact-erd.md) - Isolate alternatives, trace effects and preserve the evidence behind a saved forecast.
 - [Trace the impact requirements](requirements/requirement-impact-map.md) - Connect the six product requirements to engineering conditions and planned checks.

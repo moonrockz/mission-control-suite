@@ -23,6 +23,8 @@ status: draft
 
 ## Evidence to collect
 
+The [offline Scala exercise](../evidence/scala-offline-f4c9c19.md) records observations for all six conditions. Owner acceptance remains open.
+
 Use the [requirement map](../requirements/requirement-impact-map.md) to find the engineering conditions and [planned cases](../requirements/requirement-impact-tests.md) for each step.
 
 For each condition, link the tested product revision, workspace snapshot, environment, observed result and supporting record to `milestone:assess-requirement-impact` in the ledger. Capture the owner's explanation of the trade-off and the missing evidence. Compare the source files and delivery activity before and after the exercise.

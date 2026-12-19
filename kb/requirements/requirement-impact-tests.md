@@ -10,7 +10,7 @@ environment: A local Mission Control workspace with external network access bloc
 
 # Check the offline Account comparison
 
-**Planned verification.** Follow the [product owner's journey](../journeys/requirement-impact.md) from the publishing requirement. Use the [requirement map](requirement-impact-map.md) to locate the condition behind each case. These cases have no recorded product result yet.
+**Planned verification.** Follow the [product owner's journey](../journeys/requirement-impact.md) from the publishing requirement. Use the [requirement map](requirement-impact-map.md) to locate the condition behind each case. The [Scala exercise](../evidence/scala-offline-f4c9c19.md) records partial verification and its limits.
 
 ## Setup
 
