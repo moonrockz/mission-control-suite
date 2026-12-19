@@ -9,7 +9,7 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#proposal
 
 # Choose the next delivery thread
 
-**Proposed work split.** Start with **R1** to shape how authors work in
+**Proposed work split.** Start with **R1.1** to shape how authors work in
 Rego. A team interested in the customer journey can take **H1** independently.
 For delivery cost, start with **C1**. Each block is a separate request.
 Owners are roles. No thread has been assigned or started by this plan.
@@ -31,30 +31,92 @@ cost decisions. Report what ran, what failed and what remains unverified.
 
 ## Write and share a policy
 
-Read the [verified inline baseline](../evidence/rego-3ceeb765.md) and
-[proposed file contract](https://github.com/moonrockz/mission-control/blob/51ab24cbfbfe01038b8068b93117b09dad08b8ff/kb/mission-control/plans/rule-pack-sources.md).
-The first decision is whether one file may expose several independently
-budgeted entry rules. The location of a file and the identity of its Rego
-package are separate concerns.
+Start with the [verified inline baseline](../evidence/rego-3ceeb765.md).
+The five R1 milestones are proposed outcomes. Read the design in
+`kb/mission-control/plans/rule-pack-sources.md` at Mission Control revision
+`2042dbeeaf9aefacb674263b498975ac164d8f61` on `feat/mission-control-suite`.
+For each assignment, agree the contract and acceptance examples before
+implementation. R1.2 and R1.3 can proceed independently once R1.1 is proven.
 
-### R1 · Review the file contract first
+### R1.1 · Edit checks and helpers in external files
 
 ```text
-Knowledge maintainer, moonrockz/mission-control at 51ab24cb. No dependency.
-Start with kb/mission-control/plans/rule-pack-sources.md. Walk a policy
+Knowledge maintainer, moonrockz/mission-control at 2042dbee. No dependency.
+Read R1.1 in kb/mission-control/plans/rule-pack-sources.md. Walk a policy
 author through moving two list checks and their helper out of YAML.
-Show inline, mixed and file-only layouts. Compare two entry files with
-one file and two named rules. Specify pack-relative paths, storage roots,
-source limits, snapshots, diagnostics, budgets and invalidation on helper
-edits. Show expected failures for missing, escaping, changing or duplicate
+Show equivalent inline, direct file, named module and mixed layouts.
+Include a shared file rename and an unknown ref. Specify relative paths, roots,
+source limits, snapshots, diagnostics and independent scores and budgets.
+Compare scalar and list forms of files for exact paths, *.rego and
+**/*.rego. Verify bare strings never load files. Check exclusions, test files,
+overlap, empty matches and changed membership with unchanged YAML.
+Show expected failures for missing, escaping, changing or duplicate
 inputs. Return a proposed grammar and test matrix for approval before code.
+```
+
+### R1.2 · Compose reusable libraries
+
+```text
+Knowledge maintainer, moonrockz/mission-control from 2042dbee plus R1.1.
+Read R1.2 in kb/mission-control/plans/rule-pack-sources.md. Trace two
+helpers importing the same third helper. Count it once
+per check. Test cycles, missing imports and the linked byte limit.
+Move a nested library without changing imports. Test two packages with
+the same final segment, distinct aliases and an alias collision.
+Split a package across files. Reverse their order and compare results
+and byte charges. Edit one member and verify direct and indirect consumers
+rerun while unrelated checks remain eligible for reuse.
+Verify that packages in separate packs remain isolated.
+```
+
+### R1.3 · Discover checks from metadata
+
+```text
+Rule pack maintainer, moonrockz/mission-control from 2042dbee plus R1.1.
+Read R1.3 in kb/mission-control/plans/rule-pack-sources.md.
+Compare an explicit check with a custom.okf.rule export discovered by
+rego-rules. Test collection and document inputs, private helpers, name
+collisions, score parity and refusal of unauthorized overrides. Show
+where effective settings came from. Preserve standalone behavior.
+```
+
+### R1.4 · Configure typed parameters and shared values
+
+```text
+Configuration maintainer, moonrockz/mission-control from 2042dbee plus R1.3.
+Read R1.4 in kb/mission-control/plans/rule-pack-sources.md.
+Use an 80-word limit to test paragraphs of 80 and 81 words. Compare
+threshold and weight changes. Cover invalid parameters, protected values
+and two checks sharing a module with different limits.
+Inspect the typed definition without running the check. Trace the default
+of 100 to the effective 80. Test invalid defaults, bounds, enum values
+and list items. Use the same definition for validation, help and forms.
+Follow kb/designs/rubrics.md in the suite. Omit a required domain list,
+then supply an invalid value and a valid list. Verify incomplete coverage,
+configuration error and actual link findings stay distinct. Grant no pass
+or document penalty for a check that could not run.
+Share one project list across two packs. Trace each value to its source.
+Give the project and one pack the same parameter name. Verify that
+adding and removing its explicit binding affects only that pack.
+Check scope isolation, type compatibility and authority.
+```
+
+### R1.5 · Preview the impact of a change
+
+```text
+Reporting maintainer, moonrockz/mission-control from 2042dbee plus R1.2
+and R1.4. Read R1.5 in kb/mission-control/plans/rule-pack-sources.md.
+Show why a check ran, its imported files and the source of each setting.
+Preview edits to a shared helper and a bound domain list separately.
+Compare the preview to actual invalidation. Verify unrelated checks remain
+eligible for reuse and the earlier assessment remains inspectable.
 ```
 
 ### R2 · Install the same rule in a second project
 
 ```text
-Standards maintainer, moonrockz/mission-control from 51ab24cb. Wait for
-an approved and tested R1 reader. Use kb/mission-control/plans/rule-pack-sources.md
+Standards maintainer, moonrockz/mission-control from 2042dbee. Wait for
+R1.5 evidence. Use kb/mission-control/plans/rule-pack-sources.md
 and the suite's kb/milestones/adopt.md. Compare a pinned file tree with a
 self-contained export of rules/user-docs.yaml. Try both offline in isolated
 suite and mission-control-scala fixtures. Check reader version, module
