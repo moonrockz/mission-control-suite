@@ -29,6 +29,10 @@ and cross-product intent here meanwhile.
 
 ## Where decisions belong
 
+Use the [shared policy design](policy-contracts.md) for rule packs,
+knowledge projection, policy refinement, parameter binding and scoring.
+Keep each product's implementation plan and execution evidence with its code.
+
 | Responsibility | Boundary and first consumer |
 | --- | --- |
 | Policy evaluation | A shared evaluator explains inherited obligations, delegated authority, exceptions and decisions. A new assessment starts as advice. Explicit policy controls enforcement. |
@@ -45,29 +49,40 @@ series. Do not rename an identifier during a routine package upgrade.
 
 ## Check existing foundations before expanding them
 
-**Eventing Scala.** Read the [port contract](https://github.com/moonrockz/eventing-scala/blob/b20d60f9682f86aa1d5332a163e254b4c21d4f57/PORTING.md)
-and its manifest first. Compare its primary and supplemental pins with
-the MoonBit source. Report actual gaps affecting replay, optimistic
-concurrency, duplicate delivery and cancellation. A catch-up pass is a
-hypothesis. Avoid moving pins to resolve a gap the consumer cannot show.
+### Language support
 
-**Moon-Lander.** Compare [existing actor specifications](https://github.com/moonrockz/moon-lander/tree/20c7061dacdb0ed83aa881b4f9327136e37c07ae/openspec/specs)
-with the [live workspace design](https://github.com/moonrockz/mission-control-scala/blob/649892dafba7e27efebfa6578f1337cfa937f7d8/docs/live-workspaces.md).
-Use a common runtime for typed and virtual actors within each language.
-Logical identity, activation, ordering, retirement and recovery should have
-shared conformance examples. Event sourcing is optional for actors. Keep
-Pekko optional and defer distributed placement until a user needs it.
+- **Rego.** [ADR 0004](../decisions/0004-extract-rego-and-port-it-to-scala.md)
+  sets the direction for `moonrockz/rego.mbt` and `moonrockz/rego-scala`.
+  Start with one policy and a shared comparison. Keep authority, evidence
+  and product configuration outside both engines.
 
-**RDF Scala.** Keep the [portable data type decision](../decisions/0003-reuse-kyo-data-types-in-portable-rdf.md).
-Run one identity and query fixture on JVM, Scala.js and Native. Check the
-runtime dependency graph for JMH leakage. Keep RDF4J or a future Jena
-adapter replaceable. Decide whether another parser is needed from the
-first missing consumer operation.
+### Runtime and integration
 
-**Scala documentation.** Use Laika with checked snippets and Scaladoc
-where applicable. Keep local site generation independent of credentials.
-Verify navigation through an assembled site and check published URLs
-separately after an authorized deployment.
+- **Eventing Scala.** Read the [port contract](https://github.com/moonrockz/eventing-scala/blob/b20d60f9682f86aa1d5332a163e254b4c21d4f57/PORTING.md)
+  and its manifest first. Compare its primary and supplemental pins with
+  the MoonBit source. Report actual gaps affecting replay, optimistic
+  concurrency, duplicate delivery and cancellation. A catch-up pass is a
+  hypothesis. Avoid moving pins to resolve a gap the consumer cannot show.
+
+- **Moon-Lander.** Compare [existing actor specifications](https://github.com/moonrockz/moon-lander/tree/20c7061dacdb0ed83aa881b4f9327136e37c07ae/openspec/specs)
+  with the [live workspace design](https://github.com/moonrockz/mission-control-scala/blob/649892dafba7e27efebfa6578f1337cfa937f7d8/docs/live-workspaces.md).
+  Use a common runtime for typed and virtual actors within each language.
+  Logical identity, activation, ordering, retirement and recovery should have
+  shared conformance examples. Event sourcing is optional for actors. Keep
+  Pekko optional and defer distributed placement until a user needs it.
+
+### Data and documentation
+
+- **RDF Scala.** Keep the [portable data type decision](../decisions/0003-reuse-kyo-data-types-in-portable-rdf.md).
+  Run one identity and query fixture on JVM, Scala.js and Native. Check the
+  runtime dependency graph for JMH leakage. Keep RDF4J or a future Jena
+  adapter replaceable. Decide whether another parser is needed from the
+  first missing consumer operation.
+
+- **Scala documentation.** Use Laika with checked snippets and Scaladoc
+  where applicable. Keep local site generation independent of credentials.
+  Verify navigation through an assembled site and check published URLs
+  separately after an authorized deployment.
 
 ## Define the first boundary by a journey
 

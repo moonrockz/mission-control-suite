@@ -247,6 +247,10 @@ The [relationship rules](rules/relationships.yaml) expose source, relation and t
 
 See the [rules](rules/requirements.yaml) and [weights](.config/mission-control/config.toml).
 
+## Change a shared policy
+
+Use the [software factory](SOFTWARE_FACTORY.md) to check a document, rule or vocabulary change before sharing it. See [what both readers should agree on](kb/designs/policy-contracts.md) and the [rule pack proposal](kb/proposals/rule-pack-sources.md) for the proposed authoring experience.
+
 ## Try a rule
 
 Start in the repository root. The examples were checked with [Mission Control](https://github.com/moonrockz/mission-control) 0.19.0 and [Mission Control Tools](https://github.com/moonrockz/mission-control/tree/main/apps/tools) 0.7.0 built from source. Check that your tools CLI includes `standards`.

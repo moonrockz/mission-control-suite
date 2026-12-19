@@ -16,8 +16,10 @@ first, then try the same question in Mission Control.
 
 ## Implementation evidence
 
+- [Check a shared decision with Mission Control](evidence/policy-authoring.md) - Three edits to the same ADR exposed independent checks for ownership, reasoning and filename layout.
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
 
+- [Check an accepted decision with the MoonBit CLI](evidence/rego-owner-51ab24cb.md) - The missing-owner finding cleared after repair while a separate status warning remained.
 - [Pack-local Rego helpers at 3ceeb765](evidence/rego-3ceeb765.md) - Four local documentation fixtures passed with inline helpers shared by checks in one rule pack.
 - [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
 - [Local catalog checks at 38c552d and 151757c2](evidence/catalog-38c552d.md) - Local CLI results for pinned terms and a missing decision owner in two repository snapshots.
@@ -43,6 +45,7 @@ Each entry states what was observed, how and at which revision. Source inspectio
 
 ## Proposals
 
+- [Keep Rego in files beside a rule pack](proposals/rule-pack-sources.md) - Let a policy author edit one Rego file and see every affected check without copying source into YAML.
 Ideas awaiting a decision or experiment.
 
 - [Choose the next delivery thread](proposals/handoffs.md) - Copy one assignment with its owner, starting point, dependencies and acceptance checks.
@@ -51,6 +54,7 @@ Ideas awaiting a decision or experiment.
 
 ## Agreed designs and decisions
 
+- [Explain the same policy result in both products](designs/policy-contracts.md) - Follow an ADR from its source document to the check, finding, score and authority behind the result.
 The intended behavior and its rationale. Agreement alone says nothing about implementation or release.
 
 - [Explain who scheduled work and why](designs/execution.md) - Connect task inputs, authority, capacity, attempts and costs to the delivery decision.
@@ -66,6 +70,8 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Share artifact kinds by identifier](decisions/0001-share-artifact-kinds-by-identifier.md) - Use a versioned RDF vocabulary with a pinned copy in each consumer.
 - [Treat RDF as a shared Moonrockz foundation](decisions/0002-treat-rdf-as-a-shared-moonrockz-foundation.md) - Keep resource identity consistent across products and runtimes.
 - [Reuse Kyo data types in portable RDF](decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) - Share error and absence types while leaving the effect runtime optional.
+- [Extract the MoonBit Rego engine and port it to Scala](decisions/0004-extract-rego-and-port-it-to-scala.md) - Give both engines a shared behavioral contract and keep Mission Control responsible for product policy.
+- [Share policy contracts in the suite](decisions/0005-share-policy-contracts-in-the-suite.md) - Give both Mission Control implementations one place to check expected policy behavior.
 
 ## Products and ownership
 
@@ -94,6 +100,7 @@ These are targets. Check the ledger for results and owner decisions.
 
 Proposed requirements and examples of planned verification.
 
+- [Compare rule pack readers](requirements/rule-pack-tests.md) - Check sources, imports, metadata, policy settings and reuse against one set of examples.
 - [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.
 - [Evaluate two requirement changes offline](requirements/requirement-impact-erd.md) - Isolate alternatives, trace effects and preserve the evidence behind a saved forecast.
 - [Trace the impact requirements](requirements/requirement-impact-map.md) - Connect the six product requirements to engineering conditions and planned checks.

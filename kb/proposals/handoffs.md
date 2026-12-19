@@ -23,6 +23,8 @@ Owners are roles. No thread has been assigned or started by this plan.
 ```text
 Read the owning repository's guidance first. Resolve and record the suite
 baseline from moonrockz/mission-control-suite at feat/trace-suite-requirements.
+Follow its SOFTWARE_FACTORY.md for shared records. Report any skipped checks.
+For R1 and R2 use kb/proposals/rule-pack-sources.md for the format.
 Use the listed product revision or a reviewed descendant. Check for newer
 work and preserve it. Work locally only. No PR, push, CI dispatch, settings,
 release, storage provisioning or cleanup. Stop for unresolved design or
@@ -32,9 +34,9 @@ cost decisions. Report what ran, what failed and what remains unverified.
 ## Write and share a policy
 
 Start with the [verified inline baseline](../evidence/rego-3ceeb765.md).
-The five R1 milestones are proposed outcomes. Read the design in
-`kb/mission-control/plans/rule-pack-sources.md` at Mission Control revision
-`2042dbeeaf9aefacb674263b498975ac164d8f61` on `feat/mission-control-suite`.
+The [shared design](../designs/policy-contracts.md) and [R1 proposal](rule-pack-sources.md)
+define the intended behavior. Use the [test plan](../requirements/rule-pack-tests.md) for R1 and R2. The original MoonBit proposal at `2042dbee`
+is a historical baseline. Use the current product plan for local paths.
 For each assignment, agree the contract and acceptance examples before
 implementation. R1.2 and R1.3 can proceed independently once R1.1 is proven.
 
@@ -42,7 +44,7 @@ implementation. R1.2 and R1.3 can proceed independently once R1.1 is proven.
 
 ```text
 Knowledge maintainer, moonrockz/mission-control at 2042dbee. No dependency.
-Read R1.1 in kb/mission-control/plans/rule-pack-sources.md. Walk a policy
+Read R1.1 in the suite’s kb/requirements/rule-pack-tests.md. Walk a policy
 author through moving two list checks and their helper out of YAML.
 Show equivalent inline, direct file, named module and mixed layouts.
 Include a shared file rename and an unknown ref. Specify relative paths, roots,
@@ -58,7 +60,7 @@ inputs. Return a proposed grammar and test matrix for approval before code.
 
 ```text
 Knowledge maintainer, moonrockz/mission-control from 2042dbee plus R1.1.
-Read R1.2 in kb/mission-control/plans/rule-pack-sources.md. Trace two
+Read R1.2 in the suite’s kb/requirements/rule-pack-tests.md. Trace two
 helpers importing the same third helper. Count it once
 per check. Test cycles, missing imports and the linked byte limit.
 Move a nested library without changing imports. Test two packages with
@@ -73,7 +75,7 @@ Verify that packages in separate packs remain isolated.
 
 ```text
 Rule pack maintainer, moonrockz/mission-control from 2042dbee plus R1.1.
-Read R1.3 in kb/mission-control/plans/rule-pack-sources.md.
+Read R1.3 in the suite’s kb/requirements/rule-pack-tests.md.
 Compare an explicit check with a custom.okf.rule export discovered by
 rego-rules. Test collection and document inputs, private helpers, name
 collisions, score parity and refusal of unauthorized overrides. Show
@@ -84,7 +86,7 @@ where effective settings came from. Preserve standalone behavior.
 
 ```text
 Configuration maintainer, moonrockz/mission-control from 2042dbee plus R1.3.
-Read R1.4 in kb/mission-control/plans/rule-pack-sources.md.
+Read R1.4 in the suite’s kb/requirements/rule-pack-tests.md.
 Use an 80-word limit to test paragraphs of 80 and 81 words. Compare
 threshold and weight changes. Cover invalid parameters, protected values
 and two checks sharing a module with different limits.
@@ -105,7 +107,7 @@ Check scope isolation, type compatibility and authority.
 
 ```text
 Reporting maintainer, moonrockz/mission-control from 2042dbee plus R1.2
-and R1.4. Read R1.5 in kb/mission-control/plans/rule-pack-sources.md.
+and R1.4. Read R1.5 in the suite’s kb/requirements/rule-pack-tests.md.
 Show why a check ran, its imported files and the source of each setting.
 Preview edits to a shared helper and a bound domain list separately.
 Compare the preview to actual invalidation. Verify unrelated checks remain
@@ -116,7 +118,7 @@ eligible for reuse and the earlier assessment remains inspectable.
 
 ```text
 Standards maintainer, moonrockz/mission-control from 2042dbee. Wait for
-R1.5 evidence. Use kb/mission-control/plans/rule-pack-sources.md
+R1.5 evidence. Use the suite’s kb/requirements/rule-pack-tests.md
 and the suite's kb/milestones/adopt.md. Compare a pinned file tree with a
 self-contained export of rules/user-docs.yaml. Try both offline in isolated
 suite and mission-control-scala fixtures. Check reader version, module
@@ -148,6 +150,47 @@ short descriptions or dedicated files. Penalize mixing the two patterns.
 Trace an OpenSpec change to its PRD. Contrast GitHub and bank Account,
 a broken link and a changed definition. Explain duplicate penalties,
 confidence and missing evidence separately from fulfillment.
+```
+
+## Extract and port the Rego engine
+
+Read [ADR 0004](../decisions/0004-extract-rego-and-port-it-to-scala.md).
+RE1 starts in the existing product. RE2 and RE3 can proceed independently
+once the portable baseline is pinned. Coordinate changes to engine APIs
+with R1. The destinations below are planned. These assignments grant no
+permission to create repositories, publish packages or switch live consumers.
+
+### RE1 · Establish the MoonBit reference
+
+```text
+Mission Control knowledge maintainer, moonrockz/mission-control. Read
+kb/mission-control/plans/rego-extraction.md. Pin the existing engine,
+inventory dependencies and capture the decision-owner case before and
+after repair. Separate engine outputs from host findings. Include syntax
+and evaluation errors, case IDs, fixture digest, target and observed
+results. Check that another implementation can read the cases offline.
+```
+
+### RE2 · Extract the MoonBit library
+
+```text
+MoonBit engine maintainer, moonrockz/rego.mbt and moonrockz/mission-control.
+Use RE1 and the extraction plan. Preserve moonrockz/rego. Prove independent
+dependency resolution including numerics. Compare public interfaces, the
+four supported backends, applicable Wasm ABI and SDK tests and a pinned
+consumer checkout. Report gaps and rehearse rollback before cutover.
+```
+
+### RE3 · Compare one Scala consumer
+
+```text
+Scala engine maintainer, moonrockz/rego-scala and moonrockz/mission-control-scala.
+Use RE1, the suite’s kb/designs/policy-contracts.md and docs/rego-port.md
+in the Scala consumer. Run the same policy
+and inputs in a clean JVM without MoonBit-built binaries. Compare the
+engine results and the product's visible findings independently. Include
+unsupported and failed evaluations. Report case-level evidence and leave
+untested capabilities open. No dependency on the RE2 consumer cutover.
 ```
 
 ## Deliver the right download
