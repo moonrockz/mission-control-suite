@@ -14,6 +14,9 @@ Moonbase. Its [first command identifies build files](../evidence/factory-tools.m
 We also use `mission-control` and `mission-control-tools factory` to
 check the suite's knowledge and installed guidance.
 
+Use the [coverage register](../factory-coverage.md) to distinguish
+implemented behavior from agreed direction and planned checks.
+
 ## How we use it
 
 - **Moonbase** publishes [shared resources](https://github.com/moonrockz/moonbase/blob/53d1c1c04eca37fd7ab0b8fbc9d7a7d351ea9fb9/kb/standards/shared-resources.md)

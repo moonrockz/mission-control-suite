@@ -14,6 +14,9 @@ contract. Mission Control shows the reasoning in Delivery. Today
 [mc-factory can identify build files](../evidence/factory-tools.md).
 The graph, protocol and adapters below are design work.
 
+See the [coverage register](../factory-coverage.md) for decisions,
+experiments, proposed requirements and remaining questions by capability.
+
 ## A version changes before release
 
 A maintainer bumps Mission Control's version. The web sources look

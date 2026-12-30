@@ -14,15 +14,56 @@ environment: Disposable local projects with pinned sbt and MoonBit, staged toolc
 Use a copy of mc-factory and the MoonBit probe. Record revisions, tools,
 profiles, target, policy and prior results. Use the [map](factory-map.md)
 to find the requirement behind each case. Keep normal checks running
-while comparing predicted coverage.
+while comparing predicted coverage. Use simulated authorities and
+disposable destinations. Never publish artifacts or use live credentials.
+Each numbered case names its expected outcome. Missing or unsupported
+behavior remains unverified.
+
+> A successful build from a cache can satisfy an output request.
+> Check separately whether the selected tests ran.
 
 ## Cases
+
+### What explains the original plan?
 
 1. **Trace the download.** Give two consumers the same bundle. Verify one producer and two data paths. Change an ordering constraint and check that it adds no consumed bytes. Introduce a cycle and then a missing output. Expect a path to each error and no execution.
 2. **Miss a test.** Supply only the first MoonBit query, then add the helper query and a conflicting provider. Expect an explicit gap, both test paths once provided and separate reasons. Compare against both failing tests after the edit. Repeat with an unavailable provider. Never infer a pass.
 3. **Challenge a hit.** Repeat unchanged work, touch a file, add a matched source and change the embedded version. Check the declared equivalence rules at each step. Swap Wasm backends, tamper with an output and change producer trust separately. Reject invalid reuse. Move main during planning and demand a fresh assessment.
+
+### Can another reader reconstruct the work?
+
 4. **Replay the history.** Supply an external selection, a cancelled attempt and a successful retry with a cached output. Hide cache details on a second replay. Verify the actor, authority and uncertainty survive. Confirm that no fresh test pass is inferred from the build.
 5. **Work offline.** Read equivalent task descriptions from two authoring formats. Check equal plans and no build invocation, network access or source edits. Include a secret sentinel and an unknown capability. Check persisted data for leaks and the plan for an explicit gap.
+6. **Expand safely.** Compare Scala-style and declarative descriptions with reversed independent nodes. Discover a module twice with identical inputs, then change its manifest. Keep one shared producer. Inject a cycle, an invalid output and an unknown required feature separately. Expect an explanation and no admission of invalid work.
+
+### What can we reuse or authorize?
+
+For cases 7–9, record these findings separately to explain a refusal.
+
+| Question | Record |
+| --- | --- |
+| Did the selectors agree? | Resolved task identities and variants |
+| Did the inputs change? | Changed fingerprints and the affected outputs |
+| Who can sign? | Authorized principal, digest and expiry |
+
+7. **Compare selectors.** Resolve `server:compile@backend=wasm,profile=release` and `server:compile{profile=release,backend=wasm}` against one graph. Compare identities. Rename the module through an alias, collide two aliases and request an unsupported tuple. Expect continuity only for the unambiguous move.
+8. **Move the baseline.** Edit a README outside the file set. Keep eligible outputs. Change a smoke policy and require a new assessment on the same bytes. Mutate an input during execution and withhold unsupported evidence. Evict the only binary copy and inspect the historical test report.
+9. **Sign one digest.** Use a simulated signer. Permit a child to sign one digest. Try a second digest, an expired grant, a parent using the child grant and insufficient isolation. Refuse each. Withhold the use log and verify that the UI reports unknown use, never confirmed absence.
+
+### Can we update a local copy safely?
+
+> Use a disposable copy for each case. Save the destination digest and
+> owner before the first write so a silent overwrite is visible.
+
+10. **Resolve a directory.** Request one output from a local provider and a simulated remote worker. Compare manifests before and after materialization. Replace a file, add a matched path and simulate a failed producer. Reject stale or partial outputs. Check that an untrusted cache writer cannot seed the trusted result.
+11. **Refresh an ejected copy.** Eject a binary and workflow. Replace the binary without compiling. Merge non-overlapping workflow edits, then create a conflict and repeat without a base. Preserve local content in both uncertain cases. Verify ownership after each attempt and after explicit adoption.
+12. **Race two builds.** Start A, then B and complete B first. Finish A late, fail C and edit the destination before D commits. Expect only B to install, then preserve the user edit. Replay identical events and an incomplete scan. Expect no duplicate write or new build loop.
+
+### Can we install and invoke the right tools?
+
+13. **Install twice.** Use one fixture manifest with a managed binding and a user-owned binding. Offer a new release and check both baselines. Try an incompatible reader, a corrupt export and an unauthorized invocation. Report each problem without updating either destination.
+14. **Find the actual tool.** Use a launcher whose installation version differs from the selected build version. Remove the compiler core library. Require different versions in two projects. Expect effective versions, one incomplete toolchain, isolated resolutions or an explicit conflict and zero offline download attempts.
+15. **Import a tool description.** Parse a supported command and verify its mutually exclusive flags. Introduce an unknown nested completion node. Expect a precise compatibility finding. Regenerate after adding a maintained output mapping. Inspect the argument vector in a standalone application without starting the tool.
 
 ## Follow-up
 
