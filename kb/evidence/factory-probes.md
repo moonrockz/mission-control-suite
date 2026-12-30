@@ -5,7 +5,7 @@ description: Read the limits of the Kyo, Safe Scala, shell, toolchain and CLI de
 owner: Suite maintainers
 revision: af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b
 method: Local disposable Scala compilations, shell argument probes and tool metadata inspection on macOS arm64.
-evidence_ref: https://github.com/moonrockz/mc-factory/blob/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b/build.sbt
+evidence_ref: https://github.com/moonrockz/auto-mate/blob/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b/build.sbt
 limits: The revision pins the reference project only. No production adapter, security certification or cross-platform equivalence was tested.
 ---
 
@@ -83,7 +83,7 @@ Windows-native process argument handling remains unverified.
 ## Effective toolchains
 
 The local sbt launcher lived under a `1.12.5` installation. Running
-`sbt -batch 'show sbtVersion'` in the [factory checkout](https://github.com/moonrockz/mc-factory/blob/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b/project/build.properties)
+`sbt -batch 'show sbtVersion'` in the [factory checkout](https://github.com/moonrockz/auto-mate/blob/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b/project/build.properties)
 reported sbt 2.1.2 on Java 25.0.1. The launcher path alone would have
 given the wrong build version.
 

@@ -41,7 +41,7 @@ to execute it.
 
 - **Moonbase** can publish shared conventions, standards and definitions.
   Other organizations can substitute their own source.
-- **mc-factory** can resolve, install, generate, compare and reconcile
+- **auto-mate** can resolve, install, generate, compare and reconcile
   resources. Tool definitions and SDKs must also be usable independently.
 - **Mission Control** can catalog origins and dependencies and show which
   consumers diverged, which version each adopted and why.

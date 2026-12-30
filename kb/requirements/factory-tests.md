@@ -11,7 +11,7 @@ environment: Disposable local projects with pinned sbt and MoonBit, staged toolc
 # Challenge a build plan before trusting it
 
 **Planned checks.** Start with the [tool observations](../evidence/factory-tools.md).
-Use a copy of mc-factory and the MoonBit probe. Record revisions, tools,
+Use a copy of auto-mate and the MoonBit probe. Record revisions, tools,
 profiles, target, policy and prior results. Use the [map](factory-map.md)
 to find the requirement behind each case. Keep normal checks running
 while comparing predicted coverage. Use simulated authorities and

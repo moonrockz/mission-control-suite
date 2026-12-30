@@ -11,7 +11,7 @@ limits: The factory identified files. Separate tool invocations exercised refere
 
 # What the build tools revealed
 
-At [this mc-factory revision](https://github.com/moonrockz/mc-factory/tree/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b),
+At [this mc-factory revision](https://github.com/moonrockz/auto-mate/tree/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b),
 `sbt "run inspect ."` reported `build.sbt (sbt)`. Pointing the command at
 the probe below reported `moon.mod (MoonBit)`. The remaining observations
 came from the tools directly. They inform the [task graph design](../designs/task-graphs.md).

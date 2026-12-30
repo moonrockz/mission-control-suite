@@ -72,7 +72,7 @@ evicted or unavailable. Evicting one copy does not invalidate its history.
 
 ## First boundary
 
-Start as an independently consumable mc-factory module. Demonstrate local
+Start as an independently consumable auto-mate module. Demonstrate local
 files, in-memory descriptions and an existing tool cache before extracting
 a shared library. Additional providers might resolve toolchains, packages,
 container images, RDF datasets, evidence or database snapshots. Define

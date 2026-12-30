@@ -2,8 +2,7 @@
 
 Use Mission Control to review the suite's own documents and resources.
 The [auto-mate product plan](kb/products/software-factory.md) includes
-the shared software factory. The current tool is still called
-`mc-factory`. The commands below use Mission Control
+the shared software factory. The commands below use Mission Control
 0.19.0 and Mission Control Tools 0.7.0. You can run the first checks from
 the repository root without registering a project or installing agent skills.
 

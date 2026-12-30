@@ -11,7 +11,7 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 **Agreed direction.** A developer should be able to ask what will run,
 what can be reused and why. The [factory](factory.md) owns the portable
 contract. Mission Control shows the reasoning in Delivery. Today
-[mc-factory can identify build files](../evidence/factory-tools.md).
+[auto-mate can identify build files](../evidence/factory-tools.md).
 The graph, protocol and adapters below are design work.
 
 See the [coverage register](../factory-coverage.md) for decisions,
@@ -206,4 +206,4 @@ execution and a separate storage library remain open.
 
 Start with the [proposed requirements and planned checks](../requirements/factory-map.md).
 Keep the shared contracts here and implementation work in
-[mc-factory](https://github.com/moonrockz/mc-factory).
+[auto-mate](https://github.com/moonrockz/auto-mate).

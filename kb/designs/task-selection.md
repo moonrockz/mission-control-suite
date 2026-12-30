@@ -17,10 +17,10 @@ does not implement these queries.
 ## Select two builds without mixing their inputs
 
 ```sh
-mc-factory run server:compile@backend=native web:compile@backend=js
-mc-factory plan server/api:compile@backend=wasm,profile=release
-mc-factory query 'deps(server:compile{backend=wasm})'
-mc-factory query 'affected(origin/main) intersect ...:test'
+auto-mate run server:compile@backend=native web:compile@backend=js
+auto-mate plan server/api:compile@backend=wasm,profile=release
+auto-mate query 'deps(server:compile{backend=wasm})'
+auto-mate query 'affected(origin/main) intersect ...:test'
 ```
 
 Each suffix belongs to its own [task address](https://moonrockz.github.io/mission-control#task-address). Multiple dimensions narrow
@@ -83,4 +83,4 @@ Scope identity by repository so two modules named `server` cannot collide.
   and configured tasks from prior executions. Start with tasks before
   extending queries to requirements, artifacts and evidence.
 - Prove a second consumer before extracting shared addressing and resolution
-  from mc-factory. Try [case 7](../requirements/factory-tests.md) first.
+  from auto-mate. Try [case 7](../requirements/factory-tests.md) first.

@@ -15,9 +15,9 @@ specialization will help Moonrockz projects, including Mission Control
 and Moonbase, build, verify and deliver software. The name reflects the
 idea of an automated teammate that takes on repeatable work.
 
-**Available today.** The repository and CLI still use
-[mc-factory](https://github.com/moonrockz/mc-factory).
-Its [first command identifies build files](../evidence/factory-tools.md).
+**Available today.** The [auto-mate repository](https://github.com/moonrockz/auto-mate)
+was previously called `mc-factory`. Its
+[first command identifies build files](../evidence/factory-tools.md).
 We also use `mission-control` and `mission-control-tools factory` to
 check the suite's knowledge and installed guidance.
 
