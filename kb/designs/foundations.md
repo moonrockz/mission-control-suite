@@ -21,11 +21,11 @@ Keep pure decisions embeddable. A CLI should work without a server, Mission
 Control or a distributed runtime. Use Mission Control to manage the suite
 and build the factory with its own tasks.
 
-Start with journey milestones in Mission Control. Validate a second use
-before extracting a separately versioned product. The proposed home is
-`moonrockz/mission-control-software-factory` within the suite. Its creation
-and final naming remain open. Keep the [product charter](../products/software-factory.md)
-and cross-product intent here meanwhile.
+Start with journey milestones in Mission Control. The shared factory now
+lives in [moonrockz/mc-factory](https://github.com/moonrockz/mc-factory).
+Keep the [product charter](../products/software-factory.md) and
+[portable task design](task-graphs.md) in the suite. Validate a second
+consumer before extracting further shared libraries.
 
 ## Where decisions belong
 

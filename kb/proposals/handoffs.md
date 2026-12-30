@@ -284,7 +284,9 @@ Check the journey milestone guidance in Mission Control first. Specify an
 embeddable Scala task and policy contract with a local self-build example
 and an existing non-Scala task. Show onboarding from project defaults,
 optional SDD and independent adapters. Report the extraction decision
-and cost. Repository name and creation require owner confirmation.
+and cost. Use moonrockz/mc-factory for implementation. Start with the
+suite's kb/designs/task-graphs.md and kb/requirements/factory-map.md.
+Keep the proposed checks separate from observed tool behavior.
 ```
 
 ## Follow a change across workspaces

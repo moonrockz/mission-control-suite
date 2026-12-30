@@ -1,8 +1,42 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+<https://moonrockz.github.io/mission-control#analysis-provider> a skos:Concept ;
+    skos:definition "A component that contributes scoped observations or predictions to an assessment and identifies its method, source and limits."@en ;
+    skos:prefLabel "Analysis provider"@en .
+
 <https://moonrockz.github.io/mission-control#assessment> a skos:Concept ;
     skos:definition "An evaluation of an identified subject against criteria, with the evidence, outcome and gaps that explain the result. An assessment alone grants no authority to act."@en ;
     skos:prefLabel "Assessment"@en .
+
+<https://moonrockz.github.io/mission-control#authority-graph> a skos:Concept ;
+    skos:definition "A graph linking subjects, resources, grants and delegation paths that explains who can authorize or perform an operation."@en ;
+    skos:prefLabel "Authority graph"@en .
+
+<https://moonrockz.github.io/mission-control#build-matrix> a skos:Concept ;
+    skos:definition "A description of supported variants using typed dimensions, values and constraints."@en ;
+    skos:prefLabel "Build matrix"@en .
+
+<https://moonrockz.github.io/mission-control#build-variant> a skos:Concept ;
+    skos:definition "One permitted combination of values for the dimensions of a build matrix."@en ;
+    skos:prefLabel "Build variant"@en .
+
+<https://moonrockz.github.io/mission-control#capability-evidence> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#evidence> ;
+    skos:definition "An observation of capability use or enforcement, including the scope and limits of observation."@en ;
+    skos:prefLabel "Capability evidence"@en .
+
+<https://moonrockz.github.io/mission-control#capability-grant> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#decision> ;
+    skos:definition "A scoped decision by an authority permitting a subject to use a capability within defined limits."@en ;
+    skos:prefLabel "Capability grant"@en .
+
+<https://moonrockz.github.io/mission-control#capability-request> a skos:Concept ;
+    skos:definition "A declaration of the operation and resource scope that a subject seeks permission to use."@en ;
+    skos:prefLabel "Capability request"@en .
+
+<https://moonrockz.github.io/mission-control#content-address> a skos:Concept ;
+    skos:definition "An identifier for stored bytes that includes the digest algorithm and digest of those bytes."@en ;
+    skos:prefLabel "Content address"@en .
 
 <https://moonrockz.github.io/mission-control#decision> a skos:Concept ;
     skos:definition "A recorded choice by a person or system for a specific subject and purpose. Its authority and applicability depend on the governing policy."@en ;
@@ -12,6 +46,26 @@
     skos:definition "A record that supports or challenges a claim about an identified subject. Its source, scope and limits determine what it can establish."@en ;
     skos:prefLabel "Evidence"@en .
 
+<https://moonrockz.github.io/mission-control#execution-attempt> a skos:Concept ;
+    skos:definition "One effort to run a task instance with a specific producer, environment and outcome. A retry has a new identity."@en ;
+    skos:prefLabel "Execution attempt"@en .
+
+<https://moonrockz.github.io/mission-control#execution-isolation> a skos:Concept ;
+    skos:definition "The restrictions that an execution environment can enforce on access to resources and on effects."@en ;
+    skos:prefLabel "Execution isolation"@en .
+
+<https://moonrockz.github.io/mission-control#execution-plan> a skos:Concept ;
+    skos:definition "A choice of work, proposed reuse and scheduling constraints for a task request on an identified snapshot."@en ;
+    skos:prefLabel "Execution plan"@en .
+
+<https://moonrockz.github.io/mission-control#factory-task> a skos:Concept ;
+    skos:definition "A named unit of work with declared inputs, outputs and prerequisites that can be planned separately from any attempt to run it."@en ;
+    skos:prefLabel "Factory task"@en .
+
+<https://moonrockz.github.io/mission-control#file-set> a skos:Concept ;
+    skos:definition "A selection of paths under a named root, with explicit rules for inclusion, exclusion and the file properties that matter."@en ;
+    skos:prefLabel "File set"@en .
+
 <https://moonrockz.github.io/mission-control#finding> a skos:Concept ;
     skos:definition "An observation that a check reports about a particular subject or occurrence. Several scorecards can cite the same observation. The rubric determines its effect on the score."@en ;
     skos:prefLabel "Finding"@en .
@@ -20,6 +74,10 @@
     skos:broader <https://moonrockz.github.io/mission-control#requirement> ;
     skos:definition "A requirement that specifies what a product or system must do for a user or in response to an event."@en ;
     skos:prefLabel "Functional requirement"@en .
+
+<https://moonrockz.github.io/mission-control#graph-expansion> a skos:Concept ;
+    skos:definition "A recorded change to a task graph using the result of discovery, subject to validation and policy."@en ;
+    skos:prefLabel "Graph expansion"@en .
 
 <https://moonrockz.github.io/mission-control#impact-analysis> a skos:Concept ;
     skos:broader <https://moonrockz.github.io/mission-control#assessment> ;
@@ -34,6 +92,10 @@
 <https://moonrockz.github.io/mission-control#knowledge-projection> a skos:Concept ;
     skos:definition "The view of documents, terms and relationships supplied to a check for a given revision. It preserves the identity of each source so a finding can lead back to it."@en ;
     skos:prefLabel "Knowledge projection"@en .
+
+<https://moonrockz.github.io/mission-control#matrix-dimension> a skos:Concept ;
+    skos:definition "A named parameter with a typed set of permitted values in a build matrix."@en ;
+    skos:prefLabel "Matrix dimension"@en .
 
 <https://moonrockz.github.io/mission-control#non-functional-requirement> a skos:Concept ;
     skos:broader <https://moonrockz.github.io/mission-control#requirement> ;
@@ -57,6 +119,34 @@
     skos:definition "A set of directed links between identified requirements, verification plans and revision-bound implementation evidence. Each relationship has a source, a relation and a target requirement."@en ;
     skos:prefLabel "Requirement map"@en .
 
+<https://moonrockz.github.io/mission-control#resource-adoption> a skos:Concept ;
+    skos:definition "An explicit transfer of a resource into managed ownership after reviewing differences from the proposed source."@en ;
+    skos:prefLabel "Resource adoption"@en .
+
+<https://moonrockz.github.io/mission-control#resource-binding> a skos:Concept ;
+    skos:definition "A persistent relationship between a source and a destination recording ownership, synchronization and update strategy."@en ;
+    skos:prefLabel "Resource binding"@en .
+
+<https://moonrockz.github.io/mission-control#resource-ejection> a skos:Concept ;
+    skos:definition "Transfer of a managed resource to user ownership while preserving its origin and the ability to request updates."@en ;
+    skos:prefLabel "Resource ejection"@en .
+
+<https://moonrockz.github.io/mission-control#resource-package> a skos:Concept ;
+    skos:definition "A versioned collection of resources with a manifest describing identity, exports, dependencies and integrity."@en ;
+    skos:prefLabel "Resource package"@en .
+
+<https://moonrockz.github.io/mission-control#resource-provider> a skos:Concept ;
+    skos:definition "An implementation that can resolve, read, materialize or write a supported resource within granted authority."@en ;
+    skos:prefLabel "Resource provider"@en .
+
+<https://moonrockz.github.io/mission-control#resource-reconciliation> a skos:Concept ;
+    skos:definition "Comparison of desired and observed resource state followed by a plan and, when authorized, application of changes."@en ;
+    skos:prefLabel "Resource reconciliation"@en .
+
+<https://moonrockz.github.io/mission-control#resource-reference> a skos:Concept ;
+    skos:definition "An immutable description of how to identify a resource or a promised task output without requiring a local copy."@en ;
+    skos:prefLabel "Resource reference"@en .
+
 <https://moonrockz.github.io/mission-control#rubric> a skos:Concept ;
     skos:definition "A reusable specification of what to assess and how to combine findings or the results of other rubrics into a scorecard."@en ;
     skos:prefLabel "Rubric"@en .
@@ -72,3 +162,69 @@
 <https://moonrockz.github.io/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .
+
+<https://moonrockz.github.io/mission-control#task-address> a skos:Concept ;
+    skos:definition "A name used to locate a task within a module hierarchy at a particular revision."@en ;
+    skos:prefLabel "Task address"@en .
+
+<https://moonrockz.github.io/mission-control#task-definition> a skos:Concept ;
+    skos:definition "A versioned description of a transformation with typed inputs, outputs and required effects."@en ;
+    skos:prefLabel "Task definition"@en .
+
+<https://moonrockz.github.io/mission-control#task-fingerprint> a skos:Concept ;
+    skos:definition "A versioned digest of a task definition and its relevant inputs under explicit equivalence rules. It identifies a candidate for reuse."@en ;
+    skos:prefLabel "Task fingerprint"@en .
+
+<https://moonrockz.github.io/mission-control#task-graph> a skos:Concept ;
+    skos:definition "A set of factory tasks with directed relationships for data consumed or ordering required."@en ;
+    skos:prefLabel "Task graph"@en .
+
+<https://moonrockz.github.io/mission-control#task-impact-analysis> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#impact-analysis> ;
+    skos:definition "An assessment of which factory tasks and checks a change could affect, including the paths and gaps behind that forecast."@en ;
+    skos:prefLabel "Task impact analysis"@en .
+
+<https://moonrockz.github.io/mission-control#task-instance> a skos:Concept ;
+    skos:definition "A particular binding of a task definition to a module and parameter values, independent of how often it runs."@en ;
+    skos:prefLabel "Task instance"@en .
+
+<https://moonrockz.github.io/mission-control#task-request> a skos:Concept ;
+    skos:definition "A request to plan or perform selected work against an identified context."@en ;
+    skos:prefLabel "Task request"@en .
+
+<https://moonrockz.github.io/mission-control#task-result> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#evidence> ;
+    skos:definition "A record of the outcome and observed outputs of a particular attempt to perform a factory task."@en ;
+    skos:prefLabel "Task result"@en .
+
+<https://moonrockz.github.io/mission-control#task-selector> a skos:Concept ;
+    skos:definition "An expression that identifies a set of task instances in a specified scope."@en ;
+    skos:prefLabel "Task selector"@en .
+
+<https://moonrockz.github.io/mission-control#tool-binding> a skos:Concept ;
+    skos:definition "A language-specific interface for constructing invocations from a tool definition."@en ;
+    skos:prefLabel "Tool binding"@en .
+
+<https://moonrockz.github.io/mission-control#tool-definition> a skos:Concept ;
+    skos:definition "A description of the commands, arguments, constraints and supported behavior of a tool."@en ;
+    skos:prefLabel "Tool definition"@en .
+
+<https://moonrockz.github.io/mission-control#tool-invocation> a skos:Concept ;
+    skos:definition "A portable description of a requested tool operation, arguments and resource references before execution."@en ;
+    skos:prefLabel "Tool invocation"@en .
+
+<https://moonrockz.github.io/mission-control#tool-provider> a skos:Concept ;
+    skos:definition "An adapter for discovering, resolving, verifying or provisioning tools in a particular environment."@en ;
+    skos:prefLabel "Tool provider"@en .
+
+<https://moonrockz.github.io/mission-control#tool-requirement> a skos:Concept ;
+    skos:definition "A constraint on a tool version, platform or capability needed by a task."@en ;
+    skos:prefLabel "Tool requirement"@en .
+
+<https://moonrockz.github.io/mission-control#toolchain> a skos:Concept ;
+    skos:definition "A compatible set of tools and supporting resources resolved for a task or project."@en ;
+    skos:prefLabel "Toolchain"@en .
+
+<https://moonrockz.github.io/mission-control#workspace-snapshot> a skos:Concept ;
+    skos:definition "An identified view of workspace inputs at a point in time, including relevant local changes. Retention of the bytes is a separate concern."@en ;
+    skos:prefLabel "Workspace snapshot"@en .

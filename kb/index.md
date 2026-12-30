@@ -16,9 +16,11 @@ first, then try the same question in Mission Control.
 
 ## Implementation evidence
 
-- [Check a shared decision with Mission Control](evidence/policy-authoring.md) - Three edits to the same ADR exposed independent checks for ownership, reasoning and filename layout.
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
 
+- [What the build tools revealed](evidence/factory-tools.md) - A MoonBit reference query missed an indirect test and sbt reported a verifiable JAR digest.
+- [What the factory experiments established](evidence/factory-probes.md) - Read the limits of the Kyo, Safe Scala, shell, toolchain and CLI description experiments.
+- [Check a shared decision with Mission Control](evidence/policy-authoring.md) - Three edits to the same ADR exposed independent checks for ownership, reasoning and filename layout.
 - [Check an accepted decision with the MoonBit CLI](evidence/rego-owner-51ab24cb.md) - The missing-owner finding cleared after repair while a separate status warning remained.
 - [Pack-local Rego helpers at 3ceeb765](evidence/rego-3ceeb765.md) - Four local documentation fixtures passed with inline helpers shared by checks in one rule pack.
 - [Mission Control workflow definitions at 473db45b](evidence/workflows-473db45b.md) - Source inspection of browser checks, smoke tests and experimental publication.
@@ -54,9 +56,18 @@ Ideas awaiting a decision or experiment.
 
 ## Agreed designs and decisions
 
-- [Explain the same policy result in both products](designs/policy-contracts.md) - Follow an ADR from its source document to the check, finding, score and authority behind the result.
 The intended behavior and its rationale. Agreement alone says nothing about implementation or release.
 
+- [Plan a build across toolchains](designs/task-graphs.md) - Follow a change through a task graph and explain who suggested, ran or reused each check.
+- [Describe work before running it](designs/task-model.md) - Trace a task from a typed declaration to a validated plan, including work discovered later.
+- [Find the right build variant](designs/task-selection.md) - Resolve a short command, a graph query or a shared link to the same task selection.
+- [Keep a build when the workspace changes](designs/snapshot-reuse.md) - Separate snapshot history, task equivalence, artifact integrity and the continuing value of a test result.
+- [Explain who may sign a build](designs/factory-authority.md) - Trace capability requests, grants, delegation and observed use separately from the build graph.
+- [Use the same output in different workspaces](designs/factory-resources.md) - Follow a promised output to verified bytes while keeping mutable compiler caches separate.
+- [Update an ejected file without taking it over](designs/resource-bindings.md) - Keep local ownership through refresh, merge, reconciliation and explicit adoption.
+- [Share a package across projects](designs/factory-packages.md) - Distribute related resources once while letting each consumer choose ownership and installation policy.
+- [Resolve a tool and describe its invocation](designs/factory-tools.md) - Use existing project pins, distinguish a launcher from the effective toolchain and reuse bindings outside the factory.
+- [Explain the same policy result in both products](designs/policy-contracts.md) - Follow an ADR from its source document to the check, finding, score and authority behind the result.
 - [Explain who scheduled work and why](designs/execution.md) - Connect task inputs, authority, capacity, attempts and costs to the delivery decision.
 - [Share behavior across implementations](designs/foundations.md) - Set ownership boundaries for the factory, policies, workflows, actors, event history and linked data.
 - [From candidate to recoverable release](designs/release-identity.md) - Keep the same bytes through promotion, late platform delivery and recovery.
@@ -72,6 +83,9 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Reuse Kyo data types in portable RDF](decisions/0003-reuse-kyo-data-types-in-portable-rdf.md) - Share error and absence types while leaving the effect runtime optional.
 - [Extract the MoonBit Rego engine and port it to Scala](decisions/0004-extract-rego-and-port-it-to-scala.md) - Give both engines a shared behavioral contract and keep Mission Control responsible for product policy.
 - [Share policy contracts in the suite](decisions/0005-share-policy-contracts-in-the-suite.md) - Give both Mission Control implementations one place to check expected policy behavior.
+- [Version the portable task graph](decisions/0006-version-the-task-graph.md) - Give different authors, planners and readers one inspectable description of work.
+- [Scope reuse to task inputs](decisions/0007-scope-reuse-to-task-inputs.md) - Keep execution history tied to a snapshot while checking artifacts and evidence on their own merits.
+- [Preserve ownership on update](decisions/0008-preserve-ownership-on-update.md) - Let a developer refresh an ejected binary or merge upstream changes into a user-owned workflow.
 
 ## Products and ownership
 
@@ -87,6 +101,7 @@ These are targets. Check the ledger for results and owner decisions.
 
 - [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
 - [Software factory roadmap](factory-roadmap.md) - A proposed path from a working download to a deliberate Stable promotion.
+- [Software factory coverage register](factory-coverage.md) - Find the decision, design, proposed requirements, planned checks and gaps behind each factory capability.
 - [Scala Primary roadmap](scala-roadmap.md) - Ordered milestones for the Scala 3 + Kyo port of Moon-Lander, Rego, Eventing, and Mission Control.
 - [Delivery](delivery.md) - Connect a product need to a verified result across repositories.
 - [Scala Primary](scala-primary.md) - Deliver the Moonrockz Scala 3 and Kyo ecosystem port and emerging Scala-first Mission Control capabilities.
@@ -111,6 +126,10 @@ These are targets. Check the ledger for results and owner decisions.
 
 Proposed requirements and examples of planned verification.
 
+- [Explain a portable build plan](requirements/factory-erd.md) - Let a developer inspect dependencies and challenge a proposed reuse decision before execution.
+- [Know what a build will change](requirements/factory-prd.md) - Let developers and release owners inspect a plan and decide which outputs and permissions they can rely on.
+- [Trace the factory checks](requirements/factory-map.md) - Follow a portable build requirement to its prerequisites and planned verification.
+- [Challenge a build plan before trusting it](requirements/factory-tests.md) - Check dependency paths, incomplete analysis, invalid reuse and externally controlled execution.
 - [Compare rule pack readers](requirements/rule-pack-tests.md) - Check sources, imports, metadata, policy settings and reuse against one set of examples.
 - [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.
 - [Evaluate two requirement changes offline](requirements/requirement-impact-erd.md) - Isolate alternatives, trace effects and preserve the evidence behind a saved forecast.

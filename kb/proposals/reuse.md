@@ -13,6 +13,24 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#proposal
 
 A maintainer wants to know whether an integrated change can reuse a green PR result. Start with one Linux task and compare its predicted decision to existing checks. Use recorded cases before spending additional runner time.
 
+## Why compare these cases?
+
+The following examples come from the maintainers' 17 December 2026
+campaign account. The linked runs identify the historical investigation.
+The examples are inputs for replay. We have no measured savings from
+the proposed planner yet.
+
+| Reported experience | What the comparison must distinguish |
+| --- | --- |
+| Mission Control [PR 280](https://github.com/moonrockz/mission-control/pull/280) reached `100b9a4a` after queue removals. A Chromium race was fixed. Two Wasm failures did not reproduce locally. | Separate a diagnosed race from unexplained failures, timeouts and runner shutdowns. See [run 49891120831](https://github.com/moonrockz/mission-control/actions/runs/49891120831) and [run 49915874863](https://github.com/moonrockz/mission-control/actions/runs/49915874863). |
+| [PR 285](https://github.com/moonrockz/mission-control/pull/285) selected broad checks for guidance and acceptance changes. In [run 50052643063](https://github.com/moonrockz/mission-control/actions/runs/50052643063) two runners stopped about five to six minutes into native tests. The third attempt passed on `44c0556`. | Neither shutdown reached the 30-minute timeout. Preserve all three attempts. The maintainer disabled the queue and landed at `963362b4`. Use direct landing as the design baseline. |
+| In diagrams.mbt [PR 76](https://github.com/moonrockz/diagrams.mbt/pull/76), an npm expectation needed correction. Zig later reached its 30-minute limit during raster acceptance in [run 50055363173](https://github.com/moonrockz/diagrams.mbt/actions/runs/50055363173). The earlier run took 28m18s. | Preserve phase durations, runner allocation, progress and termination reason. A near-limit run alone cannot distinguish capacity from a regression. |
+| [PR 269](https://github.com/moonrockz/mission-control/pull/269) brought back a web bundle carrying 0.18.0 after the version reached 0.19.0. [PR 270](https://github.com/moonrockz/mission-control/pull/270) corrected it. | Model the version and generated content as inputs and check the version exposed by the packaged download. |
+
+Reproduce a decision only when the original inputs and observations
+are available. If logs expired, report the missing evidence. No additional
+retention infrastructure is assumed.
+
 ## Cases to compare
 
 - A prose edit leaves all task inputs unchanged.
