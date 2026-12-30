@@ -12,6 +12,10 @@
     skos:definition "A graph linking subjects, resources, grants and delegation paths that explains who can authorize or perform an operation."@en ;
     skos:prefLabel "Authority graph"@en .
 
+<https://moonrockz.github.io/mission-control#auto-mate> a skos:Concept ;
+    skos:definition "The Moonrockz product for defining and running automations, including the software factory used across Mission Control Suite."@en ;
+    skos:prefLabel "auto-mate"@en .
+
 <https://moonrockz.github.io/mission-control#build-matrix> a skos:Concept ;
     skos:definition "A description of supported variants using typed dimensions, values and constraints."@en ;
     skos:prefLabel "Build matrix"@en .
@@ -34,13 +38,33 @@
     skos:definition "A declaration of the operation and resource scope that a subject seeks permission to use."@en ;
     skos:prefLabel "Capability request"@en .
 
+<https://moonrockz.github.io/mission-control#complete-planning> a skos:Concept ;
+    skos:definition "A policy that requires the plan for all requested work to be resolved and validated before execution begins. It permits only authorized discovery during planning."@en ;
+    skos:prefLabel "Complete planning"@en .
+
 <https://moonrockz.github.io/mission-control#content-address> a skos:Concept ;
     skos:definition "An identifier for stored bytes that includes the digest algorithm and digest of those bytes."@en ;
     skos:prefLabel "Content address"@en .
 
+<https://moonrockz.github.io/mission-control#data-dependency> a skos:Concept ;
+    skos:definition "A relationship in which a factory task consumes a named output or part of an output from another task."@en ;
+    skos:prefLabel "Data dependency"@en .
+
 <https://moonrockz.github.io/mission-control#decision> a skos:Concept ;
     skos:definition "A recorded choice by a person or system for a specific subject and purpose. Its authority and applicability depend on the governing policy."@en ;
     skos:prefLabel "Decision"@en .
+
+<https://moonrockz.github.io/mission-control#demand-driven-scheduling> a skos:Concept ;
+    skos:definition "A scheduling strategy that selects work only to satisfy requested goals and their prerequisites."@en ;
+    skos:prefLabel "Demand-driven scheduling"@en .
+
+<https://moonrockz.github.io/mission-control#discovery-dependency> a skos:Concept ;
+    skos:definition "A relationship in which a discovery result determines whether a factory task applies or which dependencies it has."@en ;
+    skos:prefLabel "Discovery dependency"@en .
+
+<https://moonrockz.github.io/mission-control#discovery-task> a skos:Concept ;
+    skos:definition "A factory task that reports what it finds in a declared scope so the planner can determine which tasks or dependencies apply."@en ;
+    skos:prefLabel "Discovery task"@en .
 
 <https://moonrockz.github.io/mission-control#evidence> a skos:Concept ;
     skos:definition "A record that supports or challenges a claim about an identified subject. Its source, scope and limits determine what it can establish."@en ;
@@ -50,6 +74,10 @@
     skos:definition "One effort to run a task instance with a specific producer, environment and outcome. A retry has a new identity."@en ;
     skos:prefLabel "Execution attempt"@en .
 
+<https://moonrockz.github.io/mission-control#execution-dependency> a skos:Concept ;
+    skos:definition "A requirement for a prerequisite task to run successfully for the current request before a dependent task can proceed."@en ;
+    skos:prefLabel "Execution dependency"@en .
+
 <https://moonrockz.github.io/mission-control#execution-isolation> a skos:Concept ;
     skos:definition "The restrictions that an execution environment can enforce on access to resources and on effects."@en ;
     skos:prefLabel "Execution isolation"@en .
@@ -57,6 +85,10 @@
 <https://moonrockz.github.io/mission-control#execution-plan> a skos:Concept ;
     skos:definition "A choice of work, proposed reuse and scheduling constraints for a task request on an identified snapshot."@en ;
     skos:prefLabel "Execution plan"@en .
+
+<https://moonrockz.github.io/mission-control#execution-policy> a skos:Concept ;
+    skos:definition "Rules that independently govern whether and how a task can share an attempt, cache a result, retry after failure or interrupt work in progress."@en ;
+    skos:prefLabel "Execution policy"@en .
 
 <https://moonrockz.github.io/mission-control#factory-task> a skos:Concept ;
     skos:definition "A named unit of work with declared inputs, outputs and prerequisites that can be planned separately from any attempt to run it."@en ;
@@ -93,6 +125,10 @@
     skos:definition "The view of documents, terms and relationships supplied to a check for a given revision. It preserves the identity of each source so a finding can lead back to it."@en ;
     skos:prefLabel "Knowledge projection"@en .
 
+<https://moonrockz.github.io/mission-control#long-running-task> a skos:Concept ;
+    skos:definition "A factory task intended to provide an ongoing capability, such as serving requests or watching files, while its execution attempt remains active."@en ;
+    skos:prefLabel "Long-running task"@en .
+
 <https://moonrockz.github.io/mission-control#matrix-dimension> a skos:Concept ;
     skos:definition "A named parameter with a typed set of permitted values in a build matrix."@en ;
     skos:prefLabel "Matrix dimension"@en .
@@ -102,6 +138,10 @@
     skos:definition "A requirement that specifies a quality or constraint on operation, such as response time or the ability to work without a network."@en ;
     skos:prefLabel "Non-functional requirement"@en .
 
+<https://moonrockz.github.io/mission-control#ordering-dependency> a skos:Concept ;
+    skos:definition "A constraint on which of two factory tasks goes first if both run. It selects neither task by itself."@en ;
+    skos:prefLabel "Ordering dependency"@en .
+
 <https://moonrockz.github.io/mission-control#planning-scenario> a skos:Concept ;
     skos:altLabel "What-if scenario"@en ;
     skos:definition "An identifiable set of hypothetical changes and assumptions relative to a baseline. A team can compare its predicted effects with other alternatives before deciding what to do."@en ;
@@ -110,6 +150,10 @@
 <https://moonrockz.github.io/mission-control#policy-refinement> a skos:Concept ;
     skos:definition "A change to an inherited policy within the authority granted to a more specific scope. The effective policy records which source supplied each setting."@en ;
     skos:prefLabel "Policy refinement"@en .
+
+<https://moonrockz.github.io/mission-control#progressive-scheduling> a skos:Concept ;
+    skos:definition "A scheduling strategy that lets an eligible task start while planning continues for independent work in the same request."@en ;
+    skos:prefLabel "Progressive scheduling"@en .
 
 <https://moonrockz.github.io/mission-control#requirement> a skos:Concept ;
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
@@ -159,6 +203,18 @@
     skos:definition "The result of applying a rubric to a particular subject. It records the outcome and lets a reader trace it to the contributing assessments, findings and evidence."@en ;
     skos:prefLabel "Scorecard"@en .
 
+<https://moonrockz.github.io/mission-control#service-dependency> a skos:Concept ;
+    skos:definition "A relationship in which a task requires a live service that supplies a value of the expected type and remains available while the task uses it."@en ;
+    skos:prefLabel "Service dependency"@en .
+
+<https://moonrockz.github.io/mission-control#shared-execution> a skos:Concept ;
+    skos:definition "One execution attempt serving multiple concurrent task requests with equivalent work and compatible permissions. Each request retains its own outcome."@en ;
+    skos:prefLabel "Shared execution"@en .
+
+<https://moonrockz.github.io/mission-control#software-factory> a skos:Concept ;
+    skos:definition "A coordinated set of practices, tools and automations for building, verifying and delivering software."@en ;
+    skos:prefLabel "Software factory"@en .
+
 <https://moonrockz.github.io/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .
@@ -176,7 +232,7 @@
     skos:prefLabel "Task fingerprint"@en .
 
 <https://moonrockz.github.io/mission-control#task-graph> a skos:Concept ;
-    skos:definition "A set of factory tasks with directed relationships for data consumed or ordering required."@en ;
+    skos:definition "A set of factory tasks and directed relationships that describe what selects the tasks, what they consume and which constraints govern their execution."@en ;
     skos:prefLabel "Task graph"@en .
 
 <https://moonrockz.github.io/mission-control#task-impact-analysis> a skos:Concept ;

@@ -36,6 +36,50 @@ behavior remains unverified.
 5. **Work offline.** Read equivalent task descriptions from two authoring formats. Check equal plans and no build invocation, network access or source edits. Include a secret sentinel and an unknown capability. Check persisted data for leaks and the plan for an explicit gap.
 6. **Expand safely.** Compare Scala-style and declarative descriptions with reversed independent nodes. Discover a module twice with identical inputs, then change its manifest. Keep one shared producer. Inject a cycle, an invalid output and an unknown required feature separately. Expect an explanation and no admission of invalid work.
 
+### Who still needs the compiler?
+
+Extend case 4 with three concurrent requests in one process. Pause a
+simulated compiler after it starts. Attach test, package and verification
+requests to the same attempt. Expect one invocation and one cost record.
+
+| Change | Expected outcome |
+| --- | --- |
+| Cancel tests and packaging, then let compilation succeed | No stop signal. Verification receives the classes. Both cancellations remain in the history. |
+| Require a different producer for verification | Verification cannot join that attempt, even with an identical input fingerprint. |
+| Join a new consumer before the last cancellation takes effect | Keep the compiler running for the new consumer. |
+| With stopping authorized, commit to stopping before a new request arrives | Keep the newcomer off the stopping attempt. If compilation wins the race, record its success alongside the cancellations. |
+
+### What if discovery is incomplete?
+
+Extend cases 1 and 6 with a server and an independent desktop build.
+Request only `server:compile`. Count discovery calls and compare the
+proposed work before and after resolving the server dependencies.
+
+| Condition | Expected outcome |
+| --- | --- |
+| Only an ordering constraint puts desktop before server | No desktop scan or build. When both are selected, preserve their order. |
+| A required server manifest is unreadable | Show a partial plan with the blocked path. Withhold the server reuse decision. |
+| An authorized rescan returns the same module list and effective inputs | Keep the server eligible for reuse. Record the new scan separately. |
+| Only a compiler flag read from the manifest changes | Reassess compilation even though discovery selects the same modules. |
+| A prerequisite must succeed on this request | A historic pass alone cannot satisfy it. |
+
+### Can the web build start?
+
+In case 6, request a package with a web bundle and a server. Simulate
+an available runner and valid grants. Pause server discovery at a known
+point and inspect dispatch events before releasing it.
+
+| Condition | Expected outcome |
+| --- | --- |
+| Local default, scan limited to server dependencies | Dispatch the web build while the scan is paused. Keep packaging pending. |
+| Scan could add a web prerequisite | Hold the web build. If a generator is discovered, require its output first. |
+| Complete planning required, scan limited to server dependencies | Allow authorized discovery. Hold both builds until the full plan validates. |
+| Complete planning requires an unavailable build result | Identify the blocking dependency. Start neither build. |
+
+Repeat with a busy runner. Change the plan to require a generated input
+before releasing the runner. Verify that the old dispatch decision cannot
+start the web build.
+
 ### What can we reuse or authorize?
 
 For cases 7–9, record these findings separately to explain a refusal.
@@ -64,6 +108,18 @@ For cases 7–9, record these findings separately to explain a refusal.
 13. **Install twice.** Use one fixture manifest with a managed binding and a user-owned binding. Offer a new release and check both baselines. Try an incompatible reader, a corrupt export and an unauthorized invocation. Report each problem without updating either destination.
 14. **Find the actual tool.** Use a launcher whose installation version differs from the selected build version. Remove the compiler core library. Require different versions in two projects. Expect effective versions, one incomplete toolchain, isolated resolutions or an explicit conflict and zero offline download attempts.
 15. **Import a tool description.** Parse a supported command and verify its mutually exclusive flags. Introduce an unknown nested completion node. Expect a precise compatibility finding. Regenerate after adding a maintained output mapping. Inspect the argument vector in a standalone application without starting the tool.
+
+### Can two browser suites share a live server?
+
+16. **Vary one policy at a time.** Start with an unknown command. Expect all four optional behaviors disabled. Allow two requests to share one live observation and require a fresh attempt for a later request. Permit safe retry, then forbid it through inherited policy. Verify each decision source and confirm interruption stays disabled.
+17. **Control a simulated server.** Request an endpoint for two browser suites. Try each condition below.
+
+| Condition | Expected outcome |
+| --- | --- |
+| Provider offers a file | Reject the incompatible type before starting either suite. |
+| Server launches, then signals readiness on a dynamic port | Both suites wait for readiness and receive the selected endpoint. |
+| One suite cancels, then the server exits early | The other suite keeps the server until exit. Unfinished checks remain unverified. |
+| Both suites finish normally | Shut down only a server owned by the run. |
 
 ## Follow-up
 

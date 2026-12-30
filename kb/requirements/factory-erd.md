@@ -27,7 +27,9 @@ at an identified baseline.
 
 #### Acceptance criteria
 
-- Show typed inputs, output references, targets, ordering constraints and data dependencies. Explain each shared prerequisite once.
+- Show typed inputs, output references, targets and data, ordering and discovery dependencies. Distinguish ordering from a required fresh execution.
+- Defer work until requested. Explain each shared prerequisite once. Leave unrelated discovery idle.
+- In a partially resolved plan, identify each pending decision, its affected tasks and what would resolve it. Withhold reuse decisions that depend on missing inputs.
 - Identify which inputs were supplied, inferred or remain unknown. Report cycles and unresolved outputs before execution.
 
 ### Functional requirement: factory-2 Explain the proposed coverage
@@ -62,6 +64,8 @@ with the plan and preserve the difference between requested and observed work.
 
 - Trace the declared and observed inputs and outputs, capabilities, actor and policy. Preserve unknowns, retries and decisions made by external systems.
 - A reader can distinguish selection from execution and cache reuse. Neither a forecast nor a cached build establishes a fresh test pass.
+- For [shared execution](../designs/execution.md#why-is-compilation-still-running-after-i-cancelled), link each request to the same attempt and account for execution cost once.
+- By default, cancellation withdraws only that request. Preserve the attempt for remaining eligible consumers. Record a stop request separately from the observed outcome.
 
 ### Non-functional requirement: factory-5 Plan locally across ecosystems
 
@@ -81,6 +85,9 @@ WHEN a consumer reads a versioned graph or expansion, it SHALL validate its sema
 
 - Resolve named typed outputs independently of declaration order. Reject unsupported required features, cycles and incompatible outputs.
 - Record discovery inputs, producer, result and changes to the graph. Validate new edges and grants before scheduling.
+- For local runs, allow requested work to start while independent discovery continues. Wait if outstanding discovery could change that task's inputs or prerequisites.
+- Recheck affected decisions before dispatch if the plan changed while queued. Require available resources and current authority.
+- When policy requires [complete planning](../designs/execution.md#can-the-web-build-start-while-the-server-scan-runs), defer execution until the whole request is resolved and validated. Explain any blocker.
 
 ### Functional requirement: factory-7 Resolve equivalent task selectors
 
@@ -176,3 +183,21 @@ WHEN an author constructs a tool invocation, the binding SHALL expose a portable
 
 - Preserve argument boundaries, references, requested effects and result semantics. Generated declarations and maintained enrichment survive regeneration separately.
 - A standalone consumer can use the binding without the factory runtime. Reject unsupported required semantics and unknown exit interpretations explicitly.
+
+### Functional requirement: factory-16 Resolve execution policy
+
+WHEN a task is considered for execution, the factory SHALL resolve sharing, result caching, retry and interruption independently.
+
+#### Acceptance criteria
+
+- Explain each effective choice and its source. Enforce inherited constraints over trusted integration defaults and local preferences.
+- Require support for each behavior before enabling it for an unfamiliar operation. Sharing a live attempt alone grants no permission to reuse a past result.
+
+### Functional requirement: factory-17 Track a live prerequisite
+
+WHILE checks depend on a [long-running task](../designs/execution.md#when-can-browser-tests-use-a-development-server), the factory SHALL track its readiness separately from its eventual outcome.
+
+#### Acceptance criteria
+
+- Validate the type of the requested service value before dispatch. Supply it only after readiness. Identify affected checks if the service becomes unavailable.
+- Preserve other consumers when one cancels. Respect shutdown ownership and record the observed outcome.

@@ -64,10 +64,12 @@ in-process plugin would exclude teams that can only change a build script.
    [task graph](https://moonrockz.github.io/mission-control#task-graph).
    Each [factory task](https://moonrockz.github.io/mission-control#factory-task)
    names its definition, declared inputs, output references and resource needs.
-3. **Follow the edges.** Distinguish consuming a value or artifact from
-   waiting for another task. Share common prerequisites. Report a missing
+3. **Follow the edges.** Identify what selects a task, which outputs
+   it consumes and which [constraints](task-model.md#what-a-test-edit-changes)
+   govern its execution. Share common prerequisites. Report a missing
    producer, incompatible output or dependency cycle with the path involved.
-4. **Explain the plan.** Show the selected work, proposed reuse and unknowns.
+4. **Explain the plan.** Show the selected work, proposed reuse and
+   [unresolved dependencies](task-model.md#how-much-work-does-a-preview-require).
    Preserve the same baseline when comparing alternatives. Planning alone
    grants no permission to execute.
 5. **Record what happened.** Link each attempt and
@@ -75,6 +77,34 @@ in-process plugin would exclude teams that can only change a build script.
    to observed inputs, outputs, runner, policy and authority. Reassess
    unexpected reads or writes before allowing reuse. Preserve external
    decisions in [the execution history](execution.md).
+
+## Why did a new module appear in my plan?
+
+**Agreed direction, pending implementation.** [auto-mate](../products/software-factory.md)
+will use `automate.scala` by default for standalone Scala definitions.
+Software factories can also use `factory.scala`. Both conventions use
+capability-controlled Scala authoring. A project can
+declare a fixed set of tasks first, then use discovery when the set depends
+on the checkout. Reading an exported graph requires no Scala evaluation.
+
+Suppose a contributor adds a module to a workspace of 50 modules. The
+planner needs to explain where the 51st compile task came from.
+
+1. A [discovery task](https://moonrockz.github.io/mission-control#discovery-task)
+   reads the permitted module manifests. Its result identifies the modules
+   it found, the scope it covered and any gaps. Record its inputs, cost and
+   provenance as for any other factory task.
+2. The planner uses that result to propose a
+   [graph expansion](https://moonrockz.github.io/mission-control#graph-expansion).
+   Check the new dependencies for cycles and compatible outputs. Check
+   permission to compile separately from permission to read manifests.
+3. Show the new task and the manifest that caused its inclusion. Reassess
+   affected consumers. Existing modules with unchanged effective inputs
+   remain candidates for reuse.
+
+If a manifest was unreadable, show the gap. A complete scan that found
+no modules and a scan that could not finish have different consequences
+for [coverage](../requirements/factory-tests.md).
 
 ## What crosses the language boundary?
 

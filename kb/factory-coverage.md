@@ -36,7 +36,8 @@ an attempt ended. They are historical reports, separate from the local probes.
 Each number below identifies `factory-N` in the
 [engineering requirements](requirements/factory-erd.md) and case N
 in the [test plan](requirements/factory-tests.md). The
-[requirement map](requirements/factory-map.md) records the machine-readable
+[factory map](requirements/factory-map.md) and
+[execution map](requirements/factory-execution-map.md) record the machine-readable
 relationships. All cases are **planned**.
 
 | Agreed direction | Cases | Evidence or outstanding question |
@@ -46,6 +47,7 @@ relationships. All cases are **planned**.
 | [Module addresses, matrices and queries](designs/task-selection.md) | 7 | Shell behavior observed. Settle default scope and selection rules. |
 | [Snapshots, cache equivalence and evidence](designs/snapshot-reuse.md) | 3, 8 | Local cache observations only. Compare reuse predictions with full checks. |
 | [Execution history and external scheduling](designs/execution.md) | 4 | Exercise shutdown, retry and external authority separately. |
+| [Execution policies and long-running tasks](designs/execution.md#when-can-browser-tests-use-a-development-server) | 16, 17 | Test independent policy choices, readiness, loss of service and shutdown ownership. |
 | [Offline planning and portable readers](designs/factory.md) | 5 | Demonstrate one plan across sbt and MoonBit without loading either build. |
 | [Capabilities, isolation and delegation](designs/factory-authority.md) | 9 | Restricted selector demonstrated. Enforcement and hostile-code isolation remain open. |
 | [Resource references and mutable caches](designs/factory-resources.md) | 10 | Prove local materialization and a second provider before extraction. |
