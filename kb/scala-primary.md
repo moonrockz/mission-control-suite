@@ -11,7 +11,7 @@ products:
 
 # Scala Primary
 
-Coordinates the Scala 3, sbt 2, and Kyo workstreams across `moonrockz/moon-lander-scala`, `moonrockz/mission-control-scala`, `moonrockz/rego-scala` (planned per [ADR 0004](decisions/0004-extract-rego-and-port-it-to-scala.md)), `moonrockz/eventing-scala`, `moonrockz/rdf-scala`, and `moonrockz/mission-control-suite`.
+Coordinates the Scala 3, sbt 2, and Kyo workstreams across [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala), [`moonrockz/mission-control-scala`](https://github.com/moonrockz/mission-control-scala), `moonrockz/rego-scala` (planned per [ADR 0004](decisions/0004-extract-rego-and-port-it-to-scala.md)), [`moonrockz/eventing-scala`](https://github.com/moonrockz/eventing-scala), [`moonrockz/rdf-scala`](https://github.com/moonrockz/rdf-scala), and [`moonrockz/mission-control-suite`](https://github.com/moonrockz/mission-control-suite).
 
 Follow the [Scala Primary roadmap](scala-roadmap.md) for the intended milestone order and the [Moonbase Scala port roadmap](https://github.com/moonrockz/moonbase/blob/main/kb/plans/scala-ports.md) for enterprise JVM delivery rules.
 

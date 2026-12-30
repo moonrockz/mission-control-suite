@@ -14,7 +14,7 @@ maps_to:
 
 # Eventing Scala parity and release hardening
 
-**Proposed outcome.** `moonrockz/eventing-scala` provides verified Eventing parity ([E1](../proposals/handoffs.md#e1-verify-eventing-parity)), reliable Scala Native PostgreSQL support on macOS, and fail-fast `sbt-release` Maven Central publication.
+**Proposed outcome.** [`moonrockz/eventing-scala`](https://github.com/moonrockz/eventing-scala) provides verified Eventing parity ([E1](../proposals/handoffs.md#e1-verify-eventing-parity)), reliable Scala Native PostgreSQL support on macOS, and fail-fast `sbt-release` Maven Central publication.
 
 ## Conditions
 

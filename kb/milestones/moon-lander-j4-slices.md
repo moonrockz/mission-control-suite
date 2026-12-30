@@ -15,7 +15,7 @@ maps_to:
 
 # Moon-Lander Scala Wave J4 ecosystem slices
 
-**Proposed outcome.** All remaining independent Wave J4 capabilities in `moonrockz/moon-lander-scala` are delivered as idiomatic Scala 3 + Kyo modules with TCKs, acceptance features, and documentation.
+**Proposed outcome.** All remaining independent Wave J4 capabilities in [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala) are delivered as idiomatic Scala 3 + Kyo modules with TCKs, acceptance features, and documentation.
 
 ## Conditions
 

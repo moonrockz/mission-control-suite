@@ -14,7 +14,7 @@ maps_to:
 
 # Mission Control Scala P2 agents and polyglot extensions
 
-**Proposed outcome.** `moonrockz/mission-control-scala` supports bounded concurrent agent runs via Kyo and optional polyglot extension runtimes behind one host contract.
+**Proposed outcome.** [`moonrockz/mission-control-scala`](https://github.com/moonrockz/mission-control-scala) supports bounded concurrent agent runs via Kyo and optional polyglot extension runtimes behind one host contract.
 
 ## Conditions
 

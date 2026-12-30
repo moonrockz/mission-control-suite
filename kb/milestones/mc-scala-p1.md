@@ -15,7 +15,7 @@ maps_to:
 
 # Mission Control Scala P1 core journeys
 
-**Proposed outcome.** An enterprise team on an approved JVM can validate a repository, manage registered projects, and run the headless Mission Control server using `moonrockz/mission-control-scala` and `moonrockz/moon-lander-scala`.
+**Proposed outcome.** An enterprise team on an approved JVM can validate a repository, manage registered projects, and run the headless Mission Control server using [`moonrockz/mission-control-scala`](https://github.com/moonrockz/mission-control-scala) and [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala).
 
 ## Conditions
 

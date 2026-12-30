@@ -19,7 +19,7 @@ maps_to:
 ## Conditions
 
 - Provide a reusable Mission Control agent and skill set guiding TCK authoring, requirement-to-evidence tracing, and conformance pin audits.
-- Verify a clean enterprise checkout of `moon-lander-scala` and `mission-control-scala` with neither the MoonBit toolchain nor MoonBit-built factory binaries installed.
+- Verify a clean enterprise checkout of [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala) and [`moonrockz/mission-control-scala`](https://github.com/moonrockz/mission-control-scala) with neither the MoonBit toolchain nor MoonBit-built factory binaries installed.
 
 ## Evidence to collect
 

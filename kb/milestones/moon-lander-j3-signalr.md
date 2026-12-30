@@ -14,7 +14,7 @@ maps_to:
 
 # Moon-Lander Scala Wave J3.3 SignalR compatibility
 
-**Proposed outcome.** `moonrockz/moon-lander-scala` proves cross-peer SignalR wire compatibility (`signalr-compatibility`) across JVM server/client implementations and cleans up temporary `kyo-http` WebSocket workarounds once upstream Kyo releases land.
+**Proposed outcome.** [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala) proves cross-peer SignalR wire compatibility (`signalr-compatibility`) across JVM server/client implementations and cleans up temporary `kyo-http` WebSocket workarounds once upstream Kyo releases land.
 
 ## Conditions
 

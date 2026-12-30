@@ -14,7 +14,7 @@ maps_to:
 
 # Moon-Lander Scala Wave J1 parity
 
-**Proposed outcome.** A Scala 3 and Kyo service can run configured, observable, gracefully hosted workloads with full Wave J1 parity against the pinned `moonrockz/moon-lander` capabilities.
+**Proposed outcome.** A Scala 3 and Kyo service built with [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala) can run configured, observable, gracefully hosted workloads with full Wave J1 parity against the pinned [`moonrockz/moon-lander`](https://github.com/moonrockz/moon-lander) capabilities.
 
 ## Conditions
 

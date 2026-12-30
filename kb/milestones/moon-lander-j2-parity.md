@@ -14,7 +14,7 @@ maps_to:
 
 # Moon-Lander Scala Wave J2 parity
 
-**Proposed outcome.** In-process messaging, typed actors, and Eventing bridges in `moonrockz/moon-lander-scala` establish full parity beyond slices J2.1–J2.6, including actor lifecycle semantics ([A1](../proposals/handoffs.md#a1-check-actor-semantics)).
+**Proposed outcome.** In-process messaging, typed actors, and Eventing bridges in [`moonrockz/moon-lander-scala`](https://github.com/moonrockz/moon-lander-scala) establish full parity beyond slices J2.1–J2.6, including actor lifecycle semantics ([A1](../proposals/handoffs.md#a1-check-actor-semantics)).
 
 ## Conditions
 
