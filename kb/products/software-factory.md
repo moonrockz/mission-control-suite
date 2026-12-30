@@ -8,9 +8,11 @@ owner: Suite maintainers
 
 # Software factory
 
-**Working name.** `mc-factory` is the shared software factory for Moonrockz,
-including Mission Control Suite and Moonbase. The commands available
-today include `mission-control` and `mission-control-tools factory`.
+[mc-factory](https://github.com/moonrockz/mc-factory) is the shared
+software factory for Moonrockz, including Mission Control Suite and
+Moonbase. Its [first command identifies build files](../evidence/factory-tools.md).
+We also use `mission-control` and `mission-control-tools factory` to
+check the suite's knowledge and installed guidance.
 
 ## How we use it
 
@@ -22,8 +24,8 @@ today include `mission-control` and `mission-control-tools factory`.
   and Mission Control Scala both pin the [Moonbase screenshot check](https://github.com/moonrockz/moonbase/blob/53d1c1c04eca37fd7ab0b8fbc9d7a7d351ea9fb9/kb/standards/ui-screenshots.md)
   at `53d1c1c` and configure their own UI paths.
 
-The [proposed factory repository](../designs/foundations.md#keep-the-first-deployment-small)
-remains a separate naming decision.
+See [how a build plan should work](../designs/task-graphs.md) for the
+design shared by these projects.
 
 ## Charter
 

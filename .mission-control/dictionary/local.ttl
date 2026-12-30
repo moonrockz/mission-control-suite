@@ -1,8 +1,16 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+<https://moonrockz.github.io/mission-control#analysis-provider> a skos:Concept ;
+    skos:definition "A component that contributes scoped observations or predictions to an assessment and identifies its method, source and limits."@en ;
+    skos:prefLabel "Analysis provider"@en .
+
 <https://moonrockz.github.io/mission-control#assessment> a skos:Concept ;
     skos:definition "An evaluation of an identified subject against criteria, with the evidence, outcome and gaps that explain the result. An assessment alone grants no authority to act."@en ;
     skos:prefLabel "Assessment"@en .
+
+<https://moonrockz.github.io/mission-control#content-address> a skos:Concept ;
+    skos:definition "An identifier for stored bytes that includes the digest algorithm and digest of those bytes."@en ;
+    skos:prefLabel "Content address"@en .
 
 <https://moonrockz.github.io/mission-control#decision> a skos:Concept ;
     skos:definition "A recorded choice by a person or system for a specific subject and purpose. Its authority and applicability depend on the governing policy."@en ;
@@ -11,6 +19,14 @@
 <https://moonrockz.github.io/mission-control#evidence> a skos:Concept ;
     skos:definition "A record that supports or challenges a claim about an identified subject. Its source, scope and limits determine what it can establish."@en ;
     skos:prefLabel "Evidence"@en .
+
+<https://moonrockz.github.io/mission-control#factory-task> a skos:Concept ;
+    skos:definition "A named unit of work with declared inputs, outputs and prerequisites that can be planned separately from any attempt to run it."@en ;
+    skos:prefLabel "Factory task"@en .
+
+<https://moonrockz.github.io/mission-control#file-set> a skos:Concept ;
+    skos:definition "A selection of paths under a named root, with explicit rules for inclusion, exclusion and the file properties that matter."@en ;
+    skos:prefLabel "File set"@en .
 
 <https://moonrockz.github.io/mission-control#finding> a skos:Concept ;
     skos:definition "An observation that a check reports about a particular subject or occurrence. Several scorecards can cite the same observation. The rubric determines its effect on the score."@en ;
@@ -72,3 +88,21 @@
 <https://moonrockz.github.io/mission-control#suite> a skos:Concept ;
     skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .
+
+<https://moonrockz.github.io/mission-control#task-fingerprint> a skos:Concept ;
+    skos:definition "A versioned digest of a task definition and its relevant inputs under explicit equivalence rules. It identifies a candidate for reuse."@en ;
+    skos:prefLabel "Task fingerprint"@en .
+
+<https://moonrockz.github.io/mission-control#task-graph> a skos:Concept ;
+    skos:definition "A set of factory tasks with directed relationships for data consumed or ordering required."@en ;
+    skos:prefLabel "Task graph"@en .
+
+<https://moonrockz.github.io/mission-control#task-impact-analysis> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#impact-analysis> ;
+    skos:definition "An assessment of which factory tasks and checks a change could affect, including the paths and gaps behind that forecast."@en ;
+    skos:prefLabel "Task impact analysis"@en .
+
+<https://moonrockz.github.io/mission-control#task-result> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#evidence> ;
+    skos:definition "A record of the outcome and observed outputs of a particular attempt to perform a factory task."@en ;
+    skos:prefLabel "Task result"@en .

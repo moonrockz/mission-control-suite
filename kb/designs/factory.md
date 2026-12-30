@@ -18,6 +18,11 @@ A contributor should be able to point the factory at a project and inspect its t
 
 Use Scala for the strongly typed, embeddable core and as a first-class authoring language. Prefer Moon-Lander Scala for the application around it. Keep existing authoring tools usable. A project built with MoonBit, Zig, TypeScript or Scala should be able to supply tasks through the same contract. Use the factory to build itself and Mission Control to inspect its delivery.
 
+Follow [a version change through a task graph](task-graphs.md) to see
+how independent authors, analysis providers and executors contribute
+to a plan. The [tool observations](../evidence/factory-tools.md) show
+what sbt and MoonBit already expose.
+
 ## Build Scala documentation
 
 Use Laika by default for Scala project sites and guides. Keep Scaladoc
