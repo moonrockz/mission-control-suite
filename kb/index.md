@@ -102,7 +102,9 @@ These are targets. Check the ledger for results and owner decisions.
 - [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
 - [Software factory roadmap](factory-roadmap.md) - A proposed path from a working download to a deliberate Stable promotion.
 - [Software factory coverage register](factory-coverage.md) - Find the decision, design, proposed requirements, planned checks and gaps behind each factory capability.
+- [Scala Primary roadmap](scala-roadmap.md) - Ordered milestones for the Scala 3 + Kyo port of Moon-Lander, Rego, Eventing, and Mission Control.
 - [Delivery](delivery.md) - Connect a product need to a verified result across repositories.
+- [Scala Primary](scala-primary.md) - Deliver the Moonrockz Scala 3 and Kyo ecosystem port and emerging Scala-first Mission Control capabilities.
 - [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
 - [Choose where to require verification](journeys/requirement-impact.md) - A product owner explores two ways to protect publishing before changing a requirement.
 - [Assess a requirement change offline](milestones/requirement-impact.md) - A product owner can compare two changes and explain the consequences before committing to either.
@@ -110,6 +112,15 @@ These are targets. Check the ledger for results and owner decisions.
 - [Run a verified Linux download](milestones/download.md) - A Linux user gets a working Insiders download without waiting for another platform.
 - [Explain readiness for one download](milestones/readiness.md) - A reviewer can trace a target to its checks, gaps and decision authority.
 - [Promote verified bytes to Stable](milestones/promote.md) - A release owner can promote an optimized artifact and finish remaining targets safely.
+- [Moon-Lander Scala Wave J1 parity](milestones/moon-lander-j1-parity.md) - Complete Wave J1 core, diagnostics, configuration, logging, and hosting parity across JVM, Scala.js, and Scala Native.
+- [Moon-Lander Scala Wave J2 parity](milestones/moon-lander-j2-parity.md) - Verify actor semantics (A1) and close remaining Wave J2 mediator, actor, and eventing parity gaps.
+- [Moon-Lander Scala Wave J3.3 SignalR compatibility](milestones/moon-lander-j3-signalr.md) - Verify SignalR cross-peer wire compatibility and retire temporary kyo-http WebSocket workarounds.
+- [Moon-Lander Scala Wave J4 ecosystem slices](milestones/moon-lander-j4-slices.md) - Deliver OpenRPC rollout, notebooks, plugins (+ TCK), and Sigstore (+ TCK) modules in moon-lander-scala.
+- [Pure-Scala OPA Rego engine (RE1–RE3)](milestones/rego-scala.md) - Establish MoonBit Rego conformance cases, extract rego.mbt, and deliver a clean-JVM moonrockz/rego-scala engine integrated with mission-control-scala.
+- [Mission Control Scala P1 core journeys](milestones/mc-scala-p1.md) - Deliver Scala mission-control-tools validation, project CLI, and headless JVM server on Moon-Lander Scala.
+- [Mission Control Scala P2 agents and polyglot extensions](milestones/mc-scala-p2.md) - Run Kyo-bounded concurrent agents and optional polyglot extension runtimes in mission-control-scala.
+- [Software factory TCK automation and clean-JVM verification](milestones/factory-conformance.md) - Add a Mission Control TCK conformance agent with progressive skills and verify enterprise checkouts without MoonBit binaries.
+- [Eventing Scala parity and release hardening](milestones/eventing-scala-hardening.md) - Harden Maven Central sbt-release publishing, resolve Scala Native PostgreSQL connectivity on macOS, and verify E1 Eventing parity.
 
 ## Requirements and test plans
 
