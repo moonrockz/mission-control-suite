@@ -47,6 +47,72 @@ through RDF. A subtype must behave as its recognized parent. Use
 vocabulary identities and version early shared contracts in the `0.x.0`
 series. Do not rename an identifier during a routine package upgrade.
 
+## How can a team add context to a read-only source?
+
+**Agreed direction.** Mission Control should support a
+[knowledge overlay](https://moonrockz.github.io/mission-control#knowledge-overlay)
+wherever a team needs to add properties or relationships while leaving
+the original resource intact. This applies across the suite, including
+work that uses no external tracker or specification framework.
+
+**Proposed examples for Harbor Desk**
+
+| Resource | What Maya adds | What remains unchanged |
+| --- | --- | --- |
+| [Tracked Bug](plan-board.md#what-if-the-other-team-needs-one-more-detail) | The affected report ID | The issue in the source tracker |
+| Shared dictionary term “first human reply” | A link to the Premium plan's five-minute promise | The definition used by other products |
+| Product requirement | A link to a failing check | The requirement text and the recorded test result |
+
+**Proposed behavior.** Link each addition to the subject's stable ID.
+Record who supplied it, the source revision they saw and where the
+addition applies. Keep these records when rebuilding the
+[local search index](local-work-search.md). Let Maya [contribute one
+clarification](promotion.md) without sharing the rest of her overlay.
+
+When a [knowledge projection](policy-contracts.md) includes an overlay,
+identify its revision and the origin of each value. A check asking what
+the source itself declares should still report a missing field. A check
+that accepts local additions can use the supplied value and explain why.
+
+**Proposed check.** Add the promise to the Premium workspace. Find the
+term from that promise and confirm that another product using the same
+term sees no local link. Remove the overlay and rebuild the index. The
+link should disappear while the original term and promise remain.
+
+## What changes when Maya turns off an overlay?
+
+**Agreed direction.** Give each overlay its own identity and version.
+Teams can [share overlays independently](factory-packages.md#can-a-team-adopt-just-the-board)
+and combine them at personal, workspace, team, product, product suite
+and organization scopes. Let people turn individual overlays on and off
+while exploring. Use [policy](policy-contracts.md) to resolve disagreements.
+Scope alone gives no authority to override a value.
+
+**Proposed example.** Maya sees two times on the Premium report.
+Which one should the team use to assess Jo's seven-minute wait?
+
+| Source | What it says | What happens when Maya hides it |
+| --- | --- | --- |
+| Organization | Measure the first reply from a person. | The assessment still excludes the bot's reply. |
+| Product | Premium customers have a five-minute guarantee. | The guarantee still applies to Jo. |
+| Team | Aim to reply in three minutes. | The team target disappears from Maya's view. |
+| Personal | Ask Sam about the delay. | Maya's reminder disappears. It stays private either way. |
+
+Jo waited two minutes longer than promised. Hiding the product overlay
+cannot change that result.
+
+Show which overlays a shared assessment used, including their revisions
+and any authorized refinements. Keep exploration settings separate from
+those inputs. If a required overlay is unavailable, flag the gap before
+making a decision that depends on it.
+
+**Proposed check.** Have two teams supply different IDs for the same
+[affected report](plan-board.md#what-if-the-other-team-needs-one-more-detail).
+With no policy selecting one, reverse the load order and hide one overlay.
+The write should remain blocked in both cases. Then apply a policy that
+delegates the choice to the reporting team. Show the selected ID and
+the rule that gave that team authority.
+
 ## Check existing foundations before expanding them
 
 ### Language support

@@ -25,6 +25,47 @@ mandatory tools and questions. A new user should need no service, paid
 runner, AI account or organization hierarchy. Use the same deterministic
 plan when AI suggestions are disabled.
 
+## What stays live between edits?
+
+**Agreed direction.** Start with one developer working on a local machine.
+An [automation session](https://moonrockz.github.io/mission-control#automation-session)
+can coordinate several [requests](https://moonrockz.github.io/mission-control#task-request).
+A one-shot command can own a short session. A foreground process can keep
+one open across edits. Neither requires a background daemon.
+
+A session can track file observations, in-memory results, live services,
+resource allocations and progress. Each request still has its own inputs,
+permissions and cancellation. A session ID helps trace events. It cannot
+establish that inputs match or authorize reuse. Ending a session releases
+its own resources. Existing artifacts and evidence keep their identities.
+
+### Did the browser check exercise my edit?
+
+**Proposed first local milestone.** A Mission Control contributor changes
+a button label while a browser check is running. They want to know which
+version the browser saw and what to do next.
+
+In the MoonBit implementation at `a015fac2`, the
+[web bundle task](https://github.com/moonrockz/mission-control/blob/a015fac2f6c16783c28228e313d78d1080a57e0c/.config/mise/config.toml)
+embeds the UI in the server package. The
+[browser harness](https://github.com/moonrockz/mission-control/blob/a015fac2f6c16783c28228e313d78d1080a57e0c/scripts/browser.mbtx#L315-L325)
+builds the native CLI. A running server alone cannot tell us which UI it serves.
+
+1. **Preview.** Trace the edit through the bundle, CLI and browser check.
+   Mark missing observations as unknown. Leave files and processes untouched.
+2. **Observe.** Follow an explicitly requested local check. Tie each result
+   to the inputs it actually exercised. A pass for the previous button
+   label stays in history while the new label awaits verification.
+3. **Explain.** Show the same reason in the terminal and Mission Control.
+   Suggest the smallest next step supported by the evidence. Leave
+   isolated browser fixtures under the existing harness's control.
+
+Measure time from save to an accurate explanation and time to a verified
+result. Compare repeated work with the existing local commands. Exercise
+[case 18](../requirements/factory-tests.md#did-the-result-cover-the-latest-edit)
+before enabling automatic execution. Cross-process attachment and persistent
+workspace services remain open questions.
+
 ## Can the web build start while the server scan runs?
 
 **Agreed default for local runs.** Use

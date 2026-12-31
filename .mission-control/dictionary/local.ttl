@@ -16,6 +16,18 @@
     skos:definition "The Moonrockz product for defining and running automations, including the software factory used across Mission Control Suite."@en ;
     skos:prefLabel "auto-mate"@en .
 
+<https://moonrockz.github.io/mission-control#automation-session> a skos:Concept ;
+    skos:definition "A period of work in which auto-mate tracks live attempts, observations and resources for one or more task requests. Each request retains its own inputs, authority and outcome."@en ;
+    skos:prefLabel "Automation session"@en .
+
+<https://moonrockz.github.io/mission-control#automation-workspace> a skos:Concept ;
+    skos:definition "A logical collection of resources that defines where auto-mate discovers and coordinates work. It may span repositories, worktrees and folders or be supplied in memory by a host."@en ;
+    skos:prefLabel "Automation workspace"@en .
+
+<https://moonrockz.github.io/mission-control#board> a skos:Concept ;
+    skos:definition "A declaratively defined view that selects, groups and presents work items. A board can show several workflow stages in one column while preserving each item's actual stage and permitted transitions."@en ;
+    skos:prefLabel "Board"@en .
+
 <https://moonrockz.github.io/mission-control#build-matrix> a skos:Concept ;
     skos:definition "A description of supported variants using typed dimensions, values and constraints."@en ;
     skos:prefLabel "Build matrix"@en .
@@ -38,6 +50,11 @@
     skos:definition "A declaration of the operation and resource scope that a subject seeks permission to use."@en ;
     skos:prefLabel "Capability request"@en .
 
+<https://moonrockz.github.io/mission-control#choreography> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#workflow-coordination> ;
+    skos:definition "Workflow coordination in which participants follow agreed interaction rules and each decides how to respond to observed events or conditions. No single participant directs the overall sequence."@en ;
+    skos:prefLabel "Choreography"@en .
+
 <https://moonrockz.github.io/mission-control#complete-planning> a skos:Concept ;
     skos:definition "A policy that requires the plan for all requested work to be resolved and validated before execution begins. It permits only authorized discovery during planning."@en ;
     skos:prefLabel "Complete planning"@en .
@@ -45,6 +62,11 @@
 <https://moonrockz.github.io/mission-control#content-address> a skos:Concept ;
     skos:definition "An identifier for stored bytes that includes the digest algorithm and digest of those bytes."@en ;
     skos:prefLabel "Content address"@en .
+
+<https://moonrockz.github.io/mission-control#contribution> a skos:Concept ;
+    skos:definition "A proposed change offered to another scope or source for review, with its origin and intended destination."@en ;
+    skos:prefLabel "Contribution"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#knowledge-overlay>, <https://moonrockz.github.io/mission-control#promotion> .
 
 <https://moonrockz.github.io/mission-control#data-dependency> a skos:Concept ;
     skos:definition "A relationship in which a factory task consumes a named output or part of an output from another task."@en ;
@@ -121,6 +143,11 @@
     skos:definition "A record of what an inspection or execution established for an identified revision or artifact, including the method, evidence reference and limits of the claim."@en ;
     skos:prefLabel "Implementation evidence"@en .
 
+<https://moonrockz.github.io/mission-control#knowledge-overlay> a skos:Concept ;
+    skos:definition "A separately maintained set of properties and relationships about identified resources that supplements the source within a stated scope. Each addition retains its origin and leaves the source unchanged."@en ;
+    skos:prefLabel "Knowledge overlay"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#knowledge-projection>, <https://moonrockz.github.io/mission-control#policy-refinement>, <https://moonrockz.github.io/mission-control#resource-package>, <https://moonrockz.github.io/mission-control#semantic-mapping> .
+
 <https://moonrockz.github.io/mission-control#knowledge-projection> a skos:Concept ;
     skos:definition "The view of documents, terms and relationships supplied to a check for a given revision. It preserves the identity of each source so a finding can lead back to it."@en ;
     skos:prefLabel "Knowledge projection"@en .
@@ -133,14 +160,27 @@
     skos:definition "A named parameter with a typed set of permitted values in a build matrix."@en ;
     skos:prefLabel "Matrix dimension"@en .
 
+<https://moonrockz.github.io/mission-control#mission-control> a skos:Concept ;
+    skos:definition "The product in Mission Control Suite that connects product knowledge, planning, delivery and evidence. Its implementations include MoonBit (moonrockz/mission-control) and Scala (moonrockz/mission-control-scala)."@en ;
+    skos:prefLabel "Mission Control"@en .
+
 <https://moonrockz.github.io/mission-control#non-functional-requirement> a skos:Concept ;
     skos:broader <https://moonrockz.github.io/mission-control#requirement> ;
     skos:definition "A requirement that specifies a quality or constraint on operation, such as response time or the ability to work without a network."@en ;
     skos:prefLabel "Non-functional requirement"@en .
 
+<https://moonrockz.github.io/mission-control#orchestration> a skos:Concept ;
+    skos:broader <https://moonrockz.github.io/mission-control#workflow-coordination> ;
+    skos:definition "Workflow coordination in which a designated coordinator decides which steps to request next, tracks their outcomes and directs the overall process."@en ;
+    skos:prefLabel "Orchestration"@en .
+
 <https://moonrockz.github.io/mission-control#ordering-dependency> a skos:Concept ;
     skos:definition "A constraint on which of two factory tasks goes first if both run. It selects neither task by itself."@en ;
     skos:prefLabel "Ordering dependency"@en .
+
+<https://moonrockz.github.io/mission-control#plan-board> a skos:Concept ;
+    skos:definition "The view in Mission Control that groups work by workflow stage and connects each item to its details and each lane to its stage."@en ;
+    skos:prefLabel "Plan board"@en .
 
 <https://moonrockz.github.io/mission-control#planning-scenario> a skos:Concept ;
     skos:altLabel "What-if scenario"@en ;
@@ -154,6 +194,11 @@
 <https://moonrockz.github.io/mission-control#progressive-scheduling> a skos:Concept ;
     skos:definition "A scheduling strategy that lets an eligible task start while planning continues for independent work in the same request."@en ;
     skos:prefLabel "Progressive scheduling"@en .
+
+<https://moonrockz.github.io/mission-control#promotion> a skos:Concept ;
+    skos:definition "An authorized change that makes a reviewed revision authoritative in a specified destination. Each consumer retains its own policy for using that revision."@en ;
+    skos:prefLabel "Promotion"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#contribution>, <https://moonrockz.github.io/mission-control#revision-adoption> .
 
 <https://moonrockz.github.io/mission-control#requirement> a skos:Concept ;
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
@@ -191,6 +236,11 @@
     skos:definition "An immutable description of how to identify a resource or a promised task output without requiring a local copy."@en ;
     skos:prefLabel "Resource reference"@en .
 
+<https://moonrockz.github.io/mission-control#revision-adoption> a skos:Concept ;
+    skos:definition "A consumer starting to use a specific revision under its own policy while retaining the current ownership of the resource."@en ;
+    skos:prefLabel "Revision adoption"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#promotion>, <https://moonrockz.github.io/mission-control#resource-adoption>, <https://moonrockz.github.io/mission-control#resource-reconciliation> .
+
 <https://moonrockz.github.io/mission-control#rubric> a skos:Concept ;
     skos:definition "A reusable specification of what to assess and how to combine findings or the results of other rubrics into a scorecard."@en ;
     skos:prefLabel "Rubric"@en .
@@ -202,6 +252,11 @@
 <https://moonrockz.github.io/mission-control#scorecard> a skos:Concept ;
     skos:definition "The result of applying a rubric to a particular subject. It records the outcome and lets a reader trace it to the contributing assessments, findings and evidence."@en ;
     skos:prefLabel "Scorecard"@en .
+
+<https://moonrockz.github.io/mission-control#semantic-mapping> a skos:Concept ;
+    skos:definition "A versioned, shareable resource that describes how distinct concepts correspond in a given context. It declares the direction, supported operations, conditions and any information loss for each use."@en ;
+    skos:prefLabel "Semantic mapping"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#resource-package>, <https://moonrockz.github.io/mission-control#work-item-reclassification>, <https://moonrockz.github.io/mission-control#work-item-type> .
 
 <https://moonrockz.github.io/mission-control#service-dependency> a skos:Concept ;
     skos:definition "A relationship in which a task requires a live service that supplies a value of the expected type and remains available while the task uses it."@en ;
@@ -216,7 +271,7 @@
     skos:prefLabel "Software factory"@en .
 
 <https://moonrockz.github.io/mission-control#suite> a skos:Concept ;
-    skos:definition "The product suite that coordinates Mission Control and its software factory through shared knowledge, user journeys and delivery evidence."@en ;
+    skos:definition "The product suite that coordinates Mission Control and auto-mate through shared knowledge, user journeys and delivery evidence."@en ;
     skos:prefLabel "Mission Control Suite"@en .
 
 <https://moonrockz.github.io/mission-control#task-address> a skos:Concept ;
@@ -280,6 +335,46 @@
 <https://moonrockz.github.io/mission-control#toolchain> a skos:Concept ;
     skos:definition "A compatible set of tools and supporting resources resolved for a task or project."@en ;
     skos:prefLabel "Toolchain"@en .
+
+<https://moonrockz.github.io/mission-control#work-item-maturity> a skos:Concept ;
+    skos:definition "How well a particular revision of a work item and its supporting material answer the questions needed for a given decision."@en ;
+    skos:prefLabel "Work item maturity"@en .
+
+<https://moonrockz.github.io/mission-control#work-item-reclassification> a skos:Concept ;
+    skos:definition "An explicit, policy-controlled change to the type of an existing work item that preserves its identity, history and relationships. Any change of workflow stage requires its own authorization."@en ;
+    skos:prefLabel "Work item reclassification"@en .
+
+<https://moonrockz.github.io/mission-control#work-item-type> a skos:Concept ;
+    skos:definition "A dictionary class that identifies a kind of work item. A more specific class inherits the behavior of its parent types and can add its own requirements."@en ;
+    skos:prefLabel "Work item type"@en .
+
+<https://moonrockz.github.io/mission-control#workflow-composition> a skos:Concept ;
+    skos:definition "The practice of assembling a workflow from reusable definitions by referencing, embedding, extending or refining them while preserving their origins and applicable policy limits."@en ;
+    skos:prefLabel "Workflow composition"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#policy-refinement>, <https://moonrockz.github.io/mission-control#resource-package>, <https://moonrockz.github.io/mission-control#workflow-coordination> .
+
+<https://moonrockz.github.io/mission-control#workflow-coordination> a skos:Concept ;
+    skos:definition "The way workflows align their actions and decisions to achieve a shared outcome while each retains authority over its own transitions."@en ;
+    skos:prefLabel "Workflow coordination"@en .
+
+<https://moonrockz.github.io/mission-control#workflow-interaction> a skos:Concept ;
+    skos:definition "A defined relationship through which an event, request, condition or decision in one workflow informs or constrains another workflow."@en ;
+    skos:prefLabel "Workflow interaction"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#workflow-coordination>, <https://moonrockz.github.io/mission-control#workflow-participation> .
+
+<https://moonrockz.github.io/mission-control#workflow-interaction-contract> a skos:Concept ;
+    skos:definition "An independently versioned declaration of how workflows coordinate. It identifies participants, triggering conditions, expected inputs and outcomes, applicable authority, evidence and recovery rules."@en ;
+    skos:prefLabel "Workflow interaction contract"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#workflow-interaction> .
+
+<https://moonrockz.github.io/mission-control#workflow-interaction-history> a skos:Concept ;
+    skos:definition "The recorded sequence of observations, requests, decisions and outcomes for a particular workflow interaction. Each event identifies the contract revision that applied at the time."@en ;
+    skos:prefLabel "Workflow interaction history"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#workflow-interaction-contract> .
+
+<https://moonrockz.github.io/mission-control#workflow-participation> a skos:Concept ;
+    skos:definition "The relationship of one work item to a particular workflow, with its own stage, responsibilities, applicable conditions and progress history. One work item can participate in several workflows at once."@en ;
+    skos:prefLabel "Workflow participation"@en .
 
 <https://moonrockz.github.io/mission-control#workspace-snapshot> a skos:Concept ;
     skos:definition "An identified view of workspace inputs at a point in time, including relevant local changes. Retention of the bytes is a separate concern."@en ;

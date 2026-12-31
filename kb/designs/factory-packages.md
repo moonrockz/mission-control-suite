@@ -37,6 +37,55 @@ workspace, Git, package registry or artifact repository. A lock records
 the consumer's resolution. Packaging an executable never grants permission
 to execute it.
 
+## Can a team adopt just the board?
+
+**Agreed direction.** Give workflow definitions, [interaction contracts](workflow-coordination.md),
+[boards and work item types](plan-board.md), [semantic mappings](plan-board.md#can-maya-keep-calling-it-a-bug),
+[knowledge overlays](foundations.md#what-changes-when-maya-turns-off-an-overlay)
+and [rubrics](rubrics.md) their own identities and versions.
+A resource package can distribute them together.
+A team can select one resource and its required dependencies or adopt a
+compatible set. The package version identifies the collection. The consumer
+records the revision and origin of each resource it uses.
+
+**Proposed example.** Harbor Desk wants to try a shared release board
+without changing how the team approves exports. The board needs the
+Reporting defect type and can display an optional review score.
+
+1. Preview the board and its required type. Reuse a compatible revision
+   of the same type. For a different local type, offer an applicable
+   mapping or let the team install the shared type.
+2. Keep the current workflow. If the team skips the rubric, omit the
+   optional score. Keep every required approval in force.
+3. Offer an updated board layout separately. If the new board needs a
+   different type version, explain the dependency before changing either.
+   Show which local edits would be affected.
+
+Publishing a package, installing a resource and changing an active review
+are separate decisions. Follow the [review deadline example](workflow-coordination.md#what-if-the-deadline-changes-during-review)
+when a team wants to adopt a new interaction contract.
+
+## How can teams compose a workflow?
+
+**Agreed direction.** Support four operations for
+[workflow composition](https://moonrockz.github.io/mission-control#workflow-composition).
+
+| Operation | Harbor Desk example |
+| --- | --- |
+| Reference | Identify the shared privacy review by its resource identity and resolve a compatible revision. |
+| Embed | Include that review as a child of the release preparation stage. |
+| Extend | Add a check for customer details in exported files. |
+| Refine | Shorten the reminder interval from 48 to 24 hours where [policy permits](policy-contracts.md). |
+
+These operations can combine. A stage can embed a referenced review
+without copying its source. A team that wants to edit a local copy can
+choose a separate [resource binding](resource-bindings.md). Show the
+effective steps and the source of each change.
+
+The MoonBit [workflow pack guide](https://github.com/moonrockz/mission-control/blob/a015fac2f6c16783c28228e313d78d1080a57e0c/docs/guides/workflow-packs.md#nested-sub-workflows-steps-roles-gates-and-model-hooks)
+describes named child workflows and [layer permissions](https://github.com/moonrockz/mission-control/blob/a015fac2f6c16783c28228e313d78d1080a57e0c/docs/guides/workflow-packs.md#layers-and-permits).
+The wider package design remains to be demonstrated across both implementations.
+
 ## Keep specialized behavior with its reader
 
 - **Moonbase** can publish shared conventions, standards and definitions.

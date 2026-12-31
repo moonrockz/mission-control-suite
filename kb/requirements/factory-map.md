@@ -20,8 +20,8 @@ for [portable task graphs](../designs/task-graphs.md). The [test plan](factory-t
 identifies checks we still need. The [tool observations](../evidence/factory-tools.md)
 motivate the checks without claiming fulfillment.
 
-For cases 16 and 17, follow the [execution requirements](factory-execution-map.md)
-from a shared test to the server it needs.
+For cases 13 through 19, follow the [execution requirements](factory-execution-map.md)
+from tool selection to running and migrating a local check.
 
 ## Relationships
 
@@ -39,9 +39,6 @@ from a shared test to the server it needs.
 | [factory-10](factory-erd.md) | refines | [build-4](factory-prd.md) |
 | [factory-11](factory-erd.md) | refines | [build-4](factory-prd.md) |
 | [factory-12](factory-erd.md) | refines | [build-4](factory-prd.md) |
-| [factory-13](factory-erd.md) | refines | [build-4](factory-prd.md) |
-| [factory-14](factory-erd.md) | refines | [build-5](factory-prd.md) |
-| [factory-15](factory-erd.md) | refines | [build-5](factory-prd.md) |
 | [factory-2](factory-erd.md) | depends-on | [factory-1](factory-erd.md) |
 | [factory-3](factory-erd.md) | depends-on | [factory-1](factory-erd.md) |
 | [factory-4](factory-erd.md) | depends-on | [factory-1](factory-erd.md) |
@@ -57,6 +54,3 @@ from a shared test to the server it needs.
 | [Case 10](factory-tests.md) | verifies | [factory-10](factory-erd.md) |
 | [Case 11](factory-tests.md) | verifies | [factory-11](factory-erd.md) |
 | [Case 12](factory-tests.md) | verifies | [factory-12](factory-erd.md) |
-| [Case 13](factory-tests.md) | verifies | [factory-13](factory-erd.md) |
-| [Case 14](factory-tests.md) | verifies | [factory-14](factory-erd.md) |
-| [Case 15](factory-tests.md) | verifies | [factory-15](factory-erd.md) |

@@ -13,12 +13,14 @@ first, then try the same question in Mission Control.
 
 - [Did Jo get help in time?](journeys/harbor-desk.md) - A customer needs a missing lamp and a product owner has to decide when a bot should answer.
 - [Which wait did the report measure?](examples/harbor-desk.md) - Trace the two meanings of reply time in Harbor Desk with the Scala CLI.
+- [Who gets Maya's clarification?](designs/promotion.md) - Follow a local contribution into a shared dictionary and see which teams use it.
 
 ## Implementation evidence
 
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
 
 - [What the build tools revealed](evidence/factory-tools.md) - A MoonBit reference query missed an indirect test and sbt reported a verifiable JAR digest.
+- [What a local checkout reveals before setup](evidence/local-inspection.md) - Compare the current auto-mate inspector with the declarations in Mission Control's MoonBit and mise files.
 - [What the factory experiments established](evidence/factory-probes.md) - Read the limits of the Kyo, Safe Scala, shell, toolchain and CLI description experiments.
 - [Check a shared decision with Mission Control](evidence/policy-authoring.md) - Three edits to the same ADR exposed independent checks for ownership, reasoning and filename layout.
 - [Check an accepted decision with the MoonBit CLI](evidence/rego-owner-51ab24cb.md) - The missing-owner finding cleared after repair while a separate status warning remained.
@@ -72,8 +74,11 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Share behavior across implementations](designs/foundations.md) - Set ownership boundaries for the factory, policies, workflows, actors, event history and linked data.
 - [From candidate to recoverable release](designs/release-identity.md) - Keep the same bytes through promotion, late platform delivery and recovery.
 - [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
+- [Who decides what happens next?](designs/workflow-coordination.md) - Compare orchestration and choreography when a release needs a privacy review.
 - [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
 - [Explain what a change affects](designs/reuse.md) - Share evidence and reassess only the work affected by a change.
+- [Follow different kinds of work on the Plan board](designs/plan-board.md) - Keep the existing workflow lanes while adding local and dictionary-defined work items.
+- [Find a work item and the knowledge behind it](designs/local-work-search.md) - Follow a support issue across a board, a shared dictionary and a product requirement.
 - [Compare predicted and observed impact](designs/impact.md) - Trace a change across products before and after it happens, even without the software factory.
 - [Compare planning scenarios](designs/scenarios.md) - Explore alternatives against a common baseline without changing the workspace.
 - [Compose rubrics and explain results](designs/rubrics.md) - Trace a product assessment through each contributing scorecard to the findings and evidence.

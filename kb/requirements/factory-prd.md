@@ -79,6 +79,7 @@ WHILE remote services are unavailable, the factory SHALL support planning from s
 #### Acceptance criteria
 
 - A developer can start without CI credentials, an AI service or a daemon. The preview causes no installs or workspace writes.
+- An existing project needs no initialization or auto-mate definition to show supported local declarations and unresolved questions.
 
 ### Functional requirement: build-7 Run checks against a live service
 
@@ -87,3 +88,21 @@ WHEN a developer runs checks against a service, the factory SHALL explain when t
 #### Acceptance criteria
 
 - A developer can see why two checks can share a live server, when a fresh observation is required and who may stop the server.
+
+### Functional requirement: build-8 Check the latest local edit
+
+WHEN a developer edits a file during a local check, the factory SHALL explain whether the result covers the current work and what remains to verify.
+
+#### Acceptance criteria
+
+- The developer can distinguish a check of an earlier edit from a current result and see when the available evidence is insufficient.
+- The first preview works on one machine without starting a background service or changing the checkout.
+
+### Functional requirement: build-9 Adopt automation one task at a time
+
+WHEN a team moves an existing task to auto-mate, a contributor SHALL be able to identify which implementation will run and continue using unrelated tasks unchanged.
+
+#### Acceptance criteria
+
+- The team can compare a candidate with the existing task before switching and restore the previous route independently.
+- The standalone CLI and Mission Control explain the same selection given the same project, inputs and permissions.

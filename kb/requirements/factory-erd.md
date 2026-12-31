@@ -76,6 +76,7 @@ local plan from supplied task descriptions for sbt and MoonBit.
 
 - No CI, daemon, remote cache, AI or language-specific plugin is required to read an already supplied portable description.
 - Inspection leaves source files unchanged and starts no project code. An unsupported capability is visible. Stored records contain no raw secret values.
+- For an existing checkout, identify the source and scope of each reported declaration. Distinguish inferred tasks and leave unobserved dependencies unresolved.
 
 ### Functional requirement: factory-6 Preserve graph semantics
 
@@ -201,3 +202,21 @@ WHILE checks depend on a [long-running task](../designs/execution.md#when-can-br
 
 - Validate the type of the requested service value before dispatch. Supply it only after readiness. Identify affected checks if the service becomes unavailable.
 - Preserve other consumers when one cancels. Respect shutdown ownership and record the observed outcome.
+
+### Functional requirement: factory-18 Track requests across local edits
+
+WHILE an [automation session](../designs/execution.md#what-stays-live-between-edits) is active, the factory SHALL associate each request with its own inputs, authority and outcome.
+
+#### Acceptance criteria
+
+- Reassess affected inputs after an edit. Preserve the original result and report unknown coverage when the input chain cannot be established.
+- Keep compatible work available to other authorized requests after one cancels. Release session-owned resources on close and leave external services running.
+
+### Functional requirement: factory-19 Resolve one implementation per task
+
+WHEN a [task address](https://moonrockz.github.io/mission-control#task-address) has a migration rule, the factory SHALL resolve one implementation and identify its origin before dispatch.
+
+#### Acceptance criteria
+
+- Report ambiguous routes and known forwarding cycles before invoking a task. Guard against re-entry through a delegated command.
+- Preserve arguments, tool environment, prerequisites, ordering constraints and failure status. A failure alone cannot authorize a second invocation through the former runner.

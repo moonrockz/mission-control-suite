@@ -23,6 +23,7 @@ Scala support.
 | Question | Shared behavior |
 | --- | --- |
 | What did the check see? | The [knowledge projection](https://moonrockz.github.io/mission-control#knowledge-projection) identifies the document, bundle, revision, fields, body and related records available to the rule. Preserve missing fields and the source of each relationship. |
+| Which [overlays](foundations.md#what-changes-when-maya-turns-off-an-overlay) mattered? | Record the revisions selected by policy, the values they contributed and any unresolved conflicts. Changing a personal view leaves shared checks unchanged. |
 | Which checks applied? | Resolve the selected [rule pack](https://moonrockz.github.io/mission-control#rule-pack), source files, imports, rule names, selectors and evaluation limits. Report missing capabilities explicitly. |
 | Who set the limit? | For each [policy refinement](https://moonrockz.github.io/mission-control#policy-refinement), explain what was inherited, which changes were authorized, the effective value and any refusal. |
 | Why did the score change? | Preserve rule identity, affected subject, finding, severity and weight. Use the [rubric](rubrics.md) to explain deductions, coverage and grade. |

@@ -56,6 +56,34 @@ Keep wire records independent of Scala classes, JVM paths and Kyo internals.
 A universal shell command would lose typed dependencies. Requiring an
 in-process plugin would exclude teams that can only change a build script.
 
+## What can I learn before setup?
+
+**Agreed direction.** Open an existing project without running an initializer
+or writing an auto-mate definition. Use what the project already declares.
+Let a contributor add an `automate.scala` or `factory.scala` definition later
+to describe missing relationships. Keep the same preview available to
+the CLI and Mission Control.
+
+**Proposed first example.** A developer asks what prepares the web bundle
+in a Mission Control checkout. The [local inspection results](../evidence/local-inspection.md)
+show why even a partial answer helps.
+
+| Source | What the preview can say | What remains open |
+| --- | --- | --- |
+| `moon.work` | The workspace lists `apps/web`. | Which tasks consume the module? |
+| `.config/mise/config.toml` | `web:bundle` declares `web:assets` as a prerequisite. | Which files does the script actually read? |
+| `build.sbt` in auto-mate | This checkout has an sbt build file. | Which tasks would the loaded build expose? |
+
+Read supported declarations as data within the selected folder. Show the
+source for each claim. Keep a tool convention distinguishable from a task
+the project declares. Missing dependencies in a manifest leave an open
+question. They cannot justify skipping work.
+
+If the answer requires loading a build, show what query would run and
+why. Preserve the known part of the plan if permission is unavailable.
+The [local session](execution.md#what-stays-live-between-edits) can revisit
+that answer as files change.
+
 ## From a request to a plan
 
 1. **Inspect safely.** Discover build markers without running project code.
