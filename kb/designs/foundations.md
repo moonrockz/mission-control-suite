@@ -65,8 +65,9 @@ work that uses no external tracker or specification framework.
 
 **Proposed behavior.** Link each addition to the subject's stable ID.
 Record who supplied it, the source revision they saw and where the
-addition applies. Keep these
-records when rebuilding the [local search index](local-work-search.md).
+addition applies. Keep these records when rebuilding the
+[local search index](local-work-search.md). Let Maya [contribute one
+clarification](promotion.md) without sharing the rest of her overlay.
 
 When a [knowledge projection](policy-contracts.md) includes an overlay,
 identify its revision and the origin of each value. A check asking what

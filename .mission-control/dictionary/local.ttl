@@ -63,6 +63,11 @@
     skos:definition "An identifier for stored bytes that includes the digest algorithm and digest of those bytes."@en ;
     skos:prefLabel "Content address"@en .
 
+<https://moonrockz.github.io/mission-control#contribution> a skos:Concept ;
+    skos:definition "A proposed change offered to another scope or source for review, with its origin and intended destination."@en ;
+    skos:prefLabel "Contribution"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#knowledge-overlay>, <https://moonrockz.github.io/mission-control#promotion> .
+
 <https://moonrockz.github.io/mission-control#data-dependency> a skos:Concept ;
     skos:definition "A relationship in which a factory task consumes a named output or part of an output from another task."@en ;
     skos:prefLabel "Data dependency"@en .
@@ -190,6 +195,11 @@
     skos:definition "A scheduling strategy that lets an eligible task start while planning continues for independent work in the same request."@en ;
     skos:prefLabel "Progressive scheduling"@en .
 
+<https://moonrockz.github.io/mission-control#promotion> a skos:Concept ;
+    skos:definition "An authorized change that makes a reviewed revision authoritative in a specified destination. Each consumer retains its own policy for using that revision."@en ;
+    skos:prefLabel "Promotion"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#contribution>, <https://moonrockz.github.io/mission-control#revision-adoption> .
+
 <https://moonrockz.github.io/mission-control#requirement> a skos:Concept ;
     skos:definition "A statement of a behavior or constraint that a product or system must satisfy and that a person can check. It describes intended behavior and carries no claim of implementation."@en ;
     skos:prefLabel "Requirement"@en .
@@ -225,6 +235,11 @@
 <https://moonrockz.github.io/mission-control#resource-reference> a skos:Concept ;
     skos:definition "An immutable description of how to identify a resource or a promised task output without requiring a local copy."@en ;
     skos:prefLabel "Resource reference"@en .
+
+<https://moonrockz.github.io/mission-control#revision-adoption> a skos:Concept ;
+    skos:definition "A consumer starting to use a specific revision under its own policy while retaining the current ownership of the resource."@en ;
+    skos:prefLabel "Revision adoption"@en ;
+    skos:related <https://moonrockz.github.io/mission-control#promotion>, <https://moonrockz.github.io/mission-control#resource-adoption>, <https://moonrockz.github.io/mission-control#resource-reconciliation> .
 
 <https://moonrockz.github.io/mission-control#rubric> a skos:Concept ;
     skos:definition "A reusable specification of what to assess and how to combine findings or the results of other rubrics into a scorecard."@en ;

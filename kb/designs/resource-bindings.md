@@ -29,6 +29,10 @@ update strategy. Use separate bindings for multiple destinations.
 | [Resource ejection](https://moonrockz.github.io/mission-control#resource-ejection) | Hand control to the user and retain the origin and comparison base |
 | [Resource adoption](https://moonrockz.github.io/mission-control#resource-adoption) | Review differences and explicitly transfer control back to a provider |
 
+Choosing [which revision to use](promotion.md#which-decision-changed-what)
+leaves ownership intact. A team can update a user-owned file and still
+review each future change itself.
+
 [Zig's source update step](https://ziglang.org/learn/build-system/#mutating-source-files-in-place)
 motivated an explicit write to tracked files. Ejection adds ownership
 semantics. A generated file can be user-owned. A user-owned file may

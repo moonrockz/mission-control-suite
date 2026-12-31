@@ -13,6 +13,7 @@ first, then try the same question in Mission Control.
 
 - [Did Jo get help in time?](journeys/harbor-desk.md) - A customer needs a missing lamp and a product owner has to decide when a bot should answer.
 - [Which wait did the report measure?](examples/harbor-desk.md) - Trace the two meanings of reply time in Harbor Desk with the Scala CLI.
+- [Who gets Maya's clarification?](designs/promotion.md) - Follow a local contribution into a shared dictionary and see which teams use it.
 
 ## Implementation evidence
 
