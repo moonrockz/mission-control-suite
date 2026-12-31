@@ -36,6 +36,11 @@ Our plan is for Mission Control to host automations and contribute its own tasks
 
 ## Product direction
 
+Let a team [create and track work locally](../designs/local-work-search.md)
+without an external tracker. Connect work items and knowledge base documents
+to [spec-driven development frameworks](../designs/lifecycle.md#choose-how-to-describe-the-work)
+when the team chooses one. Both remain usable without a framework.
+
 Offer [impact analysis](../designs/impact.md) across products so people can explore a proposed change and check its actual effects without setting up a software factory.
 
 Support a shared product vocabulary and let teams inspect [responsibilities across the lifecycle](../designs/lifecycle.md). The split between MoonBit and Scala remains open. See the [local catalog checks](../evidence/catalog-38c552d.md) for the specific CLI behavior tested.

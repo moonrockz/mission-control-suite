@@ -73,8 +73,11 @@ The intended behavior and its rationale. Agreement alone says nothing about impl
 - [Share behavior across implementations](designs/foundations.md) - Set ownership boundaries for the factory, policies, workflows, actors, event history and linked data.
 - [From candidate to recoverable release](designs/release-identity.md) - Keep the same bytes through promotion, late platform delivery and recovery.
 - [Software factory architecture](designs/factory.md) - Agreed design for a portable factory that can run locally or participate in an existing pipeline.
+- [Who decides what happens next?](designs/workflow-coordination.md) - Compare orchestration and choreography when a release needs a privacy review.
 - [Product and delivery responsibilities](designs/lifecycle.md) - Agreed design for connecting product outcomes, engineering work and accountable decisions.
 - [Explain what a change affects](designs/reuse.md) - Share evidence and reassess only the work affected by a change.
+- [Follow different kinds of work on the Plan board](designs/plan-board.md) - Keep the existing workflow lanes while adding local and dictionary-defined work items.
+- [Find a work item and the knowledge behind it](designs/local-work-search.md) - Follow a support issue across a board, a shared dictionary and a product requirement.
 - [Compare predicted and observed impact](designs/impact.md) - Trace a change across products before and after it happens, even without the software factory.
 - [Compare planning scenarios](designs/scenarios.md) - Explore alternatives against a common baseline without changing the workspace.
 - [Compose rubrics and explain results](designs/rubrics.md) - Trace a product assessment through each contributing scorecard to the findings and evidence.

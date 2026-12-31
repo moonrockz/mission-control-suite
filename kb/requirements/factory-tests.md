@@ -122,6 +122,30 @@ For cases 7–9, record these findings separately to explain a refusal.
 14. **Find the actual tool.** Use a launcher whose installation version differs from the selected build version. Remove the compiler core library. Require different versions in two projects. Expect effective versions, one incomplete toolchain, isolated resolutions or an explicit conflict and zero offline download attempts.
 15. **Import a tool description.** Parse a supported command and verify its mutually exclusive flags. Introduce an unknown nested completion node. Expect a precise compatibility finding. Regenerate after adding a maintained output mapping. Inspect the argument vector in a standalone application without starting the tool.
 
+### Can a team upgrade the board alone?
+
+Extend case 13 with the [Harbor Desk board](../designs/factory-packages.md#can-a-team-adopt-just-the-board).
+Record the exact versions used before each trial.
+
+- **Select the board.** Resolve its required work item type. Leave the
+  optional score absent and keep the current workflow and approvals.
+- **Reuse a [mapping](../designs/plan-board.md#can-maya-keep-calling-it-a-bug).**
+  Show one Bug on two Defect boards with the same mapping revision.
+  Keep documentation defects out of the Bug filter. Change a required
+  field in the target dictionary and flag the mismatch on both boards
+  without changing the source item.
+- **[Supply a missing report ID](../designs/plan-board.md#what-if-the-other-team-needs-one-more-detail).**
+  Preview two Bugs. Reject an unknown ID and accept a valid ID for one
+  Bug only. Keep both visible. Verify that preview writes to neither
+  tracker and that a missing write permission still blocks creation.
+  Drop the ID on the return trip and reject the claim of equivalence.
+- **Update the layout.** Accept a compatible board revision. Verify that
+  the other resource versions and active reviews stay unchanged.
+- **Try an incompatible type.** Show the dependency that prevents the
+  update. Preserve the previous working set.
+- **Attempt an unauthorized refinement.** Remove a mandatory review from
+  an embedded workflow. Expect a refusal that identifies the inherited rule.
+
 ### Can two browser suites share a live server?
 
 16. **Vary one policy at a time.** Start with an unknown command. Expect all four optional behaviors disabled. Allow two requests to share one live observation and require a fresh attempt for a later request. Permit safe retry, then forbid it through inherited policy. Verify each decision source and confirm interruption stays disabled.

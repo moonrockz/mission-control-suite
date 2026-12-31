@@ -12,6 +12,20 @@ artifact_kind: https://mission-control.local/ns/artifact-kind#design
 A contributor edits a README after a green PR. The new snapshot matters
 to history. Whether the compiler needs to run depends on its inputs.
 
+## What belongs to the workspace?
+
+**Agreed direction.** An [automation workspace](https://moonrockz.github.io/mission-control#automation-workspace)
+can start with a single folder. It can also bring together several repositories,
+linked worktrees and shared folders. A host such as Mission Control can
+assemble it in memory from a suite selection without writing a new project file.
+
+The workspace tells us **where to look**. A snapshot records **which inputs
+we saw**. A [session](execution.md#what-stays-live-between-edits) tracks
+**what is active**. Two worktrees of the same repository can show different
+edits. Preserve each source and revision when resolving a task or
+[searching across the suite](local-work-search.md). Membership alone grants
+no permission to read or run project code.
+
 ## Resolve the request
 
 | Reference | Resolve against | Preserve |
