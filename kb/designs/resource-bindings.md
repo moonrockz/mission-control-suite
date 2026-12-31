@@ -56,10 +56,10 @@ The following commands illustrate a possible interface. They have no
 implementation in the inspection CLI.
 
 ```sh
-mc-factory resources diff ci/github
-mc-factory resources eject ci/github
-mc-factory resources update ci/github --merge
-mc-factory resources adopt ci/github
+auto-mate resources diff ci/github
+auto-mate resources eject ci/github
+auto-mate resources update ci/github --merge
+auto-mate resources adopt ci/github
 ```
 
 ## Compare an edited workflow

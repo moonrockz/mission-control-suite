@@ -22,7 +22,7 @@ Control or a distributed runtime. Use Mission Control to manage the suite
 and build the factory with its own tasks.
 
 Start with journey milestones in Mission Control. The shared factory now
-lives in [moonrockz/mc-factory](https://github.com/moonrockz/mc-factory).
+lives in [moonrockz/auto-mate](https://github.com/moonrockz/auto-mate).
 Keep the [product charter](../products/software-factory.md) and
 [portable task design](task-graphs.md) in the suite. Validate a second
 consumer before extracting further shared libraries.

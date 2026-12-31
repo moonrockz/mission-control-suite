@@ -20,6 +20,9 @@ for [portable task graphs](../designs/task-graphs.md). The [test plan](factory-t
 identifies checks we still need. The [tool observations](../evidence/factory-tools.md)
 motivate the checks without claiming fulfillment.
 
+For cases 16 and 17, follow the [execution requirements](factory-execution-map.md)
+from a shared test to the server it needs.
+
 ## Relationships
 
 | Source | Relation | Target |

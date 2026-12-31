@@ -15,7 +15,7 @@ owner: Suite maintainers
 Help a team follow a user need from a product decision to a working delivery. Keep the shared meaning and the outcome here. Product repositories own their implementation, checks and release evidence.
 
 - [Mission Control](products/mission-control.md) connects planning and delivery.
-- [Software factory](products/software-factory.md) describes how to build and verify the work.
+- [auto-mate](products/software-factory.md) is the automation product behind the planned software factory.
 
 ### Who it serves
 

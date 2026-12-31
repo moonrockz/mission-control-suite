@@ -1,16 +1,22 @@
 ---
 type: Product
-title: Software factory
-description: Plan and verify delivery across projects and execution environments.
+title: auto-mate
+description: Define repeatable automations, including the Moonrockz software factory.
 suite: /suite.md
 owner: Suite maintainers
 ---
 
-# Software factory
+# auto-mate
 
-[mc-factory](https://github.com/moonrockz/mc-factory) is the shared
-software factory for Moonrockz, including Mission Control Suite and
-Moonbase. Its [first command identifies build files](../evidence/factory-tools.md).
+**Agreed direction.** [auto-mate](https://moonrockz.github.io/mission-control#auto-mate)
+is the general automation product in Mission Control Suite. Its
+[software factory](https://moonrockz.github.io/mission-control#software-factory)
+specialization will help Moonrockz projects, including Mission Control
+and Moonbase, build, verify and deliver software. The name reflects the
+idea of an automated teammate that takes on repeatable work.
+
+**Available today.** The [auto-mate CLI](https://github.com/moonrockz/auto-mate)
+[identifies build files](../evidence/factory-tools.md) with `inspect`.
 We also use `mission-control` and `mission-control-tools factory` to
 check the suite's knowledge and installed guidance.
 

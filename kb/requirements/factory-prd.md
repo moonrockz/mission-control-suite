@@ -79,3 +79,11 @@ WHILE remote services are unavailable, the factory SHALL support planning from s
 #### Acceptance criteria
 
 - A developer can start without CI credentials, an AI service or a daemon. The preview causes no installs or workspace writes.
+
+### Functional requirement: build-7 Run checks against a live service
+
+WHEN a developer runs checks against a service, the factory SHALL explain when the checks can start and how cancellation affects other users of the service.
+
+#### Acceptance criteria
+
+- A developer can see why two checks can share a live server, when a fresh observation is required and who may stop the server.

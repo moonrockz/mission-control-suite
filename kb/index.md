@@ -93,7 +93,7 @@ Charters describe purpose and responsibility.
 
 - [Mission Control Suite](suite.md) - The shared home for product decisions, terms and delivery outcomes.
 - [Mission Control](products/mission-control.md) - Connect product knowledge to the work and evidence behind it.
-- [Software factory](products/software-factory.md) - Plan and verify delivery across projects and execution environments.
+- [auto-mate](products/software-factory.md) - Define repeatable automations, including the Moonrockz software factory.
 
 ## Journeys and plans
 
@@ -129,6 +129,7 @@ Proposed requirements and examples of planned verification.
 - [Explain a portable build plan](requirements/factory-erd.md) - Let a developer inspect dependencies and challenge a proposed reuse decision before execution.
 - [Know what a build will change](requirements/factory-prd.md) - Let developers and release owners inspect a plan and decide which outputs and permissions they can rely on.
 - [Trace the factory checks](requirements/factory-map.md) - Follow a portable build requirement to its prerequisites and planned verification.
+- [Trace the execution requirements](requirements/factory-execution-map.md) - Follow a shared browser check from its execution policy to server readiness and shutdown.
 - [Challenge a build plan before trusting it](requirements/factory-tests.md) - Check dependency paths, incomplete analysis, invalid reuse and externally controlled execution.
 - [Compare rule pack readers](requirements/rule-pack-tests.md) - Check sources, imports, metadata, policy settings and reuse against one set of examples.
 - [Preview the impact of a requirement change](requirements/requirement-impact.md) - Compare two verification policies and show affected users, evidence gaps and responsibilities.

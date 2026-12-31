@@ -25,6 +25,33 @@ mandatory tools and questions. A new user should need no service, paid
 runner, AI account or organization hierarchy. Use the same deterministic
 plan when AI suggestions are disabled.
 
+## Can the web build start while the server scan runs?
+
+**Agreed default for local runs.** Use
+[demand-driven scheduling](https://moonrockz.github.io/mission-control#demand-driven-scheduling)
+to decide which work belongs to a request. Use
+[progressive scheduling](https://moonrockz.github.io/mission-control#progressive-scheduling)
+to decide when it can start. A [preview](task-model.md#how-much-work-does-a-preview-require)
+still grants no authority to execute.
+
+Suppose a developer requests a package containing a web bundle and a
+server. The web build may start while the server scan runs if the scan
+cannot change the web build's inputs or prerequisites. If the scan could
+discover a shared code generator, hold the web build and explain why.
+An unrelated desktop target stays idle in both cases.
+
+Before starting a task, check the current plan, identified inputs,
+satisfied prerequisites, permissions and available resources together.
+If the plan changes while a task waits for a runner, recheck the affected
+decisions before dispatch. Preserve the reason for each wait.
+
+A project or enterprise can require
+[complete planning](https://moonrockz.github.io/mission-control#complete-planning).
+Then both builds wait for the whole request to be resolved and validated.
+Authorized discovery can still run. If completing the plan requires a
+build result that is unavailable, report the blocked dependency instead
+of silently switching strategies.
+
 ## A task moves between systems
 
 A developer checks a change locally. GitHub verifies the PR. A fixed
@@ -50,6 +77,84 @@ Requalify existing bytes first. Run missing smoke, collect approval or add
 a supported detached signature. If a producer or input constraint genuinely
 requires another build, explain the reason and request a separate operation.
 Promotion must never initiate a silent rebuild.
+
+## Why is compilation still running after I cancelled?
+
+**Agreed direction.** Start with [shared execution](https://moonrockz.github.io/mission-control#shared-execution)
+inside one factory process. Sharing across processes or machines remains
+optional. A local build needs no daemon.
+
+Suppose test, package and verification requests all need the same classes.
+The factory can run the compiler once if the inputs, toolchain and target
+match and each request permits that producer, environment and shared result.
+Keep the [request and attempt identities](task-model.md#follow-the-identities)
+separate. Count the compiler's resource use once.
+
+| Event | What the developer sees |
+| --- | --- |
+| Cancel tests | Tests cancelled. Compilation continues for packaging and verification. |
+| Cancel packaging | Packaging cancelled. Verification still needs the classes. |
+| Compiler succeeds | Verification can use the classes. The cancelled requests stay cancelled. |
+
+If verification also cancels before compilation finishes, the attempt
+becomes eligible to stop. Check remaining consumers, authority and replay
+safety before sending a stop request. Record the actual outcome even if
+the compiler finishes before the stop takes effect.
+
+**Proposed race handling.** Coordinate joining an attempt and deciding to
+stop it as one atomic choice. A new consumer that joins first keeps the
+attempt alive. Once stopping is committed, keep new requests separate
+and reassess any completed output before reuse.
+
+## Can two requests share a test that must run fresh?
+
+**Agreed direction.** An [execution policy](https://moonrockz.github.io/mission-control#execution-policy)
+answers four questions independently. Two requests may accept the same
+live observation of a changing service. A later request may still need
+a fresh test.
+
+| Decision | What the factory needs to establish |
+| --- | --- |
+| Share | Can one attempt satisfy both requests, including their timing and isolation requirements? |
+| Cache | Can a later request rely on a stored result for these inputs? |
+| Retry | Is this failure eligible, and is repeating the operation safe? |
+| Interrupt | Can this attempt stop safely, and who has authority to stop it? |
+
+Trusted tool integrations can supply defaults per operation. Apply
+inherited limits before project, module or task preferences. Show the
+source of each effective choice. For an unfamiliar command, assume no
+sharing, result reuse, automatic retry or automatic interruption until
+the relevant behavior is established. Mandatory host limits still apply.
+
+## When can browser tests use a development server?
+
+**Agreed direction.** Model a server or file watcher as a
+[long-running task](https://moonrockz.github.io/mission-control#long-running-task).
+It can become ready while its process is still running. A recorded start
+or a previous successful run cannot establish present availability.
+
+Declare a typed [service dependency](https://moonrockz.github.io/mission-control#service-dependency)
+when a task needs a live provider. For example, a browser suite can
+request a server endpoint before the server has picked a port. Bind the
+endpoint after readiness and keep the service available while the suite
+uses it. An externally supplied server can fulfill the same contract.
+
+**Proposed first example.** Two browser suites need the same local server.
+Wait for a readiness check before handing either suite its address. If
+one suite cancels, keep serving the other. If the server exits early,
+report which checks lost their prerequisite. Preserve completed results
+and leave unfinished checks unverified.
+
+When the last suite finishes, a server started for that run can shut
+down gracefully. A server the developer supplied stays under their
+control. Record who owns shutdown and whether it actually happened.
+
+**Open integration question.** Explore adapting Moon-Lander Scala's
+[hosting lifecycle](https://github.com/moonrockz/moon-lander-scala/blob/b4089739c574408be6dc58ab43c511ee15dba989/modules/hosting/src/main/scala/moonrockz/lander/hosting/ServicePlan.scala)
+for startup, supervision and cleanup. Its `Service[S]` uses `S` for host
+state. The factory needs a reference to the value a consumer receives,
+such as an endpoint. Keep that contract independent of the hosting API.
+The factory owns scheduling, sharing and policy decisions.
 
 ## A runner is unavailable
 

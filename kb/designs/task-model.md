@@ -29,9 +29,11 @@ while the package remains available for investigation.
 
 | Relationship | What a planner needs to know |
 | --- | --- |
-| Data | Which named output or field is consumed? Diagnostics can change while class bytes stay identical. |
-| Execution | Must a predecessor actually run successfully for this request? A historic pass cannot fulfill that condition. |
-| Ordering | If both tasks run, which goes first? This constraint alone selects neither. |
+| [Data](https://moonrockz.github.io/mission-control#data-dependency) | Which named output or field is consumed? Diagnostics can change while class bytes stay identical. |
+| [Ordering](https://moonrockz.github.io/mission-control#ordering-dependency) | If both tasks run, which goes first? This constraint alone selects neither. |
+| [Discovery](https://moonrockz.github.io/mission-control#discovery-dependency) | Which result determines whether a task belongs in the plan or which prerequisites it has? |
+| [Execution](https://moonrockz.github.io/mission-control#execution-dependency) | Must a predecessor actually run successfully for this request? A historic pass cannot fulfill that condition. |
+| [Service](https://moonrockz.github.io/mission-control#service-dependency) | Which typed value must a [live service](execution.md#when-can-browser-tests-use-a-development-server) provide, and how long must it stay available? |
 | Verification | Which evidence qualifies, for what subject and destination? |
 | Resource | Which tool, capacity or granted capability is needed? |
 | Optional | What explicit fallback applies if an input is absent? Record that choice. |
@@ -77,6 +79,19 @@ Consider a custom `ArrowEffect` for typed requests with several handlers
 and `ContextEffect` for scoped context. The [local experiment](../evidence/factory-probes.md)
 used `Emit`. It did not need a new runtime.
 
+## How much work does a preview require?
+
+**Agreed direction, pending implementation.** Tasks are lazy by default.
+Declaring a reference to server sources starts no scan. Asking for
+`server:compile` brings its prerequisites into scope. A scan used only
+by an unrelated desktop build stays idle.
+
+A partially resolved plan can still explain the known paths. For each gap,
+show which decision is pending, what could resolve it and which tasks it
+affects. For example, a missing module manifest may leave the server's
+dependencies unknown while the web bundle's inputs are fully known.
+Keep the affected work unresolved until its prerequisites are known.
+
 ## When discovery changes the plan
 
 Start with a static graph. Model module discovery as ordinary typed work
@@ -89,6 +104,11 @@ edges, policy revision and revised cost estimate.
    and resource limits before admitting new work.
 3. Preserve the original forecast. A changed module list invalidates
    affected choices. A missing provider leaves a gap.
+
+If discovery runs again and finds the same modules, the new attempt alone
+leaves compiler inputs unchanged. If a compiler also reads a flag from
+a manifest, record that flag as a data dependency. Changing it can
+invalidate compilation even when the module list stays the same.
 
 [Task impact analysis](task-graphs.md#who-said-this-test-matters) combines
 compiler, requirement and historical observations. A confidence grade
