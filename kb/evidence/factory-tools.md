@@ -11,7 +11,7 @@ limits: The factory identified files. Separate tool invocations exercised refere
 
 # What the build tools revealed
 
-At [this mc-factory revision](https://github.com/moonrockz/auto-mate/tree/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b),
+At [this auto-mate revision](https://github.com/moonrockz/auto-mate/tree/af3b75f8ee8b0b2be82e58b08a2c8ec3a400dc5b),
 `sbt "run inspect ."` reported `build.sbt (sbt)`. Pointing the command at
 the probe below reported `moon.mod (MoonBit)`. The remaining observations
 came from the tools directly. They inform the [task graph design](../designs/task-graphs.md).
@@ -71,7 +71,7 @@ reported the same executable path, package and backend. Replacing `js`
 with `wasm`, `wasm-gc` and `native` produced separate artifact records.
 Both Wasm variants used the filename `main.wasm`. Keep the backend.
 
-In mc-factory with sbt 2.1.2 and Java 25.0.1, `sbt "show Compile / packageBin"`
+In that checkout with sbt 2.1.2 and Java 25.0.1, `sbt "show Compile / packageBin"`
 reported six local disk cache hits and a 33,356-byte JAR reference.
 Running `shasum -a 256` on the JAR matched the reference.
 

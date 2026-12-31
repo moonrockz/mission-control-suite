@@ -22,7 +22,7 @@ the separate journey from a download to promotion.
   result. Follow its limits before relying on it. No new runtime or release
   is certified by this register.
 
-The checked [mc-factory revision](evidence/factory-tools.md) recognized
+The checked [auto-mate revision](evidence/factory-tools.md) recognized
 build markers. Read the [original graph design](designs/task-graphs.md)
 for the version-change example and the [additional probes](evidence/factory-probes.md)
 for the limits of the Scala and tooling experiments.
