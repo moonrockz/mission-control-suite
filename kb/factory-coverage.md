@@ -47,7 +47,10 @@ relationships. All cases are **planned**.
 | [Module addresses, matrices and queries](designs/task-selection.md) | 7 | Shell behavior observed. Settle default scope and selection rules. |
 | [Snapshots, cache equivalence and evidence](designs/snapshot-reuse.md) | 3, 8 | Local cache observations only. Compare reuse predictions with full checks. |
 | [Execution history and external scheduling](designs/execution.md) | 4 | Exercise shutdown, retry and external authority separately. |
+| [Incremental adoption in Mission Control](designs/factory.md#move-one-task-at-a-time) | 19 | Compare the asset check before redirecting any command. Embedding and packaging remain proposed. |
+| [Local automation sessions](designs/execution.md#what-stays-live-between-edits) | 18 | Show which edit a browser check covered. Cross-process attachment remains open. |
 | [Execution policies and long-running tasks](designs/execution.md#when-can-browser-tests-use-a-development-server) | 16, 17 | Test independent policy choices, readiness, loss of service and shutdown ownership. |
+| [Inspect before setup](designs/task-graphs.md#what-can-i-learn-before-setup) | 5 | [Filename inspection and a separate manifest probe](evidence/local-inspection.md). Static task discovery remains proposed. |
 | [Offline planning and portable readers](designs/factory.md) | 5 | Demonstrate one plan across sbt and MoonBit without loading either build. |
 | [Capabilities, isolation and delegation](designs/factory-authority.md) | 9 | Restricted selector demonstrated. Enforcement and hostile-code isolation remain open. |
 | [Resource references and mutable caches](designs/factory-resources.md) | 10 | Prove local materialization and a second provider before extraction. |
@@ -72,8 +75,9 @@ For adjacent decisions see [release identity and rollback](designs/release-ident
 
 ## Proposed handoffs
 
-1. **Factory maintainers** start from a static graph for the self-build
-   and a MoonBit command. Show the same prerequisites and errors in
+1. **Factory maintainers** start with a static graph for the
+   [local Mission Control web edit](designs/execution.md#did-the-browser-check-exercise-my-edit).
+   Use the auto-mate self-build as the second example. Show the same prerequisites and errors in
    a second reader. Leave execution disabled during preview.
 2. **Integration authors** resolve only the tools for that selection.
    Record actual attempts before proposing reuse. Keep ordinary checks

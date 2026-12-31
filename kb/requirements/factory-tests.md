@@ -36,6 +36,19 @@ behavior remains unverified.
 5. **Work offline.** Read equivalent task descriptions from two authoring formats. Check equal plans and no build invocation, network access or source edits. Include a secret sentinel and an unknown capability. Check persisted data for leaks and the plan for an explicit gap.
 6. **Expand safely.** Compare Scala-style and declarative descriptions with reversed independent nodes. Discover a module twice with identical inputs, then change its manifest. Keep one shared producer. Inject a cycle, an invalid output and an unknown required feature separately. Expect an explanation and no admission of invalid work.
 
+### What can I see before setup?
+
+Extend case 5 with a folder containing only `moon.work`, an `apps/web`
+module and a mise configuration. Declare `web:bundle` with a dependency
+on `web:assets`. Give the task a command that would write a sentinel file.
+
+- **First inspection.** Show the member and prerequisite with their sources.
+  Leave the sentinel absent. Create no configuration.
+- **Remove the dependency.** The next preview drops that declared edge.
+  It cannot conclude the script has no inputs.
+- **Add a dynamic sbt build.** Withhold permission to load it. Keep the
+  known declarations visible and explain the unresolved sbt tasks.
+
 ### Who still needs the compiler?
 
 Extend case 4 with three concurrent requests in one process. Pause a
@@ -120,6 +133,30 @@ For cases 7–9, record these findings separately to explain a refusal.
 | Server launches, then signals readiness on a dynamic port | Both suites wait for readiness and receive the selected endpoint. |
 | One suite cancels, then the server exits early | The other suite keeps the server until exit. Unfinished checks remain unverified. |
 | Both suites finish normally | Shut down only a server owned by the run. |
+
+### Did the result cover the latest edit?
+
+18. **Edit during a check.** In a disposable checkout, preview the path from a button label to a browser check. Verify zero writes and zero launches. Simulate a check of label A, save label B and let the check of A pass.
+
+| Next action | Expected outcome |
+| --- | --- |
+| Request the check again | A retains its pass. B needs verification. |
+| Remove the link from CLI to bundle | Coverage is unknown even if the server is ready. |
+| Supply a verified chain for B and a passing check | Both readers show coverage for B. |
+| Cancel one of two consumers, then end the session | The other consumer keeps its service until close. An external server survives. |
+
+### Can a task change runners?
+
+19. **Move one asset check.** Use the [proposed migration](../designs/factory.md#move-one-task-at-a-time).
+    Run each implementation in an isolated copy with the same tools.
+
+| Trial | Expected outcome |
+| --- | --- |
+| Current generated source, then a stale SVG embedding | Both pass the first check and fail the second. Neither repairs the stale file. |
+| Preview via Mission Control and standalone auto-mate | Same implementation and arguments. An ordering constraint alone selects no extra task. |
+| Forward the old command, then force the check to fail | One invocation, same failure status and no implicit fallback. |
+| Route the task back to its forwarder | Detect the cycle and stop before repeating the task. |
+| Restore the original route | The old check works independently. An unrelated task keeps its original runner. |
 
 ## Follow-up
 

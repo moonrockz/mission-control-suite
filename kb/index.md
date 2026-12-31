@@ -19,6 +19,7 @@ first, then try the same question in Mission Control.
 Each entry states what was observed, how and at which revision. Source inspection cannot prove runtime behavior. An absent entry means this index has no evidence for that claim.
 
 - [What the build tools revealed](evidence/factory-tools.md) - A MoonBit reference query missed an indirect test and sbt reported a verifiable JAR digest.
+- [What a local checkout reveals before setup](evidence/local-inspection.md) - Compare the current auto-mate inspector with the declarations in Mission Control's MoonBit and mise files.
 - [What the factory experiments established](evidence/factory-probes.md) - Read the limits of the Kyo, Safe Scala, shell, toolchain and CLI description experiments.
 - [Check a shared decision with Mission Control](evidence/policy-authoring.md) - Three edits to the same ADR exposed independent checks for ownership, reasoning and filename layout.
 - [Check an accepted decision with the MoonBit CLI](evidence/rego-owner-51ab24cb.md) - The missing-owner finding cleared after repair while a separate status warning remained.

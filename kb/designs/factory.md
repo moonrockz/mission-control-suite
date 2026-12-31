@@ -32,6 +32,57 @@ what sbt and MoonBit already expose.
 | What can I keep? | Matching outputs, missing evidence and the applicable policy |
 | What will change locally? | Destinations, ownership and any required permission |
 
+## Move one task at a time
+
+**Product direction.** Contributors should be able to use the same automation
+through [Mission Control](../products/mission-control.md#one-product-across-implementations)
+or the standalone auto-mate CLI. Both the MoonBit and Scala implementations
+can participate. Each repository can migrate tasks at its own pace.
+
+**MoonBit example.** The first migration candidate comes from
+`moonrockz/mission-control`, where mise schedules the web build.
+The Scala implementation can adopt auto-mate independently.
+
+**Proposed first migration.** A developer changes an SVG and wants to check
+whether its generated source is current. The [existing scripts](../evidence/local-inspection.md#which-tasks-already-have-a-separate-implementation)
+let us change who schedules that check while keeping the generator.
+
+1. **Inspect.** Show the mise definition of `validate:web-assets` and its
+   ordering constraints. Add the known inputs and outputs with their
+   sources. Leave mise in charge of running the task.
+2. **Compare.** In separate disposable checkouts, compare the existing
+   invocation with auto-mate calling `moonx scripts/web-assets.mbtx --check`
+   under the same pinned tools. Keep mise for tool provisioning.
+3. **Switch.** Once [case 19](../requirements/factory-tests.md#can-a-task-change-runners)
+   passes, let auto-mate own that task. The old mise command can forward
+   to it. Reverting the routing change restores the old implementation.
+4. **Expand.** Try `web:assets` and `web:bundle` together. Preserve their
+   dependency and compare the generated files byte for byte. Keep checks
+   separate from commands that update the checkout.
+
+Give each task one active route. A forwarding command must never lead back
+to itself. A failed attempt stays failed until someone requests or authorizes
+a retry. Switching runners automatically after a failure risks repeating writes.
+
+### Where the runtime lives
+
+**Agreed direction.** Mission Control should be able to contribute native
+tasks to auto-mate. For example, a host could expose requirement impact
+analysis as a typed task and call its own analysis code directly.
+A plan should identify the implementation supplying the task and report
+when the current host lacks that capability.
+
+**Proposed integration.** Let Mission Control Scala embed the same auto-mate
+engine as the standalone CLI. A user with that distribution could run
+supported tasks with no separate auto-mate installation. Keep a local
+process adapter available for the MoonBit host. Both paths should expose
+the same plan, selected implementation, progress and outcome given the
+same inputs and permissions.
+
+Keep a way to build each product from source without a working installation
+of the product being built. Decide how to package the engine and negotiate
+versions before redirecting existing commands.
+
 ## Build Scala documentation
 
 Use Laika by default for Scala project sites and guides. Keep Scaladoc
