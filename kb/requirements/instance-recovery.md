@@ -89,14 +89,15 @@ Diagnosis and repair SHALL affect no instance other than the selected one and SH
 
 Read from source on 2 January 2027. This is not evidence of runtime behavior.
 
-| Implementation | What can get in the way | Applies now |
-| --- | --- | --- |
-| [MoonBit at 96538e5](https://github.com/moonrockz/mission-control/tree/96538e51) | A background service for each instance. `doctor` checks configuration and repository setup but not the service. | All five |
-| [Blood at 0f515eb](https://github.com/moonrockz/mission-control-blood/tree/0f515eb) | A browser session that lives as long as its command. No diagnosis command was found. | recovery-1, with service checks not applicable |
-| [Scala at ed19eeb](https://github.com/moonrockz/mission-control-scala/tree/ed19eeb) | Nothing keeps running. It is an offline command. No diagnosis command was found. | recovery-1, with service checks not applicable |
+| Implementation | What can get in the way | Applies now | Intent |
+| --- | --- | --- | --- |
+| [MoonBit at 96538e5](https://github.com/moonrockz/mission-control/tree/96538e51) | A background service for each instance. `doctor` checks configuration and repository setup but not the service. | All five | [Checks and repairs of an instance](https://github.com/moonrockz/mission-control/tree/main/openspec/changes/add-doctor-instance-repair) |
+| [Blood at 0f515eb](https://github.com/moonrockz/mission-control-blood/tree/0f515eb) | A browser session that lives as long as its command. It reads page files from disk on each request, so a new page can meet an older session. No diagnosis or version command was found. | recovery-1, and recovery-2, 3 and 5 between the page and its session | [Recover from a stuck Blood session](https://github.com/moonrockz/mission-control-blood/blob/main/kb/requirements/instance-recovery.md) |
+| [Scala at ed19eeb](https://github.com/moonrockz/mission-control-scala/tree/ed19eeb) | Nothing keeps running. It is an offline command. No diagnosis or version command was found. | recovery-1 and recovery-5. All five with the [planned JVM server](../milestones/mc-scala-p1.md). | [Recover when Mission Control gets in the way](https://github.com/moonrockz/mission-control-scala/blob/main/docs/instance-recovery.md) |
 
-An implementation takes on the other requirements when it adds a service
-that outlives its command.
+An implementation takes on every requirement in the first release of a
+service that outlives its command. A service that ships without identity,
+active work and an idle stop cannot be repaired safely by a later version.
 
 ## Verification
 

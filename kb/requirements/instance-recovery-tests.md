@@ -16,7 +16,8 @@ instance names, the commands, the exit statuses and the structured results.
 Take a checksum of every file in both instances before and after each case.
 
 Skip cases 2 to 7 for an implementation with no service that outlives its
-command, and record them as not applicable.
+command, and record them as not applicable. Check a mismatch between a page
+and its session separately when the two can come from different builds.
 
 ## Cases
 
