@@ -5,6 +5,7 @@
 Follow a product need from a decision to a checkable outcome. This repository holds the shared dictionary, knowledge base and roadmap for [Mission Control](kb/products/mission-control.md) and its planned [software factory](kb/products/software-factory.md).
 
 - **New here?** Start with [Jo's missing lamp](kb/journeys/harbor-desk.md). Harbor Desk is our fictional reference product. [Try the Scala comparison](kb/examples/harbor-desk.md) to see how a bot can change a report while a customer still waits for help.
+- **Maintaining several projects?** Follow the [Mission Control product roadmap](kb/mission-control-roadmap.md) across Moonrockz, Morphir and Eleven19, or start with the [Blood CLI roadmap](kb/blood-roadmap.md).
 - **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md), or [illustrate your own journey](#illustrate-a-user-journey).
 - **Setting a document policy?** Try one example below. Choose the checks that fit your project. The ADR filename rule is a separate pack.
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).

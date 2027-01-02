@@ -14,7 +14,7 @@ owner: Suite maintainers
 
 Help a team follow a user need from a product decision to a working delivery. Keep the shared meaning and the outcome here. Product repositories own their implementation, checks and release evidence.
 
-- [Mission Control](products/mission-control.md#one-product-across-implementations) connects planning and delivery across its MoonBit and Scala implementations.
+- [Mission Control](products/mission-control.md#one-product-across-implementations) connects planning and delivery across its MoonBit, Scala and Blood implementations.
 - [auto-mate](products/software-factory.md) is the automation product behind the planned software factory.
 
 ### Who it serves

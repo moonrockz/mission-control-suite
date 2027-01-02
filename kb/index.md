@@ -104,6 +104,9 @@ Charters describe purpose and responsibility.
 
 These are targets. Check the ledger for results and owner decisions.
 
+- [Mission Control product roadmap](mission-control-roadmap.md) - Help a maintainer choose work across projects, trace a change and decide where to adopt it.
+- [Mission Control Blood roadmap](blood-roadmap.md) - Extend the local comparison CLI to trace consumers, read plans and review verification results.
+- [Mission Control Blood](blood.md) - Deliver local Mission Control workflows through an independent native Blood CLI.
 - [Suite roadmap](roadmap.md) - First share a document rule, then trace a working download.
 - [Software factory roadmap](factory-roadmap.md) - A proposed path from a working download to a deliberate Stable promotion.
 - [Software factory coverage register](factory-coverage.md) - Find the decision, design, proposed requirements, planned checks and gaps behind each factory capability.
@@ -112,6 +115,13 @@ These are targets. Check the ledger for results and owner decisions.
 - [Scala Primary](scala-primary.md) - Deliver the Moonrockz Scala 3 and Kyo ecosystem port and emerging Scala-first Mission Control capabilities.
 - [Adopt a document rule](journeys/adopt.md) - A project owner checks one document without adopting a whole process.
 - [Choose where to require verification](journeys/requirement-impact.md) - A product owner explores two ways to protect publishing before changing a requirement.
+- [Choose the next review across projects](milestones/maintainer-plan.md) - A maintainer can find the next decision and the person responsible in each selected project.
+- [Find affected consumers across repositories](milestones/consumer-impact.md) - A maintainer can explain which consumers to investigate and what remains unknown.
+- [Review checks for an exact consumer and producer](milestones/consumer-checks.md) - A maintainer can tell which revision pairs were checked and which still need evidence.
+- [Track adoption by consumer](milestones/consumer-adoption.md) - Project owners can adopt, defer or reverse the same change independently.
+- [Compare selected folders in Blood](milestones/blood-folders.md) - A local comparison can follow declared links from a library to a consumer in another checkout.
+- [Read a local roadmap in Blood](milestones/blood-planning.md) - A maintainer can inspect milestone order and confidence from a suite knowledge bundle offline.
+- [Inspect saved compatibility results in Blood](milestones/blood-results.md) - A maintainer can review a saved check alongside a dependency path without rerunning it.
 - [Assess a requirement change offline](milestones/requirement-impact.md) - A product owner can compare two changes and explain the consequences before committing to either.
 - [Adopt one rule offline](milestones/adopt.md) - A project owner can reuse one shared document kind and test its rule offline.
 - [Run a verified Linux download](milestones/download.md) - A Linux user gets a working Insiders download without waiting for another platform.
