@@ -69,6 +69,11 @@ Both paths should reach the review. Add a dependency from the JSON check
 to the failure list. Only that check should become newly shared. Repeat
 the original [Harbor Desk comparison](examples/harbor-desk.md) unchanged.
 
+Alongside these milestones, Blood takes on the
+[recovery requirement](requirements/instance-recovery.md) for its CLI and local
+session. A person who rebuilds while a session is open should see why the page
+and the program disagree.
+
 Follow the [Blood workstream](blood.md) for ownership and evidence. The
 confidence values express planning uncertainty. The broader product work on
 saved alternatives and adoption decisions remains open beyond this sequence.

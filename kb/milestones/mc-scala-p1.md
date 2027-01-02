@@ -22,6 +22,7 @@ maps_to:
 - **`mission-control-tools` validation:** Check OpenSpec and factory bundles, `port status`, and changed locks, matching diagnostics, output, and exit codes against the pinned MoonBit reference.
 - **`mission-control` project CLI:** Register a project, list it, validate its knowledge bundle, report an invalid document, and preserve state across invocations.
 - **Headless JVM server:** Start headlessly on `moon-lander-scala`, connect the CLI, enforce allowed and denied project operations, handle concurrent requests, stop gracefully, and restart with state intact.
+- **Recovery after an upgrade:** From its first release, the server reports its implementation, build and active work and can stop only when idle. A later CLI meets every [recovery requirement](../requirements/instance-recovery.md) against it and leaves a MoonBit service and all user data unchanged.
 
 ## Evidence to collect
 
