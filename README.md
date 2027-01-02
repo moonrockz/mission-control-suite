@@ -8,6 +8,7 @@ Follow a product need from a decision to a checkable outcome. This repository ho
 - **Maintaining several projects?** Follow the [Mission Control product roadmap](kb/mission-control-roadmap.md) across Moonrockz, Morphir and Eleven19, or start with the [Blood CLI roadmap](kb/blood-roadmap.md).
 - **Planning a change?** Follow [one project owner's journey](kb/journeys/adopt.md) through the [roadmap](kb/roadmap.md), or [illustrate your own journey](#illustrate-a-user-journey).
 - **Setting a document policy?** Try one example below. Choose the checks that fit your project. The ADR filename rule is a separate pack.
+- **Adding a Mission Control feature?** Register its [shared command contract](kb/requirements/command-contracts.md) and [check the CLI and UI together](kb/requirements/command-contracts-tests.md).
 - **Working across repositories?** Read the [suite charter](kb/suite.md) and [delivery decisions](kb/decisions/delivery.md).
 - **Picking up work?** [Choose a handoff](kb/proposals/handoffs.md) for the owning repository, dependencies and acceptance checks.
 

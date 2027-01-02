@@ -41,6 +41,14 @@ implementation leaves its status in the others open.
 The [suite](../suite.md) also includes [auto-mate](software-factory.md).
 Our plan is for Mission Control to host automations and contribute its own tasks.
 
+## Shared commands across interfaces
+
+Every Mission Control implementation must give each product operation
+[one shared command contract and a tool registry entry](../requirements/command-contracts.md).
+People must be able to discover and run the same operation in the CLI
+and UI with the same permissions, results and effects. Track gaps against
+the [parity checks](../requirements/command-contracts-tests.md) for each build.
+
 ## Product direction
 
 Follow the [product roadmap](../mission-control-roadmap.md) to see how a
