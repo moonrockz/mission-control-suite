@@ -18,6 +18,7 @@ host update and repeat with a [Morphir reader](../mission-control-roadmap.md).
 
 ## Conditions
 
+- From a review, find the requirement and the version of the dictionary entry it relied on. Publish a revised definition in a local copy. Show which consumers use each revision and keep the original review linked to the earlier meaning.
 - Compare two proposed changes against the same named baseline, offline. Show a shared review and a check specific to one change.
 - Follow each [predicted effect](../designs/impact.md) to its declared source, repository revision and responsible project. Distinguish the revision in use from an available upgrade.
 - Give two unrelated contracts the same label. Their distinct identifiers keep their consumers separate. Removing a declaration removes its path and leaves compatibility unknown.

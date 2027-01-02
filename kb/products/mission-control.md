@@ -12,7 +12,13 @@ owner: Suite maintainers
 
 ### Why it exists
 
-A team can inspect a decision, see which delivery conditions it affects and find who can act. Mission Control is also the workspace we use to plan this suite.
+Mission Control is the suite's **knowledge, planning and decision layer**.
+Teams use it to define product terms, connect requirements to their sources
+and preserve the reasoning behind decisions. A maintainer can start with a
+question, find what the team already knows and see who can act.
+
+We use Mission Control to [share knowledge across projects](../designs/promotion.md)
+and plan this suite.
 
 ### Who it serves
 

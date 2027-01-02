@@ -25,6 +25,11 @@ milestones:
 our own CLI. If Moon-Lander changes how it handles a command failure, which
 Mission Control behavior should we retest?
 
+Blood brings the [product knowledge base](products/mission-control.md)
+into this review. The first goal is to let a maintainer follow a check
+back to the term it depends on, read its definition and find the source
+in a local checkout.
+
 ## Starting point
 
 At [51407e8](https://github.com/moonrockz/mission-control-blood/tree/51407e8d64cbaaf2d0e6714c90261933372be135),
@@ -54,6 +59,11 @@ reason in one. In the other, describe how the
 - The diagnostic check depends on the failure list.
 - The JSON output check depends on successful completion.
 - The upgrade review depends on both checks.
+
+Starting at the review, follow the JSON check back to the host's definition
+of successful completion. Verify that the CLI identifies the defining file
+and line in the host folder, even if the consumer uses the same label for
+a different concept.
 
 Both paths should reach the review. Add a dependency from the JSON check
 to the failure list. Only that check should become newly shared. Repeat

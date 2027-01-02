@@ -41,14 +41,20 @@ participants. Start with local examples before asking a project to adopt anythin
 ## What to deliver
 
 1. [Choose the next review](milestones/maintainer-plan.md). See work from selected projects together, then return to one project's owners, milestones and access rules.
-2. [Find affected consumers](milestones/consumer-impact.md). Follow a proposed change across repository boundaries and see where the trail ends.
+2. [Find affected consumers](milestones/consumer-impact.md). Start with a shared definition, find which projects use it and trace the consequences of changing it.
 3. [Compare alternatives offline](milestones/requirement-impact.md). Reuse the publishing example on the [Scala roadmap](scala-roadmap.md) to test whether a maintainer can reopen a decision with its assumptions intact.
 4. [Check the affected combinations](milestones/consumer-checks.md). Compare predictions with actual results and identify the next useful check.
 5. [Track adoption separately](milestones/consumer-adoption.md). One consumer can upgrade while another stays pinned. Return later to see why.
 
 ## How the tools fit
 
-Mission Control connects work, dependency paths, evidence and decisions.
+**Mission Control is the knowledge, planning and decision layer.** A
+maintainer can start with a term like “compatible”, find the definition
+each project uses and trace it to a requirement, a check and the decision
+it informed. When a team [shares a clarification](designs/promotion.md),
+each project can decide whether to adopt it. Earlier decisions should
+still point to the definition that applied at the time.
+
 [auto-mate](products/software-factory.md) can contribute a repeatable check
 to the plan. A project can also keep its existing command or CI job.
 [Moon-Lander](https://github.com/moonrockz/moon-lander-suite) supplies
