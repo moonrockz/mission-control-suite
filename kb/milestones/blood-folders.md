@@ -25,6 +25,10 @@ against two read-only folders without copying either into the other.
 
 ## Evidence to collect
 
+Apply the [shared command checks](../requirements/command-contracts-tests.md)
+to comparison and explanation separately. Record the registry entry, CLI
+command and UI action for each, identifying any missing interfaces.
+
 Save the input revisions, exact edits, text and JSON output and both exit
 paths. Compare the original folders before and after. Repeat with a
 Morphir example for [consumer impact](consumer-impact.md).

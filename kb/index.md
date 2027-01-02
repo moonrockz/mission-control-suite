@@ -139,6 +139,12 @@ These are targets. Check the ledger for results and owner decisions.
 
 ## Requirements and test plans
 
+The following product requirements apply to every Mission Control implementation.
+
+- [Use the same Mission Control operations from the CLI and UI](requirements/command-contracts.md) - Give each product operation one shared command contract, a tool registry entry and equivalent CLI and UI behavior.
+- [Check command parity across interfaces](requirements/command-contracts-tests.md) - Verify registry coverage, repeat an operation in both interfaces and check permissions and effects.
+- [Trace command requirements to parity checks](requirements/command-contracts-map.md) - Link each shared command requirement to the cases that exercise it.
+
 Proposed requirements and examples of planned verification.
 
 - [Explain a portable build plan](requirements/factory-erd.md) - Let a developer inspect dependencies and challenge a proposed reuse decision before execution.

@@ -27,6 +27,10 @@ This is the plan for [Mission Control](products/mission-control.md) across
 MoonBit, Scala and Blood. The [suite roadmap](roadmap.md) also covers goals
 shared with other products.
 
+At every milestone, check [command parity across interfaces](requirements/command-contracts.md).
+Record which operations a maintainer can discover and run in each interface
+and where coverage is still partial.
+
 ## Three decisions to try
 
 These are candidate exercises. Each project chooses its own policy and
