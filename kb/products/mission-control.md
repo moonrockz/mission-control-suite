@@ -49,6 +49,13 @@ People must be able to discover and run the same operation in the CLI
 and UI with the same permissions, results and effects. Track gaps against
 the [parity checks](../requirements/command-contracts-tests.md) for each build.
 
+## Recovery after an upgrade
+
+A person can [find out why Mission Control is stuck and repair it safely](../requirements/instance-recovery.md)
+in every implementation. Diagnosis changes nothing. Repair never interrupts
+active work and never touches user data. An implementation with no
+background service needs only the diagnosis.
+
 ## Product direction
 
 Follow the [product roadmap](../mission-control-roadmap.md) to see how a

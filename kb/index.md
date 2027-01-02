@@ -144,6 +144,9 @@ The following product requirements apply to every Mission Control implementation
 - [Use the same Mission Control operations from the CLI and UI](requirements/command-contracts.md) - Give each product operation one shared command contract, a tool registry entry and equivalent CLI and UI behavior.
 - [Check command parity across interfaces](requirements/command-contracts-tests.md) - Verify registry coverage, repeat an operation in both interfaces and check permissions and effects.
 - [Trace command requirements to parity checks](requirements/command-contracts-map.md) - Link each shared command requirement to the cases that exercise it.
+- [Recover when a running Mission Control gets in the way](requirements/instance-recovery.md) - Explain why an installation is stuck, and repair only what is safe to repair, in every Mission Control implementation.
+- [Check recovery from a stuck instance](requirements/instance-recovery-tests.md) - Exercise diagnosis and repair against older, newer, busy, silent and abandoned instances.
+- [Trace recovery requirements to their checks](requirements/instance-recovery-map.md) - Link each recovery requirement to the cases that exercise it.
 
 Proposed requirements and examples of planned verification.
 
