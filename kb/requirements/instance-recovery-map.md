@@ -22,6 +22,7 @@ Record observed results separately for each build.
 | [Case 4](instance-recovery-tests.md) | verifies | [recovery-2](instance-recovery.md) |
 | [Case 4](instance-recovery-tests.md) | verifies | [recovery-3](instance-recovery.md) |
 | [Case 4](instance-recovery-tests.md) | verifies | [recovery-4](instance-recovery.md) |
+| [Case 4](instance-recovery-tests.md) | verifies | [recovery-5](instance-recovery.md) |
 | [Case 5](instance-recovery-tests.md) | verifies | [recovery-1](instance-recovery.md) |
 | [Case 5](instance-recovery-tests.md) | verifies | [recovery-2](instance-recovery.md) |
 | [Case 6](instance-recovery-tests.md) | verifies | [recovery-1](instance-recovery.md) |

@@ -28,7 +28,7 @@ rely on. Each implementation chooses its own files, protocol and language.
 - An **instance** is one separate copy of Mission Control on a machine, with its own state.
 - A **service** is a Mission Control process that keeps running after the command that started it ends.
 - **Runtime files** exist only to run the service, such as a record of its address. **User data** is everything a person would miss, such as projects, settings, credentials and knowledge.
-- **Active work** is work that stopping the service would interrupt, such as an agent's turn.
+- **Active work** is work that stopping the service would interrupt, such as an agent's turn or a request that is still running. It includes work that has been accepted and is still starting. An open window with nothing running is not active work.
 
 ## Requirements
 
@@ -51,16 +51,17 @@ WHEN a service of the selected instance is running, the diagnosis SHALL identify
 
 - The result distinguishes the same build, an older one, a newer one, a different build whose order is unknown, a service that does not answer and a record in a newer format.
 - Versions and build numbers are ordered only within one implementation. MoonBit 0.20 and Blood 0.20 are different programs.
-- Two builds with the same version and different source are reported as different when the builds can be identified.
+- Two builds with the same version and different source are reported as different when the builds can be identified. When a service does not report its build, the order is unknown.
+- When version and build number point in opposite directions, the order is unknown.
 
 ### Functional requirement: recovery-3 Explain a mismatch where it is met
 
-IF a command fails because the service and the program do not understand each other, THEN the implementation SHALL name both versions and the next step in that failure.
+IF a command fails because the service does not know the request or the program cannot read the reply, THEN the implementation SHALL name both versions and the next step in that failure.
 
 #### Acceptance criteria
 
 - The message names the operation that failed and a command the person can copy, including the instance when it is not the default.
-- An older service leads to repair. A newer one leads to upgrading the program. Neither message suggests deleting files.
+- An older service leads to repair when the repair can act. If it would refuse, the message names the explicit stop command instead and says that stopping ends active work. A newer service leads to upgrading the program. No message suggests deleting files.
 
 ### Functional requirement: recovery-4 Repair only what is safe
 
@@ -70,7 +71,7 @@ WHEN a person asks for a repair, the implementation SHALL change only the select
 
 - A service is stopped only when it belongs to the same implementation, is known to be older and reports no active work. The check for active work and the stop happen as one step, so work that starts in between is not lost.
 - When active work is present or cannot be determined, the service keeps running. The result says why and names the explicit stop command.
-- Runtime files are removed only while the repair holds exclusive ownership of the instance.
+- Runtime files are removed only while the repair holds exclusive ownership of the instance. A record that explains why the last start failed is reported and kept.
 - User data stays byte for byte the same, even when it is damaged. The repair uses no network and installs no update.
 - The result lists each change, each refusal and the condition after the repair. Repeating the repair changes nothing more.
 
